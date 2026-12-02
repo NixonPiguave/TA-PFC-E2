@@ -26,3 +26,17 @@ Kevin García
 - **Commits publicados:**
   - [`47730df`](https://github.com/NixonPiguave/TA-PFC-E2/commit/47730df) — C4 nivel 3 de Inspecciones.
   - [`435794e`](https://github.com/NixonPiguave/TA-PFC-E2/commit/435794e) — Arquitectura y CAP/PACELC de E2.
+
+2026-12-01 — Sesión de trabajo individual — Líder de Desarrollo
+Diego Giraldo
+
+- **Participación** — Trabajo individual del Líder de Desarrollo.
+- **Qué hice** — Preparé el contrato OpenAPI 3.0.3 del flujo de autorización e inicio de una inspección. Documenté la consulta de salud del Gateway, la ruta pública de inicio, la ruta interna de Inspecciones y la autorización en Turnos y Pagos. En el informe expliqué el versionado, los nombres de recursos, el formato de errores y tres operaciones representativas.
+- **Decisiones** — Usé el prefijo `/api/v1` para la ruta pública y JSON para el intercambio. Documenté `Idempotency-Key` para repetir una solicitud sin duplicar el registro y `X-Request-Id` para correlacionar el recorrido entre servicios. La ruta pública exige JWT y la autorización en Turnos y Pagos usa una credencial interna.
+- **Resultados** — Quedaron publicados `api/openapi.yaml` y `docs/secciones/04-contrato-api.tex`. El contrato especifica HTTP 201 para un inicio nuevo, HTTP 200 para una repetición válida y HTTP 401 cuando falta el JWT en la ruta pública.
+- **Verificación realizada** — Con apoyo de Codex, se validó el contrato con Redocly CLI 1.34.5 sin errores ni advertencias. La validación cubrió el archivo OpenAPI. Queda pendiente comprobar los códigos y cuerpos de respuesta con los contenedores en ejecución.
+- **Problemas y resolución** — La validación inicial advirtió que faltaba un servidor global y que las rutas públicas usaban `localhost`. Se declaró un servidor local común en `127.0.0.1:8080`, se conservaron los servidores internos por ruta y se repitió la validación.
+- **Commits publicados**
+  - [`69342b4`](https://github.com/NixonPiguave/TA-PFC-E2/commit/69342b4c8abf95b103dff1c56471c3bab0e742d2) — Contrato OpenAPI de la prueba.
+  - [`431cc72`](https://github.com/NixonPiguave/TA-PFC-E2/commit/431cc721b595d64938ebb1d27b0d4605c574b9d2) — Reglas de diseño del API.
+- **Dependencias** — Revisar con Kevin las rutas y la paginación del contrato completo. Cotejar con Nixon las operaciones y los requisitos de la matriz. Ejecutar la prueba con Kevin y entregar las capturas para que Nixon compruebe la correspondencia con OpenAPI.
