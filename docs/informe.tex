@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small TA-PFC-E2 — Calidad}
+\fancyhead[R]{\small Aplicaciones Distribuidas}
+\fancyfoot[C]{\thepage}
+\usepackage{array,booktabs,xltabular}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+\DefineBibliographyStrings{spanish}{artno={art.}}
+
+\newcommand{\proyecto}{Sistema distribuido para el Centro de Revisión Técnica Vehicular del Municipio de Valencia}
+\newcommand{\proyectocorto}{RTV}
+\newcommand{\repourl}{https://github.com/NixonPiguave/TA-PFC-E2}
+\hypersetup{pdftitle={RTV - Entrega 2 - Aporte de Calidad},pdfauthor={Responsable de Calidad}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+		\centering
+		{\large UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+		{\normalsize Facultad de Ciencias de la Computación y Diseño Digital\par}
+		{\normalsize Carrera de Software\par}
+		\vspace{1.5cm}
+		{\normalsize Asignatura: Aplicaciones Distribuidas\par}
+		  {\normalsize Periodo académico: SPA 2026--2027\par}
+		\vspace{1.5cm}
+		{\Large\bfseries Proyecto Fin de Curso — Entrega 2\par}
+		\vspace{0.3cm}
+		{\large Arquitectura de microservicios, API REST y contenerización\par}
+		\vspace{1cm}
+		{\LARGE\bfseries \proyecto\par}
+		\vspace{0.3cm}
+		{\large (\proyectocorto)\par}
+\vspace{0.3cm}
+{\normalsize Estado del proyecto: versión 2.0\par}
+		\vspace{1.5cm}
+		
+		\begin{tabular}{ll}
+			\toprule
+			\textbf{Integrante} & \textbf{Rol} \\
+			\midrule
+			Kevin Garcia            & Arquitecto \\
+			Diego Giraldo           & Líder de Desarrollo \\
+			Nixon Piguave           & Responsable de Calidad \\
+			Allison Mera Jumbo      & Responsable de Documentación \\
+			\bottomrule
+		\end{tabular}
+		
+		\vfill
+		  {\normalsize Docente: Gleiston Cicerón Guerrero Ulloa, PhD\par}
+		{\normalsize Fecha de entrega: 05/12/2026\par}
+		{\normalsize Repositorio: \url{\repourl}\par}
+		\vspace{0.5cm}
+		{\normalsize Quevedo, Ecuador\par}
+	\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\section*{Alcance de Calidad}
+Como responsable de Calidad, documento la cobertura de los requisitos del RTV y preparo su verificación frente a la arquitectura, el contrato y el comportamiento del sistema. Los vínculos técnicos se confirmarán con los responsables de Arquitectura y Desarrollo. La integración del documento acumulativo del equipo corresponde a Documentación.
+
+\input{calidad/matriz-trazabilidad-e2}
+\clearpage
+\printbibliography[heading=bibnumbered,title={Referencias}]
+\end{document}

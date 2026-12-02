@@ -1,0 +1,44 @@
+\section{Matriz inicial de trazabilidad de Calidad}
+\label{sec:trazabilidad-e2}
+
+\subsection{Alcance de la trazabilidad}
+
+Como responsable de Calidad, organizo RF-01 a RF-10 y sus 41 criterios de aceptación del sistema RTV. La matriz relacionará cada requisito con el servicio responsable, las operaciones del contrato y los casos de verificación correspondientes a esta entrega.
+
+La asignación definitiva de servicios corresponde a Arquitectura y las operaciones del contrato se acuerdan con Desarrollo. Los vínculos con servicios y operaciones permanecen pendientes de confirmación hasta disponer de esos documentos. La cobertura inventariada no representa funcionalidad implementada ni pruebas ejecutadas.
+
+La revisión de Ponce \emph{et al.}~\cite{ponce2025testing} distingue objetivos, niveles y estrategias de prueba en microservicios. Para el RTV, utilizo los requisitos y sus criterios de aceptación como punto de partida de la cobertura que verificaré.
+
+\subsection{Inventario funcional y cobertura que debo revisar}
+Los identificadores VC-RF reservan los grupos de comprobación asociados a los requisitos. Cada grupo conserva todos los criterios de aceptación del RF correspondiente; una operación podrá cubrir más de un criterio.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.65cm}@{}}
+\caption{Inventario de trazabilidad para completar con el diseño aprobado de E2}\label{tab:trazabilidad-calidad-e2}\\
+\toprule
+\textbf{RF} & \textbf{Necesidad del RTV} & \textbf{Cobertura que debo contrastar} & \textbf{Servicio y operación de E2} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{RF} & \textbf{Necesidad del RTV} & \textbf{Cobertura que debo contrastar} & \textbf{Servicio y operación de E2} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+RF-01 & Autenticación del personal. & VC-RF01: sesión asociada a cuenta activa; rechazo de credenciales incorrectas, cuenta deshabilitada y campos obligatorios ausentes. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
+RF-02 & Asignación de roles. & VC-RF02: asignación persistente por administrador; rechazo sin permiso; rechazo atómico si cuenta o rol no existe; permisos actualizados en la siguiente solicitud. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
+RF-03 & Control de acceso por rol. & VC-RF03: permitir el rol correcto sujeto al negocio; denegar el insuficiente y la sesión inválida; conservar los controles en llamadas directas. Cuatro criterios. & Control transversal; servicios y operaciones por confirmar. \\
+RF-04 & Consulta de auditoría. & VC-RF04: registrar roles y placa con usuario, fecha, hora, acción, registro y resultado; filtrar; restringir consulta; impedir alteraciones; excluir contraseñas y tokens completos. Cinco criterios. & Pendiente de Arquitectura y contrato. \\
+RF-05 & Registro de placa. & VC-RF05: guardar y recuperar placa válida; exigir el dato; rechazar formato inválido; impedir duplicados de placa en el mismo período. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
+RF-06 & Tipo del vehículo. & VC-RF06: guardar tipo de catálogo; exigirlo antes de continuar la revisión; rechazar valores ajenos al catálogo; recalcular clasificación antes de asignar línea. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
+RF-07 & Uso del vehículo. & VC-RF07: guardar uso de catálogo; exigirlo; indicar impronta ante cambio respecto de la revisión anterior; auditar valor anterior y nuevo. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
+RF-08 & Número de ejes. & VC-RF08: guardar entero en rango; rechazar dato vacío, no entero o fuera de rango; comprobar compatibilidad con el tipo; recalcular clasificación. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
+RF-09 & Peso del vehículo. & VC-RF09: guardar peso positivo en kg; rechazar dato vacío, cero, negativo o no numérico; exigir confirmación fuera del rango; recalcular clasificación. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
+RF-10 & Clasificación vehicular. & VC-RF10: clasificar con datos completos; informar faltantes; rechazar combinación incompatible antes de asignar línea; registrar categoría y fecha y usar la categoría en línea y tarifa. Cuatro criterios. & Servicios de clasificación y tarifa por confirmar. \\
+\end{xltabular}
+\endgroup
+
+La cobertura inventariada es de \textbf{10 requisitos y 41 criterios}. La cobertura con vínculos confirmados de E2 todavía no se ha determinado. La tabla es una base de trabajo de Calidad y no se presenta como la matriz final exigida para el cierre de la entrega.
