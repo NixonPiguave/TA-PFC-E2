@@ -1,0 +1,295 @@
+openapi: 3.0.3
+info:
+  title: RTV - Prueba de concepto E2
+  version: 2.0.0
+  description: Contrato provisional de la prueba de autorización e inicio de inspección.
+servers:
+  - url: http://127.0.0.1:8080
+    description: Gateway local de la prueba
+paths:
+  /salud:
+    get:
+      operationId: consultarSaludGateway
+      summary: Comprueba que el Gateway responde
+      security: []
+      responses:
+        '200':
+          description: Proceso del Gateway disponible
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: OK}
+  /api/v1/inspecciones:
+    post:
+      operationId: iniciarInspeccionPublica
+      summary: Inicia la inspección de un turno elegible
+      security: [{Jwt: []}]
+      parameters:
+        - $ref: '#/components/parameters/Idempotencia'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Inicio'}
+            example: {turnoId: 101}
+      responses:
+        '200':
+          description: Recurso persistido devuelto al repetir la clave
+          headers:
+            X-Request-Id:
+              schema: {type: string, format: uuid}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Inspeccion'}
+        '201':
+          description: Recurso creado
+          headers:
+            X-Request-Id:
+              schema: {type: string, format: uuid}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Inspeccion'}
+        '400':
+          description: SOLICITUD_INVALIDA
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: SOLICITUD_INVALIDA}
+        '401':
+          description: CREDENCIAL_INVALIDA
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: CREDENCIAL_INVALIDA}
+        '404':
+          description: TURNO_INEXISTENTE
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: TURNO_INEXISTENTE}
+        '409':
+          description: PAGO_NO_CONFIRMADO u otro conflicto de elegibilidad o idempotencia
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: PAGO_NO_CONFIRMADO}
+        '413':
+          description: CUERPO_DEMASIADO_GRANDE
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: CUERPO_DEMASIADO_GRANDE}
+        '415':
+          description: FORMATO_NO_SOPORTADO
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: FORMATO_NO_SOPORTADO}
+        '429':
+          description: LIMITE_SOLICITUDES
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: LIMITE_SOLICITUDES}
+        '502':
+          description: RESPUESTA_TURNOS_INVALIDA
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: RESPUESTA_TURNOS_INVALIDA}
+        '503':
+          description: INSPECCIONES_NO_DISPONIBLE
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: INSPECCIONES_NO_DISPONIBLE}
+        '504':
+          description: INSPECCIONES_TIEMPO_AGOTADO
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: INSPECCIONES_TIEMPO_AGOTADO}
+  /inspecciones:
+    servers: [{url: 'http://inspecciones:8082'}]
+    post:
+      operationId: iniciarInspeccionInterna
+      summary: Inicia la inspección de un turno elegible
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Idempotencia'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Inicio'}
+            example: {turnoId: 101}
+      responses:
+        '200':
+          description: Recurso persistido devuelto al repetir la clave
+          headers:
+            X-Request-Id:
+              schema: {type: string, format: uuid}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Inspeccion'}
+        '201':
+          description: Recurso creado
+          headers:
+            X-Request-Id:
+              schema: {type: string, format: uuid}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Inspeccion'}
+        '400':
+          description: SOLICITUD_INVALIDA
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: SOLICITUD_INVALIDA}
+        '404':
+          description: TURNO_INEXISTENTE
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: TURNO_INEXISTENTE}
+        '409':
+          description: PAGO_NO_CONFIRMADO u otro conflicto de elegibilidad o idempotencia
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: PAGO_NO_CONFIRMADO}
+        '415':
+          description: FORMATO_NO_SOPORTADO
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: FORMATO_NO_SOPORTADO}
+        '502':
+          description: RESPUESTA_TURNOS_INVALIDA
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: RESPUESTA_TURNOS_INVALIDA}
+        '503':
+          description: PERSISTENCIA_NO_DISPONIBLE
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: PERSISTENCIA_NO_DISPONIBLE}
+        '504':
+          description: TURNOS_TIEMPO_AGOTADO
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: TURNOS_TIEMPO_AGOTADO}
+  /turnos/{id}/autorizaciones-inspeccion:
+    servers: [{url: 'http://turnos-pagos:8081'}]
+    post:
+      operationId: autorizarInspeccion
+      summary: Autoriza el inicio para un turno elegible
+      security: [{TokenInterno: []}]
+      parameters:
+        - $ref: '#/components/parameters/Idempotencia'
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64, minimum: 1}
+          example: 101
+        - name: X-Request-Id
+          in: header
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+            example: {}
+      responses:
+        '200':
+          description: Recurso persistido devuelto al repetir la clave
+          headers:
+            X-Request-Id:
+              schema: {type: string, format: uuid}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Autorizacion'}
+        '201':
+          description: Recurso creado
+          headers:
+            X-Request-Id:
+              schema: {type: string, format: uuid}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Autorizacion'}
+        '400':
+          description: SOLICITUD_INVALIDA
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: SOLICITUD_INVALIDA}
+        '401':
+          description: CREDENCIAL_INVALIDA
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: CREDENCIAL_INVALIDA}
+        '404':
+          description: TURNO_INEXISTENTE
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: TURNO_INEXISTENTE}
+        '409':
+          description: PAGO_NO_CONFIRMADO u otro conflicto de elegibilidad o idempotencia
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: PAGO_NO_CONFIRMADO}
+        '415':
+          description: FORMATO_NO_SOPORTADO
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: FORMATO_NO_SOPORTADO}
+        '503':
+          description: PERSISTENCIA_NO_DISPONIBLE
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {codigo: PERSISTENCIA_NO_DISPONIBLE}
+components:
+  parameters:
+    Idempotencia:
+      in: header
+      name: Idempotency-Key
+      required: true
+      schema: {type: string, pattern: '^[A-Za-z0-9._-]{1,128}$'}
+      example: demo-101
+  securitySchemes:
+    Jwt: {type: http, scheme: bearer, bearerFormat: JWT}
+    TokenInterno: {type: http, scheme: bearer}
+  schemas:
+    Inicio:
+      type: object
+      required: [turnoId]
+      properties:
+        turnoId: {type: integer, format: int64, minimum: 1}
+    Autorizacion:
+      type: object
+      required: [autorizacionId, turnoId]
+      properties:
+        autorizacionId: {type: string, format: uuid, example: a2c049d7-e752-4725-b23a-209578a8d590}
+        turnoId: {type: integer, format: int64, example: 101}
+    Inspeccion:
+      allOf:
+        - $ref: '#/components/schemas/Autorizacion'
+        - type: object
+          required: [inspeccionId, estado]
+          properties:
+            inspeccionId: {type: string, format: uuid, example: 53247794-17ef-47c4-ae52-fd834f9c4175}
+            estado: {type: string, enum: [INICIADA], example: INICIADA}
+    Error:
+      type: object
+      required: [codigo]
+      properties:
+        codigo: {type: string}
