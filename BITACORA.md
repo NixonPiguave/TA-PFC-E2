@@ -27,7 +27,8 @@ Kevin García
   - [`47730df`](https://github.com/NixonPiguave/TA-PFC-E2/commit/47730df) — C4 nivel 3 de Inspecciones.
   - [`435794e`](https://github.com/NixonPiguave/TA-PFC-E2/commit/435794e) — Arquitectura y CAP/PACELC de E2.
 
-2026-12-01 — Sesión de trabajo individual — Líder de Desarrollo
+## 2026-12-01 — Sesión de trabajo individual — Líder de Desarrollo
+
 Diego Giraldo
 
 - **Participación** — Trabajo individual del Líder de Desarrollo.
