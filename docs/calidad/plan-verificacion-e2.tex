@@ -1,0 +1,67 @@
+\section{Plan de verificación de Calidad}
+\label{sec:plan-verificacion-e2}
+
+\subsection{Objetivo y preparación}
+
+Como responsable de Calidad, defino las comprobaciones del diseño, del contrato y de la prueba de concepto de E2. Los procedimientos detallados se conservan en \path{docs/calidad/plan-verificacion-e2.md}. Los diez grupos VC-RF cubren los 41 criterios inventariados en la sección~\ref{sec:trazabilidad-e2}; la tabla siguiente organiza los controles adicionales de E2.
+
+Antes de ejecutar registraré la revisión del código, fecha y hora de Ecuador, sistema operativo, versiones de Docker y Compose, imágenes y puertos. Desarrollo debe facilitar el contrato aprobado, las instrucciones de arranque, cuentas ficticias con distintos permisos, el mecanismo de tokens y turnos sintéticos elegibles e inválidos. Cada escenario utiliza datos independientes, salvo el que comprueba reintentos. Las pruebas empiezan pendientes de ejecución.
+
+La revisión documental del C4 disponible y su relación con los controles se recoge en la sección~\ref{sec:revision-c4-calidad}.
+
+\subsection{Casos para la prueba de concepto y controles de E2}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X@{}}
+\caption{Comprobaciones planificadas; todos los casos pendientes de ejecución}\label{tab:plan-casos-e2}\\
+\toprule
+\textbf{Caso} & \textbf{Relación} & \textbf{Procedimiento y resultado esperado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Caso} & \textbf{Relación} & \textbf{Procedimiento y resultado esperado} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+VC-E2-01 & Contenedores. & Desde una copia limpia, ejecutar los pasos del README, validar Compose y levantar Gateway, dos servicios y sus bases; broker si se usa. Comprobar salud real y conservar la salida sin publicar secretos. \\
+VC-E2-02 & OpenAPI. & Validar \path{api/openapi.yaml}, registrando herramienta, versión, comando y salida sin errores. Revisar además parámetros, ejemplos, respuestas, seguridad y reglas de diseño; la sintaxis válida no prueba la corrección semántica. \\
+VC-E2-03 & RF-01 y RF-03. & Obtener JWT por el mecanismo acordado y llamar al endpoint de la prueba a través del Gateway con un turno nuevo, habilitado y pagado. Contrastar respuesta y registros vinculados con el contrato. \\
+VC-E2-04 & RF-03. & Llamar sin token con datos independientes: rechazo 401 documentado, sin nueva autorización ni inspección y sin detalles internos. \\
+VC-E2-05 & RF-01, RF-03 y RNF-06. & Probar JWT alterado y vencido, y rol insuficiente con JWT válido. Comprobar 401 o 403 según la causa, ausencia de efectos de negocio y renovación por el mecanismo acordado. \\
+VC-E2-06 & RNF-03. & Probar tres turnos inexistentes, tres con pago pendiente y tres no habilitados: nueve rechazos sin creación de autorización válida ni inspección. Añadir un control elegible que funcione. \\
+VC-E2-07 & RNF-04. & Tras crear una operación, repetirla diez veces con la misma clave. Conservar identificadores y un solo registro por servicio. En otro turno, dos solicitudes simultáneas con claves distintas no deben producir duplicados. \\
+VC-E2-08 & RNF-02. & Detener el proveedor y, en otro caso, demorar su respuesta más que el timeout efectivo. Comprobar error controlado y ninguna inspección confirmada sin autorización. Registrar tiempos configurados y observados. \\
+VC-E2-09 & RNF-02 y RNF-04. & Provocar pérdida de respuesta después de guardar autorización y reintentar con la misma clave. Recuperar la autorización original y como máximo una inspección. Verificar límites y esperas de los reintentos configurados. \\
+VC-E2-10 & Resiliencia. & Con la política de Arquitectura, provocar fallas para observar el disyuntor cerrado, abierto y semiabierto. Durante la apertura deben limitarse las llamadas al proveedor y conservarse las reglas de autorización. \\
+VC-E2-11 & RNF-05. & Inventariar diez inspecciones confirmadas y sus autorizaciones; reiniciar servicios y bases conservando volúmenes. Debe mantenerse el 100\,\% de los identificadores, vínculos y estados. \\
+VC-E2-12 & RNF-06. & Probar cinco llamadas internas sin credencial y cinco con credencial inválida, más un control válido. Las diez negativas no deben modificar negocio. Comprobar la separación de credenciales internas y de cliente acordada. \\
+VC-E2-13 & Gateway y bases. & Contrastar ruta, destino y método con contrato y configuración. Verificar bases independientes y que puertos publicados o rutas alternativas no permitan eludir la protección. \\
+VC-E2-14 & Límite de solicitudes. & Superar el límite documentado y comprobar 429, formato de error y recuperación al finalizar la ventana. Registrar identidad o cliente utilizado. \\
+VC-E2-15 & Coherencia. & Comparar requisitos, matriz, C4, OpenAPI, cambios y ADR. No debe quedar un RF sin vínculo ni un servicio de negocio sin requisito al cierre. Contrastar los endpoints ejecutados con el contrato. \\
+VC-E2-16 & Mensajería. & Si existe broker, detener consumidor, publicar y restaurarlo para observar entrega, reintentos y duplicados. Si no existe, revisar la justificación por requisitos y marcar el ensayo como no aplicable. \\
+VC-E2-17 & Secretos. & Revisar archivos versionados, cambios y contexto de construcción. Verificar ejemplos sin secretos reales, configuración local excluida y evidencias sin contraseñas ni tokens completos. \\
+VC-E2-18 & Documento. & Regenerar el informe desde una copia limpia conforme al README y comprobar los requisitos de entrega: páginas nuevas, referencias, video, acceso público, formativa y PDF SGA de una página con URL en una línea. \\
+\end{xltabular}
+\endgroup
+
+\subsection{Rendimiento y criterio de registro}
+
+RNF-01 establece un criterio técnico local de p95 de 100 ms o menos para 1, 5 y 10 usuarios simultáneos, con 100 solicitudes medidas por escenario. Mediré la ruta externa con Gateway y JWT, separaré el calentamiento y conservaré duraciones, códigos y errores. El p95 será la observación 95 de las 100 duraciones ordenadas. Los resultados se registrarán únicamente después de ejecutar las pruebas en el entorno documentado.
+
+Para cada caso registraré revisión, entorno, precondiciones, comando, datos ficticios, resultado esperado y observado, estado, evidencia e issue si existe un defecto. Los estados serán pendiente, aprobado, fallido, bloqueado o no aplicable con justificación. Un caso solo se aprueba después de ejecutarlo con evidencia y comprobar todas sus condiciones.
+
+\subsection{Evidencias previstas y dependencias}
+
+Obtendré las cuatro capturas requeridas con usuario, máquina, fecha y hora visibles:
+\begin{enumerate}
+\item Arranque con Docker Compose y contenedores saludables.
+\item Validación de OpenAPI sin errores.
+\item Llamada exitosa con token a través del Gateway.
+\item Llamada rechazada sin token.
+\end{enumerate}
+
+Usaré el token desde una variable local sin imprimirlo. Coordinaré las fotografías y el video con el equipo. Ejecutaré las comprobaciones cuando estén disponibles el contrato y el entorno funcional.

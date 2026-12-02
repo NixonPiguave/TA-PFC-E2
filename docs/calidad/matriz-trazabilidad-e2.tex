@@ -42,3 +42,48 @@ RF-10 & Clasificación vehicular. & VC-RF10: clasificar con datos completos; inf
 \endgroup
 
 La cobertura inventariada es de \textbf{10 requisitos y 41 criterios}. La cobertura con vínculos confirmados de E2 todavía no se ha determinado. La tabla es una base de trabajo de Calidad y no se presenta como la matriz final exigida para el cierre de la entrega.
+
+\subsection{Fundamento de la revisión de Calidad}
+Ponce \emph{et al.}~\cite{ponce2025testing} organizan las pruebas de microservicios por objetivos, niveles y estrategias, y distinguen la comprobación funcional de atributos como rendimiento y fiabilidad. Como aplicación al RTV, separo el inventario de requisitos y criterios de la posterior comprobación del contrato y de la ejecución de las operaciones. La presencia de una fila en la matriz no constituye evidencia de que una prueba haya sido superada.
+
+Miao, Shaafi y Song~\cite{miao2025generation} revisan la generación de pruebas de microservicios y destacan las comprobaciones de contratos y regresión frente a dependencias entre servicios. Para esta matriz, utilizaré los criterios de aceptación del RTV como base de cobertura y, al disponer del contrato aprobado, los relacionaré con sus operaciones y con los casos positivos y negativos que verificaré. Esta relación es una aplicación al proyecto; las fuentes no establecen la descomposición ni las rutas del RTV.
+
+\subsection{Interacciones que debo comprobar}
+
+En el flujo de inicio de una inspección, revisaré que la comprobación del turno y del pago se relacione con una autorización válida y con el registro de la inspección. Identificaré la solicitud recibida a través del Gateway, la interacción entre servicios y sus efectos en los datos, conforme al contrato aprobado.
+
+Comprobaré por separado la autenticación del personal, sus permisos y las credenciales de comunicación entre servicios. Una credencial interna no demuestra por sí sola que se cumplan el inicio de sesión de RF-01 ni la gestión de roles y permisos de RF-02 y RF-03.
+
+Para cada interacción registraré servicio de origen y destino, operación, seguridad, respuesta y casos de error. Los nombres de las rutas y los códigos se tomarán del OpenAPI aprobado. Las pruebas verificarán que no se confirme una inspección sin la autorización requerida y que los reintentos no dupliquen registros.
+
+\subsection{Revisión de Calidad del C4 publicado}
+\label{sec:revision-c4-calidad}
+
+Revisé el C4 de componentes de Inspecciones en su archivo editable y su imagen exportada. El archivo editable se encuentra en:
+\begin{quote}
+\path{docs/diagramas/c4-componentes-inspecciones.drawio}
+\end{quote}
+El diagrama identifica el controlador de Inspecciones, el soporte HTTP, el componente Claves, ClienteTurnos y la base propia de Inspecciones, además de Turnos y Pagos como servicio externo. La entrada mediante Gateway y JWT se presenta como una propuesta de diseño.
+
+Relaciono esta revisión documental con las comprobaciones del plan:
+\begin{itemize}
+\item \textbf{VC-E2-03, VC-E2-04 y VC-E2-13:} contrastar el enrutamiento propuesto del Gateway hacia Inspecciones y la validación de acceso con el contrato y la configuración efectivos.
+\item \textbf{VC-E2-07 y VC-E2-11:} verificar que la reserva de claves y los registros de inspección mantengan la idempotencia y la persistencia descritas en el diseño.
+\item \textbf{VC-E2-08 y VC-E2-09:} comprobar el tratamiento de caída, demora y recuperación en la interacción de ClienteTurnos con Turnos y Pagos.
+\end{itemize}
+
+El C4 disponible describe el flujo de inicio de inspección; no especifica por completo las operaciones de identidad, roles, auditoría y ficha vehicular del inventario. Sus vínculos permanecen pendientes hasta completar la descomposición y el OpenAPI. La revisión del diagrama no acredita la ejecución de los casos.
+
+\subsection{Condiciones para completar y cerrar la matriz}
+
+\begin{enumerate}
+\item Completaré con Arquitectura la revisión del C4 de Inspecciones y de la descomposición general, y recibiré el contrato OpenAPI acordado con Desarrollo.
+\item Completaré, para cada RF, el servicio responsable, método y ruta exactos, identificador de operación y evento cuando corresponda. Los eventos se tomarán del diseño aprobado.
+\item Revisaré la cobertura de los 41 criterios, incluyendo los casos negativos. En RF-02.4 comprobaré que un cambio de roles se aplique a la siguiente solicitud protegida, también si el JWT se emitió antes del cambio.
+\item Contrastaré las reglas de placa, catálogos, ejes, peso y clasificación con los criterios del RTV y las precisiones del dominio que aporte el equipo. No estableceré rangos ni reglas normativas sin respaldo.
+\item Elaboraré la trazabilidad inversa: cada microservicio de negocio deberá tener al menos un RF asociado. El Gateway, las bases y el broker se identificarán como infraestructura de soporte.
+\item Distinguiré operaciones especificadas de operaciones implementadas en la prueba mínima. La funcionalidad posterior mantendrá su estado pendiente de ejecución.
+\item Revisaré que matriz, requisitos, C4, OpenAPI, cambios y ADR describan la misma versión. Registraré las diferencias para que el rol responsable las resuelva.
+\end{enumerate}
+
+El inventario y las reglas de revisión establecen la cobertura documental prevista. La matriz final, la validación del contrato y las evidencias de ejecución se completarán en los aportes posteriores, con sus dependencias disponibles.

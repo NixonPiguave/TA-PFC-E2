@@ -1,0 +1,109 @@
+# Plan de verificación de Calidad — TA-PFC-E2
+
+Fecha de preparación: 1 de diciembre de 2026.  
+Responsabilidad: Calidad.  
+Estado: planificación y revisión documental; pruebas de E2 pendientes de ejecución.
+
+## 1. Objetivo y alcance
+
+Como responsable de Calidad, defino la cobertura y los criterios con los que comprobaré el diseño, el contrato y la prueba de concepto del RTV. El plan desarrolla el inventario de RF-01 a RF-10 y sus 41 criterios de aceptación, junto con RNF-01 a RNF-06. Las pruebas permanecen pendientes hasta disponer del contrato aprobado y del entorno funcional.
+
+La matriz se integra en `docs/informe.tex` mediante `\input{calidad/matriz-trazabilidad-e2}` y la síntesis del plan mediante `\input{calidad/plan-verificacion-e2}`. Este archivo Markdown conserva los procedimientos detallados. La integración del documento del equipo corresponde a Documentación.
+
+## Revisión de la arquitectura disponible
+
+Revisé el C4 de componentes de Inspecciones publicado en `docs/diagramas/c4-componentes-inspecciones.drawio` y su imagen. El diagrama permite relacionar Gateway e Inspecciones con VC-E2-03, VC-E2-04 y VC-E2-13; el componente Claves y la base propia con VC-E2-07 y VC-E2-11; y ClienteTurnos con VC-E2-08 y VC-E2-09. La entrada con Gateway y JWT está indicada como propuesta y deberá contrastarse con el OpenAPI y la configuración efectiva. Las operaciones no descritas en ese C4 continúan pendientes de vinculación.
+
+## 2. Alcance y estados
+
+El diseño y el contrato deben cubrir los requisitos acordados. La prueba de concepto de E2 debe levantar Gateway, Inspecciones y Turnos y Pagos con sus bases; también el broker si se adopta. Debe demostrar al menos una operación del contrato con autenticación a través del Gateway. La implementación completa del negocio corresponde a la etapa posterior.
+
+| Estado | Significado |
+|---|---|
+| Propuesto | Servicio, ruta o criterio pendiente de acuerdo técnico. |
+| Pendiente | Caso definido que todavía no se ha ejecutado. |
+| Aprobado | Caso ejecutado con evidencia cuyo resultado satisface el criterio. |
+| Fallido | Caso ejecutado con evidencia que muestra incumplimiento. |
+| Bloqueado | No se pudo ejecutar por una dependencia identificada; no equivale a aprobado. |
+| No aplica | Decisión justificada por el diseño aprobado, por ejemplo ausencia de broker. |
+
+Todos los casos VC-RF y VC-E2 de este documento comienzan **pendientes**. Los vínculos de la matriz se completarán con las rutas y operaciones acordadas por Arquitectura y Desarrollo antes de utilizarlas como oráculo de prueba. Ningún porcentaje de cobertura documental se presenta como porcentaje de pruebas aprobadas.
+
+## 3. Preparación de cada ejecución
+
+Antes de ejecutar registraré el commit exacto de E2, fecha y hora con zona UTC-5, sistema operativo, versiones de Docker y Compose, puertos, imagen y versión de PostgreSQL y herramienta de llamadas HTTP. Conservaré los comandos empleados y las respuestas completas sin secretos. La configuración de prueba utilizará datos sintéticos identificables.
+
+Desarrollo debe proporcionar las instrucciones del README, el contrato aprobado, el método de obtención de tokens, cuentas ficticias con roles distintos y datos para turnos válidos, inexistentes, no habilitados y con pago pendiente. Cada escenario utilizará un turno nuevo, salvo los que comprueban reintentos. Las claves de idempotencia y los identificadores se conservarán para relacionar respuestas y registros.
+
+Las verificaciones de persistencia se realizarán en un entorno de pruebas y con volúmenes conservados. Para comparar datos antes y después, Calidad podrá consultar cada base con sus credenciales de prueba o un mecanismo de inspección acordado; esta comprobación no autoriza a un microservicio a acceder a la base de otro.
+
+## 4. Cobertura funcional del diseño y del contrato
+
+Cada grupo conserva los criterios de aceptación del RTV en su orden original. En E2 comprobaré que el contrato permita verificarlos; su ejecución completa se programará cuando la funcionalidad esté disponible. Los campos y códigos concretos se tomarán del OpenAPI aprobado, evitando inventar límites o reglas de clasificación.
+
+| Caso | RF y criterios de aceptación | Comprobaciones previstas |
+|---|---|---|
+| VC-RF01 | RF-01, CA1–CA4 | Cuenta activa y credenciales válidas establecen sesión asociada al usuario; credenciales incorrectas no crean sesión; cuenta deshabilitada no ingresa; usuario o contraseña ausentes producen validación. |
+| VC-RF02 | RF-02, CA1–CA4 | Administrador asigna roles y consulta su persistencia; usuario sin permiso no altera asignaciones; cuenta o rol inexistente rechaza el cambio completo; la siguiente operación protegida aplica los permisos actualizados, incluso con un JWT emitido antes del cambio. |
+| VC-RF03 | RF-03, CA1–CA4 | Rol permitido accede sujeto al negocio; rol insuficiente no consulta ni modifica datos restringidos; sesión inválida se rechaza; la llamada HTTP directa conserva los controles. |
+| VC-RF04 | RF-04, CA1–CA5 | Roles y registro de placa generan auditoría con usuario, fecha, hora, acción, registro y resultado; filtros devuelven coincidencias; usuario sin permiso no consulta; la aplicación no permite modificar ni borrar historial; registros sin contraseñas ni tokens completos. |
+| VC-RF05 | RF-05, CA1–CA4 | Placa válida se guarda y recupera; placa ausente o fuera del formato acordado se rechaza; la misma placa en el mismo período no crea duplicados ni altera la ficha previa. |
+| VC-RF06 | RF-06, CA1–CA4 | Tipo de catálogo se guarda y consulta; tipo ausente impide continuar la revisión; tipo ajeno al catálogo se rechaza; cambiar el tipo recalcula la clasificación antes de asignar línea. |
+| VC-RF07 | RF-07, CA1–CA4 | Uso de catálogo se guarda; uso ausente impide guardar; cambio frente a la revisión anterior indica impronta; auditoría conserva valor anterior y nuevo. |
+| VC-RF08 | RF-08, CA1–CA4 | Ejes enteros dentro del rango se guardan; valor vacío, no entero o fuera de rango se rechaza; incompatibilidad con el tipo se rechaza; cambio de ejes recalcula clasificación. |
+| VC-RF09 | RF-09, CA1–CA4 | Peso positivo en kg se guarda; vacío, cero, negativo o no numérico se rechaza; fuera del rango del tipo solicita confirmación antes de guardar; cambiar peso recalcula clasificación. |
+| VC-RF10 | RF-10, CA1–CA4 | Datos completos producen categoría; datos incompletos indican qué falta y no asignan categoría; combinación incompatible impide asignar línea; categoría y fecha quedan registradas y la misma categoría se utiliza para línea y tarifa. |
+
+La cobertura planificada comprende **10 RF y 41 criterios de aceptación**. Un caso agrupado solo se aprobará si se verifican todos sus criterios aplicables. Las operaciones aún no implementadas conservarán el estado pendiente de ejecución, aunque su especificación documental sea correcta.
+
+## 5. Prueba de concepto y controles de E2
+
+Los números de entregable corresponden a la consigna de E2.
+
+| Caso | Relación | Procedimiento y resultado esperado |
+|---|---|---|
+| VC-E2-01 | Contenedores; entregables 8 y 13 | Desde una copia limpia y siguiendo README, preparar configuración local y ejecutar `docker compose config --quiet`, `docker compose up --build -d` y `docker compose ps`. Gateway, dos servicios y sus bases deben alcanzar los estados saludables previstos; broker incluido si existe. Guardar salida y salud real, sin publicar la configuración resuelta con secretos. |
+| VC-E2-02 | OpenAPI; entregable 5 | Ejecutar el validador acordado sobre `api/openapi.yaml`; registrar nombre, versión, comando y salida. Debe aceptar OpenAPI 3 sin errores. Revisar además parámetros, ejemplos, códigos, seguridad, versionado, paginación cuando corresponda y formato único de errores. La validación sintáctica no sustituye la revisión semántica. |
+| VC-E2-03 | RF-01, RF-03; entregables 4, 7 y 13 | Obtener un JWT mediante el procedimiento aprobado y llamar por Gateway al endpoint de la prueba con un turno nuevo, habilitado y pagado. Comparar HTTP, cabeceras relevantes y cuerpo con OpenAPI; verificar autorización e inspección vinculadas. La ruta y el método se tomarán del contrato E2 aprobado; Calidad no fija una ruta nueva en este plan. |
+| VC-E2-04 | RF-03; entregables 4, 7 y 13 | Repetir sin `Authorization`, usando datos independientes. Se espera 401 documentado, sin nueva inspección ni autorización y sin datos internos en la respuesta. |
+| VC-E2-05 | RF-01, RF-03 y RNF-06; entregable 7 | Probar JWT con firma alterada y JWT vencido, y rol insuficiente con un JWT válido. Se esperan los errores acordados: 401 para autenticación inválida y 403 para falta de permiso; sin efectos de negocio. Probar renovación por el mecanismo documentado. También verificar emisor y audiencia cuando los defina la política de tokens. |
+| VC-E2-06 | RNF-03 | Ejecutar tres turnos inexistentes, tres con pago pendiente y tres no habilitados. Los nueve intentos deben rechazarse sin autorización válida ni inspección; un control elegible debe funcionar. Códigos y cuerpos según el contrato E2. |
+| VC-E2-07 | RNF-04 | Crear con una clave y un turno nuevos; repetir diez veces la misma solicitud con la misma clave. Debe conservarse una autorización y una inspección con los mismos identificadores. En escenario separado, dos solicitudes simultáneas con claves distintas para un turno no deben crear duplicados; revisar ambas bases. |
+| VC-E2-08 | RNF-02; entregable 9 | Detener Turnos y Pagos y solicitar inicio por Gateway. En otro escenario, provocar una demora superior al timeout configurado. Debe existir error controlado, dentro del presupuesto acordado de la cadena, y ninguna inspección confirmada sin autorización. Registrar la configuración efectiva de espera de la llamada interna y del Gateway. |
+| VC-E2-09 | RNF-02 y RNF-04; entregable 9 | Provocar respuesta perdida después de guardar autorización, recuperar el proveedor y reintentar con la misma clave. Debe recuperarse la autorización original y completarse como máximo una inspección. Si se configuran reintentos automáticos, comprobar límite, espera y tipos de error reintentables; no reintentar rechazos de negocio como si fueran fallas transitorias. |
+| VC-E2-10 | Resiliencia; entregable 9 | Según umbral, ventana y recuperación documentados, provocar fallas para observar el circuit breaker en cerrado, abierto y semiabierto. Durante apertura no se deben seguir acumulando llamadas al proveedor ni confirmar operaciones sin autorización. Una respuesta aislada 503 no demuestra funcionamiento del disyuntor. |
+| VC-E2-11 | RNF-05; entregable 8 | Preparar diez inspecciones confirmadas y sus autorizaciones; inventariar identificadores, vínculos y estados. Reiniciar servicios y bases conservando volúmenes. Debe conservarse el 100 % de esos registros y de sus vínculos. No confundir reinicio con restauración de respaldo. |
+| VC-E2-12 | RNF-06; entregable 7 | Sobre el punto interno de autorización, ejecutar cinco llamadas sin credencial de servicio y cinco con credencial inválida, además de un control válido. Las diez negativas no deben modificar negocio. Comprobar que un token de cliente no sustituya automáticamente una credencial interna si la política no lo autoriza. |
+| VC-E2-13 | Gateway y bases; entregables 3, 4 y 8 | Contrastar rutas externas, destino y método con OpenAPI y configuración. Verificar que bases y puertos internos no queden publicados sin necesidad y que cada servicio use su propia base. Probar que las rutas protegidas no se eludan por un puerto público alternativo. |
+| VC-E2-14 | Gateway; entregable 4 | Configurar el límite documentado de solicitudes y superarlo con datos de prueba. Verificar 429 y el formato de error del contrato; comprobar recuperación al finalizar la ventana. Registrar cliente o identidad usada y no interpretar límites como fallas del servicio de negocio. |
+| VC-E2-15 | Contrato y trazabilidad; entregables 2, 3, 5, 10 y 12 | Comparar los 10 RF y 41 criterios con matriz, C4, ADR, cambios y operaciones del contrato. No debe faltar ningún RF ni aparecer un servicio de negocio sin requisito. Para endpoints ejecutados, validar códigos, tipos, campos y ejemplos frente al contrato; registrar diferencias concretas. |
+| VC-E2-16 | Mensajería; entregable 6 | Si existe broker, revisar eventos, esquemas, productor, consumidor y persistencia. Detener consumidor, publicar un evento y restaurarlo para observar la política real de entrega, reintentos y duplicados. Si no se usa broker, revisar la justificación basada en requisitos y marcar el ensayo de entrega como no aplicable. |
+| VC-E2-17 | Seguridad; entregables 7 y 8 | Revisar archivos versionados y cambios antes de publicarlos. `.env.example` contiene nombres y ejemplos sin valores reales; `.env` y credenciales locales quedan excluidos. Verificar Dockerfiles y contexto de construcción para evitar copiar secretos a las imágenes. No guardar tokens completos en evidencias ni documentos. |
+| VC-E2-18 | Documento y entrega | Desde otra copia limpia, regenerar el informe acumulativo con `pdflatex → biber → pdflatex → pdflatex`, conforme al README. Comprobar extensión de contenido nuevo exigida por la consigna, referencias y figuras. Revisar también repo público, formativa vinculada entregada, video de 5–7 minutos y PDF SGA de una página con URL completa en una sola línea. |
+
+Las configuraciones de límites, reintentos y disyuntor deben proceder de las decisiones de Arquitectura; este plan no fija umbrales nuevos sin acuerdo. Los ensayos de falla y recuperación requieren datos y mecanismos de inyección de fallas preparados por Desarrollo. Una limitación de la prueba mínima se documentará y no se registrará como una comprobación superada.
+
+## 6. Rendimiento y continuidad con los RNF
+
+RNF-01 establece un criterio técnico local de p95 de 100 ms o menos para cada escenario de 1, 5 y 10 usuarios, con 100 solicitudes medidas por escenario. La medición incluirá Gateway y JWT y se realizará en el entorno documentado de esta entrega.
+
+Cuando el entorno esté disponible, mediré por la ruta externa, registraré calentamiento por separado y conservaré las 100 duraciones por escenario, códigos y porcentaje de errores. El p95 será la observación 95 de las 100 duraciones ordenadas; se conservarán fallas y tiempos agotados para no ocultarlos. Usaré turnos independientes y documentaré el equipo y configuración. Si el equipo cambia la meta, el registro de cambios y el ADR correspondiente deberán expresar evidencia, motivo y nuevo criterio antes de evaluar la corrida; no se ajustará el umbral para convertir un resultado fallido en aprobado. La prueba de concepto mínima no sustituye la evaluación completa de rendimiento posterior.
+
+## 7. Evidencias y registro de resultados
+
+Al ejecutar crearé una carpeta de resultados de E2 identificada por fecha y revisión. Guardaré los registros de prueba y estas cuatro capturas obligatorias, con usuario del prompt, nombre de máquina, fecha y hora visibles:
+
+1. `docker compose up` y comprobación de contenedores saludables.
+2. Validación de `api/openapi.yaml` sin errores.
+3. Llamada exitosa a través del Gateway con token.
+4. Llamada rechazada por el Gateway sin token.
+
+Para demostrar autenticación sin publicar secretos, cargaré el token en una variable local y ejecutaré la llamada usando la variable, sin imprimir su valor ni el cuerpo de la respuesta que lo emite. Las capturas mostrarán comando y respuesta reales; no se editarán para sustituir usuario, fecha, resultados u otros datos.
+
+Cada resultado debe registrar ID del caso, revisión, entorno, precondiciones, comando, datos ficticios, resultado esperado, resultado observado, estado, ruta de evidencia e issue si hubo defecto. Los casos agrupados deben detallar sus subcomprobaciones. Los defectos incluirán pasos de reproducción y se cerrarán después de repetir la comprobación sobre la corrección. Hasta ejecutar las pruebas no se crean filas de resultados aprobados ni carpetas con capturas de ejemplo.
+
+## 8. Revisión del plan y dependencias
+
+Este plan desarrolla la cobertura inicial de los 10 RF y sus 41 criterios, el vínculo con los seis RNF y los controles específicos de E2. La revisión realizada es documental; la validación del OpenAPI y la ejecución en Docker se realizarán al disponer del contrato y del entorno de pruebas.
+
+Para continuar necesito las decisiones de Arquitectura sobre responsables, rutas, autenticación y comunicación; el contrato y el entorno funcional de Desarrollo; y el documento acumulativo de Documentación. Al recibirlos, actualizaré la matriz, registraré riesgos y verificaré los resultados conforme a este plan.
