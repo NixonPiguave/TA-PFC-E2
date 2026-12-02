@@ -2,4 +2,12 @@
 \section{Contrato del API REST}
 \label{sec:contrato-api}
 
-% Escribir aqui el contenido de esta seccion.
+El contrato OpenAPI 3.0.3 de la prueba se guarda en \texttt{api/openapi.yaml}. La entrada pública usa el prefijo \texttt{/api/v1}, nombres de recursos en plural y JSON. Las operaciones de la prueba son puntuales y carecen de colecciones paginadas. El cuerpo de error tiene el campo \texttt{codigo} y la correlación de solicitudes usa \texttt{X-Request-Id}.
+
+\begin{itemize}
+\item \texttt{POST /api/v1/inspecciones} recibe el JWT, \texttt{Idempotency-Key} y un objeto con \texttt{turnoId}. Devuelve 201 al crear y 200 al repetir una solicitud ya registrada con la misma clave. Una solicitud sin JWT recibe 401.
+\item \texttt{POST /inspecciones} es el destino interno del Gateway. Recibe el mismo cuerpo y la misma clave. Devuelve los identificadores de la inspección y de su autorización al confirmar el registro.
+\item \texttt{POST /turnos/\{id\}/autorizaciones-inspeccion} recibe el identificador en la ruta, la clave de idempotencia, la correlación y la credencial interna. Para un turno pagado y habilitado devuelve la autorización. Un turno inexistente produce 404 y un pago pendiente produce 409.
+\end{itemize}
+
+Las rutas adicionales de la matriz y su convención de paginación requieren cotejo con el diseño final del equipo.
