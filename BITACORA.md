@@ -13,3 +13,16 @@ Nixon Antonio Piguave Montaño
   - [`1c39322`](https://github.com/NixonPiguave/TA-PFC-E2/commit/1c39322d53fdf3f38f309c8105ee21ff6301e5a7) — Agrego portada e inventario de trazabilidad del RTV. 
   - [`ba0ebb8`](https://github.com/NixonPiguave/TA-PFC-E2/commit/ba0ebb8b5350ede6ec40e7e4f235eb0714ab2d42) — agrego el plan de verificación y completa la estructura de carpetas del RTV. 
 - **Dependencias:** completar la descomposición y su revisión con Arquitectura, y recibir el OpenAPI y el entorno de Desarrollo para completar los vínculos y ejecutar las comprobaciones.
+
+## 2026-12-01 — Sesión de trabajo individual — Arquitectura
+
+Kevin García
+
+- **Participación:** trabajo individual de Arquitectura.
+- **Qué hice:** preparé el C4 nivel 3 de Inspecciones en blanco y negro y documenté la propiedad de los datos, el flujo de autorización y los criterios CAP/PACELC de cada servicio.
+- **Decisiones:** mantuve la autorización REST síncrona de E1 como base y documenté como propuesta de E2 la ruta pública del Gateway. Dejé borradores locales de los ADR de Gateway, comunicación y despliegue para revisar con el equipo.
+- **Verificación realizada:** cotejé los componentes, las rutas y la propiedad de los datos con los controladores y esquemas SQL de E1. Comprobé las siete conexiones del archivo editable, los dos colores del PNG y los enlaces al C4 publicados en `main`.
+- **Pendiente:** acordar con Diego las rutas, JWT y comprobaciones de salud. Revisar con Nixon los casos de falla y recuperación. La ejecución del Gateway y de Docker Compose queda pendiente.
+- **Commits publicados:**
+  - [`47730df`](https://github.com/NixonPiguave/TA-PFC-E2/commit/47730df) — C4 nivel 3 de Inspecciones.
+  - [`435794e`](https://github.com/NixonPiguave/TA-PFC-E2/commit/435794e) — Arquitectura y CAP/PACELC de E2.
