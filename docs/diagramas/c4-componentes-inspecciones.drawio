@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="rtv-inspecciones-c4" name="C4 nivel 3">
+    <mxGraphModel page="1" pageWidth="1240" pageHeight="820" grid="1" gridSize="10" html="1" arrows="1" connect="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;C4 nivel 3 · Componentes de Inspecciones&lt;/b&gt;" style="text;html=1;fontColor=#000000;fontSize=31;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="26" width="1150" height="42" />
+        </mxCell>
+        <mxCell id="subtitle" value="RTV · Componentes de E1 y entrada propuesta para E2" style="text;html=1;fontColor=#000000;fontSize=17;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="66" width="1150" height="25" />
+        </mxCell>
+        <mxCell id="boundary" value="" style="rounded=1;fillColor=#FFFFFF;strokeColor=#000000;dashed=1;container=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="44" y="275" width="1152" height="365" />
+        </mxCell>
+        <mxCell id="scope" value="&lt;b&gt;Inspecciones · Contenedor Spring Boot&lt;/b&gt;" style="text;html=1;fontColor=#000000;fontSize=17;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="61" y="280" width="1100" height="32" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b style=&quot;font-size:19px&quot;&gt;API Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#000000&quot;&gt;Contenedor externo · Propuesta E2&lt;/span&gt;&lt;br&gt;&lt;br&gt;Valida el JWT de usuario y enruta POST /api/v1/inspecciones." style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="360" y="100" width="520" height="107" />
+        </mxCell>
+        <mxCell id="controller" value="&lt;b style=&quot;font-size:19px&quot;&gt;Inspecciones&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#000000&quot;&gt;Componente · Controlador Spring Boot&lt;/span&gt;&lt;br&gt;&lt;br&gt;Atiende POST /inspecciones, orquesta la autorización&lt;br&gt;y guarda el inicio cuando está confirmado." style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="375" y="321" width="490" height="122" />
+        </mxCell>
+        <mxCell id="http" value="&lt;b style=&quot;font-size:19px&quot;&gt;Api&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#000000&quot;&gt;Componente · Soporte HTTP&lt;/span&gt;&lt;br&gt;&lt;br&gt;Valida la solicitud y traduce errores.&lt;br&gt;InspeccionesApp registra la correlación." style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="74" y="500" width="324" height="116" />
+        </mxCell>
+        <mxCell id="keys" value="&lt;b style=&quot;font-size:19px&quot;&gt;Claves&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#000000&quot;&gt;Componente · Idempotencia&lt;/span&gt;&lt;br&gt;&lt;br&gt;Reserva la clave y valida su vínculo&lt;br&gt;con el turno." style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="458" y="500" width="324" height="116" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b style=&quot;font-size:19px&quot;&gt;ClienteTurnos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#000000&quot;&gt;Componente · Cliente HTTP&lt;/span&gt;&lt;br&gt;&lt;br&gt;Solicita la autorización y distingue&lt;br&gt;fallos, demora y respuesta inválida." style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="842" y="500" width="324" height="116" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b style=&quot;font-size:19px&quot;&gt;PostgreSQL de Inspecciones&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#000000&quot;&gt;Contenedor de datos&lt;/span&gt;&lt;br&gt;&lt;br&gt;Claves reservadas e inspecciones." style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="203" y="711" width="444" height="86" />
+        </mxCell>
+        <mxCell id="turnos" value="&lt;b style=&quot;font-size:19px&quot;&gt;Turnos y Pagos&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color:#000000&quot;&gt;Contenedor externo · Spring Boot&lt;/span&gt;&lt;br&gt;&lt;br&gt;Valida el turno y emite la autorización." style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="813" y="711" width="354" height="86" />
+        </mxCell>
+        <mxCell id="edge-0" style="edgeStyle=segmentEdgeStyle;html=1;rounded=0;endArrow=block;strokeColor=#000000;strokeWidth=2;dashed=1;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="gateway" target="controller">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption-0" value="POST /inspecciones" style="text;html=1;fontSize=13;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="639" y="249" width="235" height="34" />
+        </mxCell>
+        <mxCell id="edge-1" style="edgeStyle=segmentEdgeStyle;html=1;rounded=0;endArrow=block;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.05102040816326531;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="controller" target="http">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="400" y="463" />
+              <mxPoint x="236" y="463" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption-1" value="Validación HTTP" style="text;html=1;fontSize=13;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="257" y="474" width="235" height="34" />
+        </mxCell>
+        <mxCell id="edge-2" style="edgeStyle=segmentEdgeStyle;html=1;rounded=0;endArrow=block;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="controller" target="keys">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption-2" value="Reserva" style="text;html=1;fontSize=13;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="634" y="454" width="235" height="34" />
+        </mxCell>
+        <mxCell id="edge-3" style="edgeStyle=segmentEdgeStyle;html=1;rounded=0;endArrow=block;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.7959183673469388;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="controller" target="client">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="765" y="463" />
+              <mxPoint x="1004" y="463" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption-3" value="Solicita autorización" style="text;html=1;fontSize=13;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="829" y="474" width="235" height="34" />
+        </mxCell>
+        <mxCell id="edge-4" style="edgeStyle=segmentEdgeStyle;html=1;rounded=0;endArrow=block;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.10204081632653061;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="controller" target="db">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption-4" value="Lee y guarda por JDBC" style="text;html=1;fontSize=13;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="435" y="650" width="235" height="34" />
+        </mxCell>
+        <mxCell id="edge-5" style="edgeStyle=segmentEdgeStyle;html=1;rounded=0;endArrow=block;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.5;exitY=1.0;entryX=0.9391891891891891;entryY=0.0;" edge="1" parent="1" source="keys" target="db">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption-5" value="Reserva por JDBC" style="text;html=1;fontSize=13;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="631" y="676" width="235" height="34" />
+        </mxCell>
+        <mxCell id="edge-6" style="edgeStyle=segmentEdgeStyle;html=1;rounded=0;endArrow=block;strokeColor=#000000;strokeWidth=2;dashed=0;exitX=0.5;exitY=1.0;entryX=0.53954802259887;entryY=0.0;" edge="1" parent="1" source="client" target="turnos">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption-6" value="POST /turnos/{turnoId}/&lt;br&gt;autorizaciones-inspeccion" style="text;html=1;fontSize=13;align=left;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="829" y="647" width="235" height="34" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
