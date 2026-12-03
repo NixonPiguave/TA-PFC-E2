@@ -5,11 +5,11 @@
 
 Como responsable de Calidad, organizo RF-01 a RF-10 y sus 41 criterios de aceptación del sistema RTV. La matriz relacionará cada requisito con el servicio responsable, las operaciones del contrato y los casos de verificación correspondientes a esta entrega.
 
-La asignación definitiva de servicios corresponde a Arquitectura y las operaciones del contrato se acuerdan con Desarrollo. Los vínculos con servicios y operaciones permanecen pendientes de confirmación hasta disponer de esos documentos. La cobertura inventariada no representa funcionalidad implementada ni pruebas ejecutadas.
+El inventario funcional comprende el sistema RTV, mientras que el contrato revisado describe el flujo de autorización e inicio de inspecciones. La matriz distingue la cobertura funcional prevista de los vínculos documentados para ese flujo y de los resultados de ejecución.
 
 La revisión de Ponce \emph{et al.}~\cite{ponce2025testing} distingue objetivos, niveles y estrategias de prueba en microservicios. Para el RTV, utilizo los requisitos y sus criterios de aceptación como punto de partida de la cobertura que verificaré.
 
-\subsection{Inventario funcional y cobertura que debo revisar}
+\subsection{Inventario funcional y cobertura de verificación}
 Los identificadores VC-RF reservan los grupos de comprobación asociados a los requisitos. Cada grupo conserva todos los criterios de aceptación del RF correspondiente; una operación podrá cubrir más de un criterio.
 
 \begingroup
@@ -17,7 +17,7 @@ Los identificadores VC-RF reservan los grupos de comprobación asociados a los r
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.65cm}@{}}
-\caption{Inventario de trazabilidad para completar con el diseño aprobado de E2}\label{tab:trazabilidad-calidad-e2}\\
+\caption{Inventario funcional y relación con el contrato revisado de E2}\label{tab:trazabilidad-calidad-e2}\\
 \toprule
 \textbf{RF} & \textbf{Necesidad del RTV} & \textbf{Cobertura que debo contrastar} & \textbf{Servicio y operación de E2} \\
 \midrule
@@ -28,20 +28,20 @@ Los identificadores VC-RF reservan los grupos de comprobación asociados a los r
 \endhead
 \bottomrule
 \endfoot
-RF-01 & Autenticación del personal. & VC-RF01: sesión asociada a cuenta activa; rechazo de credenciales incorrectas, cuenta deshabilitada y campos obligatorios ausentes. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
-RF-02 & Asignación de roles. & VC-RF02: asignación persistente por administrador; rechazo sin permiso; rechazo atómico si cuenta o rol no existe; permisos actualizados en la siguiente solicitud. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
-RF-03 & Control de acceso por rol. & VC-RF03: permitir el rol correcto sujeto al negocio; denegar el insuficiente y la sesión inválida; conservar los controles en llamadas directas. Cuatro criterios. & Control transversal; servicios y operaciones por confirmar. \\
-RF-04 & Consulta de auditoría. & VC-RF04: registrar roles y placa con usuario, fecha, hora, acción, registro y resultado; filtrar; restringir consulta; impedir alteraciones; excluir contraseñas y tokens completos. Cinco criterios. & Pendiente de Arquitectura y contrato. \\
-RF-05 & Registro de placa. & VC-RF05: guardar y recuperar placa válida; exigir el dato; rechazar formato inválido; impedir duplicados de placa en el mismo período. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
-RF-06 & Tipo del vehículo. & VC-RF06: guardar tipo de catálogo; exigirlo antes de continuar la revisión; rechazar valores ajenos al catálogo; recalcular clasificación antes de asignar línea. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
-RF-07 & Uso del vehículo. & VC-RF07: guardar uso de catálogo; exigirlo; indicar impronta ante cambio respecto de la revisión anterior; auditar valor anterior y nuevo. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
-RF-08 & Número de ejes. & VC-RF08: guardar entero en rango; rechazar dato vacío, no entero o fuera de rango; comprobar compatibilidad con el tipo; recalcular clasificación. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
-RF-09 & Peso del vehículo. & VC-RF09: guardar peso positivo en kg; rechazar dato vacío, cero, negativo o no numérico; exigir confirmación fuera del rango; recalcular clasificación. Cuatro criterios. & Pendiente de Arquitectura y contrato. \\
-RF-10 & Clasificación vehicular. & VC-RF10: clasificar con datos completos; informar faltantes; rechazar combinación incompatible antes de asignar línea; registrar categoría y fecha y usar la categoría en línea y tarifa. Cuatro criterios. & Servicios de clasificación y tarifa por confirmar. \\
+RF-01 & Autenticación del personal. & VC-RF01: sesión asociada a cuenta activa; rechazo de credenciales incorrectas, cuenta deshabilitada y campos obligatorios ausentes. Cuatro criterios. & Sin operación específica en el contrato revisado. \\
+RF-02 & Asignación de roles. & VC-RF02: asignación persistente por administrador; rechazo sin permiso; rechazo atómico si cuenta o rol no existe; permisos actualizados en la siguiente solicitud. Cuatro criterios. & Sin operación específica en el contrato revisado. \\
+RF-03 & Control de acceso por rol. & VC-RF03: permitir el rol correcto sujeto al negocio; denegar el insuficiente y la sesión inválida; conservar los controles en llamadas directas. Cuatro criterios. & Control transversal; vínculo del flujo en la sección~\ref{sec:vinculos-openapi-calidad}. \\
+RF-04 & Consulta de auditoría. & VC-RF04: registrar roles y placa con usuario, fecha, hora, acción, registro y resultado; filtrar; restringir consulta; impedir alteraciones; excluir contraseñas y tokens completos. Cinco criterios. & Sin operación específica en el contrato revisado. \\
+RF-05 & Registro de placa. & VC-RF05: guardar y recuperar placa válida; exigir el dato; rechazar formato inválido; impedir duplicados de placa en el mismo período. Cuatro criterios. & Sin operación específica en el contrato revisado. \\
+RF-06 & Tipo del vehículo. & VC-RF06: guardar tipo de catálogo; exigirlo antes de continuar la revisión; rechazar valores ajenos al catálogo; recalcular clasificación antes de asignar línea. Cuatro criterios. & Sin operación específica en el contrato revisado. \\
+RF-07 & Uso del vehículo. & VC-RF07: guardar uso de catálogo; exigirlo; indicar impronta ante cambio respecto de la revisión anterior; auditar valor anterior y nuevo. Cuatro criterios. & Sin operación específica en el contrato revisado. \\
+RF-08 & Número de ejes. & VC-RF08: guardar entero en rango; rechazar dato vacío, no entero o fuera de rango; comprobar compatibilidad con el tipo; recalcular clasificación. Cuatro criterios. & Sin operación específica en el contrato revisado. \\
+RF-09 & Peso del vehículo. & VC-RF09: guardar peso positivo en kg; rechazar dato vacío, cero, negativo o no numérico; exigir confirmación fuera del rango; recalcular clasificación. Cuatro criterios. & Sin operación específica en el contrato revisado. \\
+RF-10 & Clasificación vehicular. & VC-RF10: clasificar con datos completos; informar faltantes; rechazar combinación incompatible antes de asignar línea; registrar categoría y fecha y usar la categoría en línea y tarifa. Cuatro criterios. & Clasificación y tarifa fuera del contrato revisado. \\
 \end{xltabular}
 \endgroup
 
-La cobertura inventariada es de \textbf{10 requisitos y 41 criterios}. La cobertura con vínculos confirmados de E2 todavía no se ha determinado. La tabla es una base de trabajo de Calidad y no se presenta como la matriz final exigida para el cierre de la entrega.
+La cobertura inventariada es de \textbf{10 requisitos y 41 criterios}. Los vínculos del flujo de autorización e inicio se detallan en la sección~\ref{sec:vinculos-openapi-calidad}. El inventario expresa la cobertura de verificación prevista; los resultados se sustentan con evidencias por caso.
 
 \subsection{Fundamento de la revisión de Calidad}
 Ponce \emph{et al.}~\cite{ponce2025testing} organizan las pruebas de microservicios por objetivos, niveles y estrategias, y distinguen la comprobación funcional de atributos como rendimiento y fiabilidad. Como aplicación al RTV, separo el inventario de requisitos y criterios de la posterior comprobación del contrato y de la ejecución de las operaciones. La presencia de una fila en la matriz no constituye evidencia de que una prueba haya sido superada.
@@ -72,18 +72,48 @@ Relaciono esta revisión documental con las comprobaciones del plan:
 \item \textbf{VC-E2-08 y VC-E2-09:} comprobar el tratamiento de caída, demora y recuperación en la interacción de ClienteTurnos con Turnos y Pagos.
 \end{itemize}
 
-El C4 disponible describe el flujo de inicio de inspección; no especifica por completo las operaciones de identidad, roles, auditoría y ficha vehicular del inventario. Sus vínculos permanecen pendientes hasta completar la descomposición y el OpenAPI. La revisión del diagrama no acredita la ejecución de los casos.
+El ámbito de esta revisión del C4 es el flujo de inicio de inspección. La comprobación documental identifica componentes e interacciones; los ensayos del plan evalúan su comportamiento durante la ejecución.
 
-\subsection{Condiciones para completar y cerrar la matriz}
+\subsection{Criterios de trazabilidad y cobertura}
 
 \begin{enumerate}
-\item Completaré con Arquitectura la revisión del C4 de Inspecciones y de la descomposición general, y recibiré el contrato OpenAPI acordado con Desarrollo.
+\item Contrastaré los componentes e interacciones del C4 con las operaciones del contrato OpenAPI.
 \item Completaré, para cada RF, el servicio responsable, método y ruta exactos, identificador de operación y evento cuando corresponda. Los eventos se tomarán del diseño aprobado.
 \item Revisaré la cobertura de los 41 criterios, incluyendo los casos negativos. En RF-02.4 comprobaré que un cambio de roles se aplique a la siguiente solicitud protegida, también si el JWT se emitió antes del cambio.
 \item Contrastaré las reglas de placa, catálogos, ejes, peso y clasificación con los criterios del RTV y las precisiones del dominio que aporte el equipo. No estableceré rangos ni reglas normativas sin respaldo.
 \item Elaboraré la trazabilidad inversa: cada microservicio de negocio deberá tener al menos un RF asociado. El Gateway, las bases y el broker se identificarán como infraestructura de soporte.
-\item Distinguiré operaciones especificadas de operaciones implementadas en la prueba mínima. La funcionalidad posterior mantendrá su estado pendiente de ejecución.
-\item Revisaré que matriz, requisitos, C4, OpenAPI, cambios y ADR describan la misma versión. Registraré las diferencias para que el rol responsable las resuelva.
+\item Distinguiré operaciones especificadas de operaciones implementadas en la prueba mínima. Cada resultado de ejecución se asociará con su evidencia.
+\item Revisaré que matriz, requisitos, C4, OpenAPI, cambios y ADR describan la misma versión. Mantendré la correspondencia entre sus identificadores y versiones.
 \end{enumerate}
 
-El inventario y las reglas de revisión establecen la cobertura documental prevista. La matriz final, la validación del contrato y las evidencias de ejecución se completarán en los aportes posteriores, con sus dependencias disponibles.
+El inventario y los criterios de revisión establecen la cobertura documental prevista. La trazabilidad de cada comprobación relaciona requisito, operación, caso y evidencia.
+
+
+\subsection{Vínculos documentales con el contrato de la prueba}
+\label{sec:vinculos-openapi-calidad}
+
+El contrato OpenAPI del flujo de prueba describe cuatro operaciones. La tabla relaciona sus rutas con los requisitos y controles aplicables. La revisión estática se detalla en la sección~\ref{sec:revision-contrato-e2}.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Operaciones especificadas y relación con las comprobaciones}\label{tab:vinculos-openapi-calidad}\\
+\toprule
+\textbf{Operación} & \textbf{Ruta del contrato} & \textbf{Relación de Calidad} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Operación} & \textbf{Ruta del contrato} & \textbf{Relación de Calidad} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Salud & GET \path{/salud}. & Infraestructura del Gateway; comprobación de disponibilidad en VC-E2-01. No representa por sí sola un requisito de negocio. \\
+Inicio público & POST \path{/api/v1/inspecciones}. & Declara JWT y los resultados del inicio. Apoya el control de entrada relacionado con RF-03 y VC-E2-03 a VC-E2-05. El vínculo corresponde al uso de la credencial en esta operación. \\
+Inicio interno & POST \path{/inspecciones}. & Interacción Gateway--Inspecciones; vínculos con RNF-02 a RNF-05 y VC-E2-07 a VC-E2-13. VC-E2-13 comprueba la frontera de acceso interno. \\
+Autorización & POST \path{/turnos/{id}/autorizaciones-inspeccion}. & Turnos y Pagos valida la autorización y exige credencial interna. Relación con RNF-03, RNF-04 y RNF-06; VC-E2-06, VC-E2-07 y VC-E2-12. \\
+\end{xltabular}
+\endgroup
+
+La cobertura de esta tabla corresponde al flujo mínimo de autorización e inicio. El inventario de 41 criterios conserva el alcance funcional general del RTV. En la ruta de autorización, \texttt{\{id\}} y \texttt{\{turnoId\}} identifican la misma posición del recurso en los documentos: variar el nombre de la variable no constituye por sí solo un cambio de endpoint.

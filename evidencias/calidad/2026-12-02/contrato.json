@@ -1,0 +1,461 @@
+{
+  "entorno": {
+    "fecha_local": "2026-12-02T20:38:04-05:00",
+    "zona_horaria": "America/Guayaquil (UTC-5)",
+    "equipo": "Nixon",
+    "usuario": "user",
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "archivo": "api/openapi.yaml",
+    "sha256_especificacion": "6c073b8eebc5ed96d8b40fe2ad3c5436e758dc25e9f481453fcce9c35f289473",
+    "sha256_verificador": "8803f7ab2163a57be5d037d244677084ed9f78a166c8ffcfae03a182b862a3e1",
+    "herramientas": {
+      "openapi-spec-validator": "0.7.2",
+      "openapi-schema-validator": "0.6.3",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "version_openapi": "3.0.3",
+  "errores_estructurales": [],
+  "referencias_locales_revisadas": 36,
+  "operaciones": [
+    {
+      "ruta": "/salud",
+      "metodo": "GET",
+      "operationId": "consultarSaludGateway",
+      "seguridad": [],
+      "servidores": [
+        {
+          "url": "http://127.0.0.1:8080",
+          "description": "Gateway local de la prueba"
+        }
+      ],
+      "respuestas": [
+        "200"
+      ]
+    },
+    {
+      "ruta": "/api/v1/inspecciones",
+      "metodo": "POST",
+      "operationId": "iniciarInspeccionPublica",
+      "seguridad": [
+        {
+          "Jwt": []
+        }
+      ],
+      "servidores": [
+        {
+          "url": "http://127.0.0.1:8080",
+          "description": "Gateway local de la prueba"
+        }
+      ],
+      "respuestas": [
+        "200",
+        "201",
+        "400",
+        "401",
+        "404",
+        "409",
+        "413",
+        "415",
+        "429",
+        "502",
+        "503",
+        "504"
+      ]
+    },
+    {
+      "ruta": "/inspecciones",
+      "metodo": "POST",
+      "operationId": "iniciarInspeccionInterna",
+      "seguridad": [],
+      "servidores": [
+        {
+          "url": "http://inspecciones:8082"
+        }
+      ],
+      "respuestas": [
+        "200",
+        "201",
+        "400",
+        "404",
+        "409",
+        "415",
+        "502",
+        "503",
+        "504"
+      ]
+    },
+    {
+      "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+      "metodo": "POST",
+      "operationId": "autorizarInspeccion",
+      "seguridad": [
+        {
+          "TokenInterno": []
+        }
+      ],
+      "servidores": [
+        {
+          "url": "http://turnos-pagos:8081"
+        }
+      ],
+      "respuestas": [
+        "200",
+        "201",
+        "400",
+        "401",
+        "404",
+        "409",
+        "415",
+        "503"
+      ]
+    }
+  ],
+  "ejemplos": [
+    {
+      "ubicacion": "/paths/~1salud/get/responses/200/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/requestBody/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/400/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/401/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/404/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/409/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/413/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/415/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/429/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/502/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/503/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1api~1v1~1inspecciones/post/responses/504/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1inspecciones/post/requestBody/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1inspecciones/post/responses/400/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1inspecciones/post/responses/404/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1inspecciones/post/responses/409/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1inspecciones/post/responses/415/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1inspecciones/post/responses/502/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1inspecciones/post/responses/503/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1inspecciones/post/responses/504/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1turnos~1{id}~1autorizaciones-inspeccion/post/parameters/1/example",
+      "tipo": "parametro",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1turnos~1{id}~1autorizaciones-inspeccion/post/requestBody/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1turnos~1{id}~1autorizaciones-inspeccion/post/responses/400/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1turnos~1{id}~1autorizaciones-inspeccion/post/responses/401/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1turnos~1{id}~1autorizaciones-inspeccion/post/responses/404/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1turnos~1{id}~1autorizaciones-inspeccion/post/responses/409/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1turnos~1{id}~1autorizaciones-inspeccion/post/responses/415/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/paths/~1turnos~1{id}~1autorizaciones-inspeccion/post/responses/503/content/application~1json/example",
+      "tipo": "mensaje",
+      "errores": []
+    },
+    {
+      "ubicacion": "/components/parameters/Idempotencia/example",
+      "tipo": "parametro",
+      "errores": []
+    },
+    {
+      "ubicacion": "/components/schemas/Autorizacion/properties/autorizacionId/example",
+      "tipo": "campo",
+      "errores": []
+    },
+    {
+      "ubicacion": "/components/schemas/Autorizacion/properties/turnoId/example",
+      "tipo": "campo",
+      "errores": []
+    },
+    {
+      "ubicacion": "/components/schemas/Inspeccion/allOf/1/properties/inspeccionId/example",
+      "tipo": "campo",
+      "errores": []
+    },
+    {
+      "ubicacion": "/components/schemas/Inspeccion/allOf/1/properties/estado/example",
+      "tipo": "campo",
+      "errores": []
+    }
+  ],
+  "resumen": {
+    "operaciones": 4,
+    "respuestas_documentadas": 30,
+    "ejemplos_validados": 33,
+    "ejemplos_invalidos": 0,
+    "ejemplos_por_tipo": {
+      "mensaje": 27,
+      "parametro": 2,
+      "campo": 4
+    },
+    "respuestas_post_sin_ejemplo_completo": 6,
+    "respuestas_error_sin_header_correlacion": 23,
+    "observaciones_documentales": 4
+  },
+  "observaciones": [
+    {
+      "id": "C-E2-01",
+      "tipo": "coherencia_con_el_plan",
+      "prioridad": "alta",
+      "detalle": "La ruta pública no declara 403; VC-E2-05 contempla el rechazo de un JWT válido con rol insuficiente.",
+      "ruta": "/api/v1/inspecciones",
+      "pendiente": "Acordar y documentar la respuesta por falta de permiso."
+    },
+    {
+      "id": "C-E2-02",
+      "tipo": "documentacion",
+      "prioridad": "media",
+      "detalle": "Faltan ejemplos completos de respuesta en el nivel de medio para éxitos POST; los esquemas sí contienen ejemplos de algunos campos.",
+      "casos": [
+        {
+          "ruta": "/api/v1/inspecciones",
+          "metodo": "POST",
+          "http": "200",
+          "medio": "application/json"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "metodo": "POST",
+          "http": "201",
+          "medio": "application/json"
+        },
+        {
+          "ruta": "/inspecciones",
+          "metodo": "POST",
+          "http": "200",
+          "medio": "application/json"
+        },
+        {
+          "ruta": "/inspecciones",
+          "metodo": "POST",
+          "http": "201",
+          "medio": "application/json"
+        },
+        {
+          "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+          "metodo": "POST",
+          "http": "200",
+          "medio": "application/json"
+        },
+        {
+          "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+          "metodo": "POST",
+          "http": "201",
+          "medio": "application/json"
+        }
+      ],
+      "pendiente": "Añadir ejemplos completos acordes a cada respuesta 200/201."
+    },
+    {
+      "id": "C-E2-03",
+      "tipo": "decision_de_frontera",
+      "prioridad": "alta",
+      "detalle": "La operación interna de Inspecciones declara security: []; debe contrastarse con el aislamiento de red y VC-E2-13.",
+      "pendiente": "Confirmar la política de acceso interno y probar que no pueda eludirse el Gateway; no se ha demostrado una vulnerabilidad en ejecución."
+    },
+    {
+      "id": "C-E2-04",
+      "tipo": "observabilidad",
+      "prioridad": "media",
+      "detalle": "Las respuestas de error no documentan X-Request-Id, aunque las respuestas de éxito lo declaran.",
+      "casos": [
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "400"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "401"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "404"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "409"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "413"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "415"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "429"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "502"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "503"
+        },
+        {
+          "ruta": "/api/v1/inspecciones",
+          "http": "504"
+        },
+        {
+          "ruta": "/inspecciones",
+          "http": "400"
+        },
+        {
+          "ruta": "/inspecciones",
+          "http": "404"
+        },
+        {
+          "ruta": "/inspecciones",
+          "http": "409"
+        },
+        {
+          "ruta": "/inspecciones",
+          "http": "415"
+        },
+        {
+          "ruta": "/inspecciones",
+          "http": "502"
+        },
+        {
+          "ruta": "/inspecciones",
+          "http": "503"
+        },
+        {
+          "ruta": "/inspecciones",
+          "http": "504"
+        },
+        {
+          "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+          "http": "400"
+        },
+        {
+          "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+          "http": "401"
+        },
+        {
+          "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+          "http": "404"
+        },
+        {
+          "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+          "http": "409"
+        },
+        {
+          "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+          "http": "415"
+        },
+        {
+          "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+          "http": "503"
+        }
+      ],
+      "pendiente": "Acordar y reflejar la correlación en errores; su ausencia real aún no está comprobada."
+    }
+  ],
+  "alcance": "Revisión estática del contrato y sus ejemplos; no se ejecutaron servicios ni solicitudes HTTP.",
+  "estado": "VALIDO_CON_OBSERVACIONES"
+}

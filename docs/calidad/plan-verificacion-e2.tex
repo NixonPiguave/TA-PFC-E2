@@ -5,7 +5,7 @@
 
 Como responsable de Calidad, defino las comprobaciones del diseño, del contrato y de la prueba de concepto de E2. Los procedimientos detallados se conservan en \path{docs/calidad/plan-verificacion-e2.md}. Los diez grupos VC-RF cubren los 41 criterios inventariados en la sección~\ref{sec:trazabilidad-e2}; la tabla siguiente organiza los controles adicionales de E2.
 
-Antes de ejecutar registraré la revisión del código, fecha y hora de Ecuador, sistema operativo, versiones de Docker y Compose, imágenes y puertos. Desarrollo debe facilitar el contrato aprobado, las instrucciones de arranque, cuentas ficticias con distintos permisos, el mecanismo de tokens y turnos sintéticos elegibles e inválidos. Cada escenario utiliza datos independientes, salvo el que comprueba reintentos. Las pruebas empiezan pendientes de ejecución.
+Antes de ejecutar registraré la revisión del código, fecha y hora de Ecuador, sistema operativo, versiones de Docker y Compose, imágenes y puertos. Las precondiciones comprenden contrato, instrucciones de arranque, cuentas ficticias con distintos permisos, mecanismo de tokens y turnos sintéticos elegibles e inválidos. Cada escenario utiliza datos independientes, salvo el que comprueba reintentos. La comprobación estática del contrato y sus ejemplos se documenta en la sección~\ref{sec:revision-contrato-e2}. Los ensayos del sistema se describen como procedimientos y resultados esperados; su ejecución no forma parte de la revisión estática realizada.
 
 La revisión documental del C4 disponible y su relación con los controles se recoge en la sección~\ref{sec:revision-c4-calidad}.
 
@@ -16,7 +16,7 @@ La revisión documental del C4 disponible y su relación con los controles se re
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X@{}}
-\caption{Comprobaciones planificadas; todos los casos pendientes de ejecución}\label{tab:plan-casos-e2}\\
+\caption{Plan de comprobaciones del sistema y del contrato de E2}\label{tab:plan-casos-e2}\\
 \toprule
 \textbf{Caso} & \textbf{Relación} & \textbf{Procedimiento y resultado esperado} \\
 \midrule

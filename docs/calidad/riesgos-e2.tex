@@ -1,0 +1,38 @@
+\begin{samepage}
+\subsection{Riesgos de Calidad y criterios de mitigación}
+\label{sec:riesgos-calidad-e2}
+
+Como responsable de Calidad, actualizo los riesgos a partir del C4, el diseño publicado y el contrato provisional de la prueba. P indica probabilidad e I indica impacto. Ambos son valoraciones cualitativas propuestas para priorizar la revisión; no son tasas medidas de ocurrencia. Cada riesgo relaciona un evento potencial, su consecuencia y las medidas de mitigación con los casos del plan de verificación.
+\par\end{samepage}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Riesgos propuestos para la prueba de microservicios}\label{tab:riesgos-calidad-e2}\\
+\toprule
+\textbf{Riesgo} & \textbf{P / I} & \textbf{Evento y consecuencia} & \textbf{Mitigación y verificación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Riesgo} & \textbf{P / I} & \textbf{Evento y consecuencia} & \textbf{Mitigación y verificación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-E2-01 & P: media\newline I: alto & Si la ruta interna sin seguridad declarada se publica fuera de su frontera de confianza, una llamada directa podría eludir el control del Gateway. Relación: RF-03 y VC-E2-13. & Aplicar aislamiento y control de acceso interno según la configuración de despliegue; limitar la publicación de puertos y aplicar la política de servicio elegida. VC-E2-13 comprueba llamadas por las rutas autorizadas y alternativas. \\
+R-E2-02 & P: media\newline I: alto & Un JWT válido con permisos insuficientes u obsoletos podría permitir una operación impropia o producir un rechazo no documentado. Relación: RF-02.4 y RF-03. & Definir la evaluación de permisos y la actualización o invalidación efectiva tras un cambio de roles. Documentar el rechazo y comprobarlo con un token emitido antes del cambio. VC-RF02, VC-RF03 y VC-E2-05. \\
+R-E2-03 & P: media\newline I: alto & La respuesta de autorización puede perderse después de guardar el registro. Reintentar con otra clave o sin unicidad puede duplicar autorizaciones o inspecciones. Relación: RNF-03 y RNF-04. & Conservar clave y contenido, persistir su asociación y proteger la unicidad. Probar diez repeticiones, dos solicitudes simultáneas y recuperación de una respuesta perdida: una autorización y como máximo una inspección. VC-E2-07 y VC-E2-09. \\
+R-E2-04 & P: media\newline I: alto & Esperas o reintentos sin presupuesto común pueden saturar los servicios y acumular solicitudes durante una caída. Relación: RNF-02 y llamadas críticas. & Establecer en la configuración timeout por llamada y presupuesto de la cadena, reintentos limitados para errores recuperables y política del disyuntor. No reintentar rechazos de negocio indiscriminadamente. Verificar VC-E2-08 a VC-E2-10 con la configuración efectiva. \\
+R-E2-05 & P: media\newline I: medio & Las diferencias entre contrato, respuestas y registros pueden producir interpretaciones distintas entre consumidores y proveedores y dificultar el diagnóstico. & Mantener la correspondencia entre esquema, ejemplos y respuestas reales mediante validaciones de contrato. Conservar identificador de correlación conforme a la política aprobada. VC-E2-02, VC-E2-03 y VC-E2-15. \\
+R-E2-06 & P: media\newline I: alto & Un volumen incorrecto o un arranque sin dependencias disponibles puede perder datos confirmados o producir fallos intermitentes. Relación: RNF-05 y contenerización. & Configurar volúmenes por base, healthchecks y tratamiento de la disponibilidad inicial. Inventariar diez inspecciones y autorizaciones y comparar identificadores y estados después de reinicios con volúmenes conservados. VC-E2-01 y VC-E2-11. \\
+R-E2-07 & P: media\newline I: alto & Publicar contraseñas o tokens en archivos, imágenes de contenedor, registros o capturas puede permitir accesos no autorizados. Relación: RNF-06 y seguridad. & Mantener secretos fuera del código y de los archivos públicos, usar configuración local excluida y ejemplos sin valores reales. Revisar contexto de construcción y evidencias; verificar rechazos sin credenciales y con credenciales inválidas. VC-E2-12 y VC-E2-17. \\
+\end{xltabular}
+\endgroup
+
+\subsection{Revisión de los acuerdos de resiliencia}
+
+Las dos llamadas críticas son Gateway a Inspecciones e Inspecciones a Turnos y Pagos. El contrato documenta respuestas de error y el diseño propone conservar la clave al reintentar. La verificación de resiliencia utiliza los valores efectivos de timeout, cantidad y espera de reintentos, umbrales y recuperación del disyuntor que consten en la configuración del sistema.
+
+Para evaluar R-E2-03 y R-E2-04 comprobaré que un rechazo de negocio no se reintente como una falla transitoria, que una autorización incierta se recupere con la misma clave y que no se confirme el inicio sin autorización. Registraré respuesta visible para el usuario, duración, intentos y estado de los datos. Los ensayos de caída, demora y reinicio se ejecutarán cuando la prueba de concepto esté disponible.

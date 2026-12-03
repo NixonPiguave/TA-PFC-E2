@@ -1,0 +1,71 @@
+\section{Revisión de Calidad del contrato OpenAPI}
+\label{sec:revision-contrato-e2}
+
+\subsection{Alcance y procedimiento}
+
+Como responsable de Calidad, revisé el 2 de diciembre de 2026 el contrato \path{api/openapi.yaml}. La revisión comprendió la estructura OpenAPI 3.0.3, la resolución de referencias locales, la conformidad de los ejemplos explícitos con sus esquemas y la relación de las operaciones con el plan de verificación.
+
+Utilicé \texttt{openapi-spec-validator} 0.7.2, \texttt{openapi-schema-validator} 0.6.3 y PyYAML 6.0.3. El verificador se encuentra en \path{pruebas/verificar_contrato.py}; las dependencias se fijan en \path{pruebas/requirements-calidad.txt}. El registro original de ejecución conserva fecha, entorno, versiones, huellas de los archivos, resultados y observaciones en:
+\begin{quote}
+\path{evidencias/calidad/2026-12-02/contrato.json}
+\end{quote}
+
+La revisión sigue la distinción entre conformidad de especificaciones, pruebas de interfaces y evaluación del sistema descrita por Ponce \emph{et al.}~\cite{ponce2025testing}. Su alcance es estático: comprueba el contrato y los datos documentados. El comportamiento de los servicios se evalúa mediante los ensayos del plan de verificación.
+
+\subsection{Resultados de la revisión estática}
+
+\noindent\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\toprule
+\textbf{Comprobación} & \textbf{Resultado} \\
+\midrule
+Operaciones HTTP inventariadas & 4 \\
+Respuestas HTTP documentadas & 30 \\
+Referencias locales resueltas & 36 \\
+Errores de estructura OpenAPI & 0 \\
+Ejemplos explícitos contrastados con sus esquemas & 33 \\
+Ejemplos inválidos & 0 \\
+\bottomrule
+\end{tabularx}
+
+Los 33 ejemplos corresponden a 27 mensajes, 2 parámetros y 4 campos de esquemas. Se contabilizan las apariciones explícitas del archivo, sin multiplicar los ejemplos de componentes cada vez que otra operación los referencia. La comprobación adicional mediante la interfaz de línea de comandos de \texttt{openapi-spec-validator} también terminó con resultado válido.
+
+La estructura del contrato y los ejemplos revisados satisfacen las comprobaciones aplicadas. Esta conclusión se limita a la conformidad estática; los criterios de autorización, acceso interno y respuestas reales se evalúan por separado.
+
+\subsection{Criterios de verificación del contrato}
+
+Los siguientes criterios relacionan la revisión documental con los escenarios de prueba del sistema.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Criterios técnicos para comprobar el contrato y sus respuestas}\label{tab:criterios-contrato-e2}\\
+\toprule
+\textbf{Aspecto} & \textbf{Criterio de comprobación} & \textbf{Evidencia y casos} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Aspecto} & \textbf{Criterio de comprobación} & \textbf{Evidencia y casos} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Autenticación y permisos & Distinguir el rechazo de una credencial inválida del rechazo por permisos insuficientes. Contrastar código, cuerpo de respuesta y ausencia de efectos de negocio. & Solicitudes sin token, con token inválido y con rol insuficiente. VC-E2-04 y VC-E2-05; relación con RF-03. \\
+Respuestas de éxito & Contrastar los cuerpos HTTP 200 y 201 de las operaciones POST con sus esquemas, campos obligatorios y relaciones entre autorización, turno e inspección. & Comparación de los cuerpos completos y sus identificadores con el contrato. VC-E2-02 y VC-E2-03. \\
+Acceso interno & Comprobar la frontera de confianza entre Gateway, Inspecciones y Turnos y Pagos, considerando rutas, puertos, aislamiento y credenciales internas. & Llamadas autorizadas y alternativas, configuración de red y ausencia de modificaciones ante un rechazo. VC-E2-12 y VC-E2-13. \\
+Correlación de solicitudes & Contrastar el identificador \texttt{X-Request-Id} en las respuestas y registros con la política de observabilidad aplicada, tanto en éxito como en error. & Seguimiento de una solicitud a través de los servicios y comparación con el contrato. VC-E2-03 y VC-E2-15. \\
+\end{xltabular}
+\endgroup
+
+\subsection{Reproducción y alcance de los resultados}
+
+Las instrucciones generales de instalación y ejecución están en README. El comando de revisión se ejecuta desde la raíz del repositorio:
+\begin{quote}
+\texttt{python pruebas/verificar\_contrato.py}\par
+\texttt{--spec api/openapi.yaml --salida .local/calidad}
+\end{quote}
+
+El verificador escribe \texttt{contrato.json}. Devuelve 1 si detecta errores de estructura, ejemplos inválidos o imposibilidad de revisión. Sin esos errores devuelve 0 y conserva las observaciones documentales en el registro; con \texttt{--estricto}, devuelve 2 cuando las identifica. Los códigos distinguen los errores formales de los criterios de revisión documental.
+
+VC-E2-02 cuenta con evidencia de la comprobación estructural y de los ejemplos explícitos. La revisión realizada no incluyó ejecución de servicios, JWT real, concurrencia, caída de servicios ni persistencia. Estos ensayos se describen en el plan. Las estrategias de contrato e integración utilizan verificaciones complementarias, como señala la revisión de Miao, Shaafi y Song~\cite{miao2025generation}.

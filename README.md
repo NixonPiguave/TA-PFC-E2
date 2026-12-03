@@ -63,3 +63,18 @@ Las instrucciones de arranque, variables de entorno, datos de prueba y comprobac
 ## Presentación
 
 El enlace al video de la entrega se incorporará después de grabar la presentación del equipo y la demostración de la prueba de concepto.
+
+
+## Verificación de Calidad del contrato
+
+El verificador revisa el contrato OpenAPI 3.0 y sus ejemplos explícitos sin arrancar servicios. Desde la raíz del repositorio, con Python 3.10 o posterior en PowerShell:
+
+```powershell
+python -m venv .venv-calidad
+.\.venv-calidad\Scripts\python.exe -m pip install -r pruebas/requirements-calidad.txt
+.\.venv-calidad\Scripts\python.exe pruebas/verificar_contrato.py --spec api/openapi.yaml --salida .local/calidad
+```
+
+El resultado se guarda en `.local/calidad/contrato.json`. El archivo conserva fecha, entorno, versiones, huellas de los archivos y resultados. Las evidencias publicadas se mantienen separadas de las nuevas ejecuciones locales.
+
+El código de salida 1 identifica errores de estructura, ejemplos inválidos o una revisión que no pudo completarse. Sin esos errores se devuelve 0, manteniendo visibles las observaciones. Al añadir `--estricto`, se devuelve 2 si quedan observaciones documentales. Un resultado válido del contrato no demuestra que los servicios respondan conforme a él.

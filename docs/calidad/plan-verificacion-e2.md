@@ -1,18 +1,19 @@
 # Plan de verificación de Calidad — TA-PFC-E2
 
 Fecha de preparación: 1 de diciembre de 2026.  
+Última revisión: 2 de diciembre de 2026.  
 Responsabilidad: Calidad.  
-Estado: planificación y revisión documental; pruebas de E2 pendientes de ejecución.
+Estado: revisión estática del contrato realizada; ensayos de ejecución definidos en el plan.
 
 ## 1. Objetivo y alcance
 
-Como responsable de Calidad, defino la cobertura y los criterios con los que comprobaré el diseño, el contrato y la prueba de concepto del RTV. El plan desarrolla el inventario de RF-01 a RF-10 y sus 41 criterios de aceptación, junto con RNF-01 a RNF-06. Las pruebas permanecen pendientes hasta disponer del contrato aprobado y del entorno funcional.
+Como responsable de Calidad, defino la cobertura y los criterios con los que comprobaré el diseño, el contrato y la prueba de concepto del RTV. El plan desarrolla el inventario de RF-01 a RF-10 y sus 41 criterios de aceptación, junto con RNF-01 a RNF-06. La revisión realizada comprende la estructura y los ejemplos del contrato; los ensayos de ejecución se aplican al entorno funcional.
 
-La matriz se integra en `docs/informe.tex` mediante `\input{calidad/matriz-trazabilidad-e2}` y la síntesis del plan mediante `\input{calidad/plan-verificacion-e2}`. Este archivo Markdown conserva los procedimientos detallados. La integración del documento del equipo corresponde a Documentación.
+La matriz se integra en `docs/informe.tex` mediante `\input{calidad/matriz-trazabilidad-e2}` y la síntesis del plan mediante `\input{calidad/plan-verificacion-e2}`. Este archivo Markdown conserva los procedimientos detallados.
 
 ## Revisión de la arquitectura disponible
 
-Revisé el C4 de componentes de Inspecciones publicado en `docs/diagramas/c4-componentes-inspecciones.drawio` y su imagen. El diagrama permite relacionar Gateway e Inspecciones con VC-E2-03, VC-E2-04 y VC-E2-13; el componente Claves y la base propia con VC-E2-07 y VC-E2-11; y ClienteTurnos con VC-E2-08 y VC-E2-09. La entrada con Gateway y JWT está indicada como propuesta y deberá contrastarse con el OpenAPI y la configuración efectiva. Las operaciones no descritas en ese C4 continúan pendientes de vinculación.
+Revisé el C4 de componentes de Inspecciones publicado en `docs/diagramas/c4-componentes-inspecciones.drawio` y su imagen. El diagrama permite relacionar Gateway e Inspecciones con VC-E2-03, VC-E2-04 y VC-E2-13; el componente Claves y la base propia con VC-E2-07 y VC-E2-11; y ClienteTurnos con VC-E2-08 y VC-E2-09. La entrada con Gateway y JWT está indicada como propuesta y deberá contrastarse con el OpenAPI y la configuración efectiva. Esta revisión del diagrama comprende el flujo de inicio de inspecciones.
 
 ## 2. Alcance y estados
 
@@ -27,7 +28,7 @@ El diseño y el contrato deben cubrir los requisitos acordados. La prueba de con
 | Bloqueado | No se pudo ejecutar por una dependencia identificada; no equivale a aprobado. |
 | No aplica | Decisión justificada por el diseño aprobado, por ejemplo ausencia de broker. |
 
-Todos los casos VC-RF y VC-E2 de este documento comienzan **pendientes**. Los vínculos de la matriz se completarán con las rutas y operaciones acordadas por Arquitectura y Desarrollo antes de utilizarlas como oráculo de prueba. Ningún porcentaje de cobertura documental se presenta como porcentaje de pruebas aprobadas.
+**VC-E2-02:** comprobación estructural y de ejemplos realizada el 02-12-2026, documentada en `docs/calidad/revision-contrato-e2.tex`. Los casos de ejecución se evalúan con evidencias obtenidas en el entorno funcional. Los vínculos de la matriz se completarán con las rutas y operaciones acordadas por Arquitectura y Desarrollo antes de utilizarlas como oráculo de prueba. Ningún porcentaje de cobertura documental se presenta como porcentaje de pruebas aprobadas.
 
 ## 3. Preparación de cada ejecución
 
@@ -102,8 +103,8 @@ Para demostrar autenticación sin publicar secretos, cargaré el token en una va
 
 Cada resultado debe registrar ID del caso, revisión, entorno, precondiciones, comando, datos ficticios, resultado esperado, resultado observado, estado, ruta de evidencia e issue si hubo defecto. Los casos agrupados deben detallar sus subcomprobaciones. Los defectos incluirán pasos de reproducción y se cerrarán después de repetir la comprobación sobre la corrección. Hasta ejecutar las pruebas no se crean filas de resultados aprobados ni carpetas con capturas de ejemplo.
 
-## 8. Revisión del plan y dependencias
+## 8. Alcance de la revisión
 
-Este plan desarrolla la cobertura inicial de los 10 RF y sus 41 criterios, el vínculo con los seis RNF y los controles específicos de E2. La revisión realizada es documental; la validación del OpenAPI y la ejecución en Docker se realizarán al disponer del contrato y del entorno de pruebas.
+Este plan desarrolla la cobertura inicial de los 10 RF y sus 41 criterios, el vínculo con los seis RNF y los controles específicos de E2. La revisión estática del OpenAPI y de sus ejemplos está realizada y registrada en `evidencias/calidad/2026-12-02/contrato.json`. La correspondencia con las respuestas HTTP y la ejecución en Docker requieren el entorno funcional.
 
-Para continuar necesito las decisiones de Arquitectura sobre responsables, rutas, autenticación y comunicación; el contrato y el entorno funcional de Desarrollo; y el documento acumulativo de Documentación. Al recibirlos, actualizaré la matriz, registraré riesgos y verificaré los resultados conforme a este plan.
+La comprobación del sistema utiliza la configuración de rutas, autenticación y comunicación, el contrato y un entorno funcional reproducible. Cada ensayo relacionará sus resultados con los casos y evidencias definidos en este plan.
