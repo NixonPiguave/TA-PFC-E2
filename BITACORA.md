@@ -41,3 +41,16 @@ Diego Giraldo
   - [`69342b4`](https://github.com/NixonPiguave/TA-PFC-E2/commit/69342b4c8abf95b103dff1c56471c3bab0e742d2) — Contrato OpenAPI de la prueba.
   - [`431cc72`](https://github.com/NixonPiguave/TA-PFC-E2/commit/431cc721b595d64938ebb1d27b0d4605c574b9d2) — Reglas de diseño del API.
 - **Dependencias** — Revisar con Kevin las rutas y la paginación del contrato completo. Cotejar con Nixon las operaciones y los requisitos de la matriz. Ejecutar la prueba con Kevin y entregar las capturas para que Nixon compruebe la correspondencia con OpenAPI.
+
+
+## 2026-12-02 — Sesión de trabajo individual — Responsable de Calidad
+Nixon Antonio Piguave Montaño
+- **Participación:** trabajo individual del responsable de Calidad.
+- **Qué hice:** revisé el contrato OpenAPI publicado, lo contrasté con el plan y preparé un verificador reproducible de estructura, referencias y ejemplos. Incorporé la revisión al informe, actualicé los vínculos documentales de la matriz y elaboré siete riesgos con mitigaciones y comprobaciones.
+- **Decisiones:** mantuve el contrato y los archivos de Arquitectura y Desarrollo sin cambios. Diferencié la validez estructural del contrato, las observaciones de documentación y las pruebas pendientes del sistema.
+- **Resultados:** cuatro operaciones y treinta respuestas inventariadas; cero errores estructurales y treinta y tres ejemplos válidos. Registré cuatro observaciones sobre el rechazo por falta de permiso, los ejemplos completos de éxito, la frontera interna y la correlación en errores. Guardé el resultado original y actualicé el informe y sus fuentes.
+- **Verificación realizada:** ejecuté el verificador y la interfaz de línea de comandos de openapi-spec-validator; contrasté los identificadores de casos y las evidencias. Compilé el informe con pdfLaTeX y Biber y revisé el PDF. La ejecución de servicios, Docker, JWT real y mediciones permanece pendiente.
+- **Problemas y resolución:** el contrato tiene estructura válida, pero requiere acuerdos y documentación adicionales para cerrar las observaciones. Los registré para revisión con Arquitectura y Desarrollo; no modifiqué sus decisiones ni presenté como ejecutados los casos pendientes.
+- **Commits publicados:**
+  - [b72d781](https://github.com/NixonPiguave/TA-PFC-E2/commit/b72d7811ae9b73ef9cdbfa32d88ba8979e57acd4) — Verificacion del contrato OpenAPI y documento riesgos de calidad de E2
+- **Dependencias:** resolver las observaciones con el equipo y disponer de la prueba de concepto para contrastar el contrato con las respuestas reales.
