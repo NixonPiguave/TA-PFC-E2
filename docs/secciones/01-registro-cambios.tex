@@ -2,4 +2,56 @@
 \section{Registro de cambios respecto de la Entrega 1}
 \label{sec:registro-cambios}
 
-% Escribir aqui el contenido de esta seccion.
+Esta sección resume las decisiones de arquitectura de la Entrega 1 que se modificaron en la Entrega 2. Para cada cambio se indica la decisión original, la observación o evidencia que lo motivó, el cambio realizado y el registro de decisión (ADR) que lo documenta. Las decisiones de E1 que no cambiaron, como la separación en Inspecciones y Turnos y Pagos y la comunicación REST síncrona entre ambos servicios, se conservan y se citan en las secciones correspondientes.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.7cm}@{}}
+\caption{Cambios de arquitectura respecto de la Entrega 1}\label{tab:registro-cambios}\\
+\toprule
+\textbf{Decisión de E1} & \textbf{Observación o evidencia que motivó el cambio} & \textbf{Cambio realizado en E2} & \textbf{ADR} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Decisión de E1} & \textbf{Observación o evidencia que motivó el cambio} & \textbf{Cambio realizado en E2} & \textbf{ADR} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Entrada al sistema: El cliente invocaba directamente \texttt{POST /inspecciones} en el servicio de Inspecciones. &
+El enunciado de E2 exige un API Gateway como punto único de entrada, con autenticación y límites de solicitudes. % COMPLETAR: observación del docente o de FORM-TL-02, si la hubo
+&
+Se incorpora un API Gateway con la ruta pública \texttt{POST /api/v1/inspecciones}, que reenvía a la ruta interna. La autorización de Turnos y Pagos queda solo en la red interna. &
+ADR-003 \\
+\addlinespace
+Autenticación: Solo existía una credencial compartida entre servicios (\texttt{RTV\_SERVICE\_TOKEN}); no había autenticación de usuarios. &
+La ruta pública necesita identificar al usuario y rechazar solicitudes sin credencial válida. &
+El Gateway valida un JWT HS256 de cinco minutos (firma, emisor, audiencia, sujeto y vigencia) y responde \texttt{401} si falta o es inválido. La credencial entre servicios se mantiene separada. La clave de firma se toma de \texttt{RTV\_JWT\_KEY}. &
+ADR-003 \\
+\addlinespace
+Contrato: Documentado en Markdown (versión 0.2) y rutas sin versión. &
+El enunciado de E2 exige el contrato en OpenAPI 3 validado y reglas de versionado. &
+El contrato pasa a \texttt{api/openapi.yaml} (OpenAPI 3.0.3) con el prefijo \texttt{/api/v1}, formato único de errores y ejemplos. &
+% COMPLETAR: ADR o sección del contrato
+Sec.~\ref{sec:contrato-api} \\
+\addlinespace
+Tiempos de espera: Solo se definía \texttt{TURNOS\_TIMEOUT} de 3~s entre Inspecciones y Turnos y Pagos. &
+Con el Gateway aparece un nuevo tramo de llamada que puede fallar o demorarse. &
+Se añade un plazo de 5~s entre el Gateway e Inspecciones, con \texttt{503} si no puede conectar y \texttt{504} si vence el plazo, sin reintento automático del POST. La recuperación se apoya en \texttt{Idempotency-Key}. &
+ADR-004 \\
+\addlinespace
+Despliegue: Ambas bases de datos podían alojarse en una misma instalación de PostgreSQL. &
+El enunciado de E2 exige la contenerización con Docker Compose y una base de datos por servicio. &
+Cada servicio tiene su propia base PostgreSQL en un contenedor independiente, levantada con Docker Compose. % COMPLETAR: confirmar con Kevin y Diego
+&
+ADR-005 \\
+\end{xltabular}
+\endgroup
+
+\subsection{Observaciones no aplicadas}
+\label{subsec:observaciones-no-aplicadas}
+
+% COMPLETAR: indicar cada observación del docente sobre E1 que no se aplicó y la razón.
+% Si se aplicaron todas, indicarlo de forma explícita.
