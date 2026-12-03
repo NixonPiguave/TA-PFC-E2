@@ -82,3 +82,16 @@ Diego Giraldo
 - Dependencias — Integrar con Kevin los Dockerfiles, Compose y los microservicios. Una vez levantado el entorno, comprobar con Nixon las respuestas con y sin JWT, contrastarlas con OpenAPI y guardar las capturas de ejecución.
 
 
+## 2026-12-02 — Sesión de trabajo individual — Responsable de Documentación
+Allison Michelle Mera Jumbo
+- **Participación:** Trabajo individual de la responsable de Documentación.
+- **Qué hice:** Registré en la bitácora mi sesión del 1 de diciembre. Revisé la referencia que propuso Diego (Blinowski et al., 2022) e integré en `docs/referencias.bib` las ocho referencias de la Entrega 1, más la de Lercher et al. (2024) que Kevin citaba en `docs/arquitectura/diseno-e2.md` y no estaba en el `.bib`. Unifiqué el formato de todas las entradas. Después completé el registro de cambios en `docs/secciones/01-registro-cambios.tex`, comparando los ADR y el informe de E1 con lo publicado en E2.
+- **Decisiones:** Mantuve las claves de cita de E1 para que sus citas funcionen al integrar ese contenido. En el registro de cambios incluí solo las decisiones que sí cambiaron: entrada por Gateway, JWT, contrato OpenAPI con `/api/v1`, nuevo tiempo de espera del Gateway y una base por servicio en Docker Compose.
+- **Resultados:** `referencias.bib` con 11 entradas (8 de E1 y 3 nuevas de E2), diez de ellas artículos con DOI. Tabla del registro de cambios con cinco decisiones modificadas y el ADR de cada una.
+- **Verificación realizada:** Con apoyo de Claude comparé los DOI con sus registros en Crossref y contrasté E1 con E2 para el borrador del registro de cambios; revisé el contenido contra los ADR de E1 y E2. Compilé con pdfLaTeX → Biber → pdfLaTeX → pdfLaTeX sin errores.
+- **Problemas y resolución:** La referencia de Blinowski et al. ya estaba en E1, así que no cuenta como nueva; se lo avisé a Diego. También vi que ADR-003 está como "Gateway", pero el enunciado lo pide para la descomposición en servicios; se lo comuniqué a Kevin para renumerar.
+- **Commits publicados:**
+  - [`2f3f596`](https://github.com/NixonPiguave/TA-PFC-E2/commit/2f3f596) — Registre la sesión del 1 de diciembre en la bitácora y agregue la referencia de Blinowski
+  - [`ea1b07b`](https://github.com/NixonPiguave/TA-PFC-E2/commit/ea1b07b) — Integre las referencias de E1 al bib, unifique su formato y agregue la de Lercher
+  - [`271a692`](https://github.com/NixonPiguave/TA-PFC-E2/commit/271a692) — Complete el registro de cambios de E1 a E2 con los cambios del Gateway, JWT, contrato, tiempos de espera y despliegue
+- **Dependencias:** Una referencia nueva más; las observaciones del docente sobre E1 para completar el registro de cambios; integrar el contenido del `informe.tex` de E1.
