@@ -42,6 +42,18 @@ Diego Giraldo
   - [`431cc72`](https://github.com/NixonPiguave/TA-PFC-E2/commit/431cc721b595d64938ebb1d27b0d4605c574b9d2) — Reglas de diseño del API.
 - **Dependencias** — Revisar con Kevin las rutas y la paginación del contrato completo. Cotejar con Nixon las operaciones y los requisitos de la matriz. Ejecutar la prueba con Kevin y entregar las capturas para que Nixon compruebe la correspondencia con OpenAPI.
 
+## 2026-12-01 — Sesión de trabajo individual — Responsable de Documentación
+Allison Michelle Mera Jumbo
+- **Participación:** Trabajo individual de la responsable de Documentación.
+- **Qué hice:** Dividí el informe en archivos separados dentro de `docs/secciones/`, uno por cada parte de la entrega, con el nombre del responsable al inicio de cada archivo. Moví la portada a `00-portada.tex` y dejé `informe.tex` solo con el preámbulo y la lista de `\input`. Cambié el encabezado y los datos del PDF, que todavía decían "Calidad", para que correspondan al documento del equipo. Agregué el `.gitignore` en la raíz.
+- **Decisiones:** Separé el documento por secciones para que cada integrante edite solo su archivo y no haya conflictos al subir cambios. Seguí el orden de los entregables del enunciado. Mantuve sin cambios el párrafo de Alcance de Calidad, la matriz y el plan de verificación de Nixon, y quedé en consultarle qué hacer con ese párrafo.
+- **Resultados:** 14 archivos en `docs/secciones/` (de `00-portada.tex` a `13-uso-ia.tex`) incluidos desde `informe.tex`, índice general y `.gitignore` con los auxiliares de LaTeX y el archivo `.env`.
+- **Verificación realizada:** Compilé con pdfLaTeX → Biber → pdfLaTeX → pdfLaTeX y revisé que el PDF mostrara la portada, el índice y las secciones; salió con 10 páginas. Revisé con `git status` que solo se subieran mis archivos y no los auxiliares. Con apoyo de Claude revisé la estructura de las secciones y los comandos.
+- **Problemas y resolución:** El script para crear los archivos falló porque lo corrí en CMD; lo repetí en PowerShell y se crearon bien. Después de compilar, los auxiliares (`.aux`, `.log`, `.toc`, etc.) aparecían como archivos sin seguimiento porque no existía el `.gitignore` que menciona el README; lo creé y dejaron de aparecer.
+- **Commits publicados:**
+  - [`44cec32`](https://github.com/NixonPiguave/TA-PFC-E2/commit/44cec328d604afc49d696fc906e1c809724cdf4e) — Agrega gitignore y modulariza el informe.tex
+- **Dependencias:** Que cada integrante pase su contenido a su archivo de `docs/secciones/` y conseguir el `.tex` y el `.bib` de la E1 para integrar el documento acumulativo.
+
 
 ## 2026-12-02 — Sesión de trabajo individual — Responsable de Calidad
 Nixon Antonio Piguave Montaño
@@ -68,3 +80,5 @@ Diego Giraldo
   - 9fdd839 — Integro el Gateway y los servicios RTV en Docker Compose. Este commit incorpora gateway/server.mjs. Ver commit
   - 9d4923b — Integro el Gateway y los servicios RTV en Docker Compose. Este commit incorpora gateway/token.mjs. Ver commit
 - Dependencias — Integrar con Kevin los Dockerfiles, Compose y los microservicios. Una vez levantado el entorno, comprobar con Nixon las respuestas con y sin JWT, contrastarlas con OpenAPI y guardar las capturas de ejecución.
+
+
