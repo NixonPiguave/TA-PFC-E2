@@ -54,3 +54,17 @@ Nixon Antonio Piguave Montaño
 - **Commits publicados:**
   - [b72d781](https://github.com/NixonPiguave/TA-PFC-E2/commit/b72d7811ae9b73ef9cdbfa32d88ba8979e57acd4) — Verificacion del contrato OpenAPI y documento riesgos de calidad de E2
 - **Dependencias:** resolver las observaciones con el equipo y disponer de la prueba de concepto para contrastar el contrato con las respuestas reales.
+
+## 2026-12-02 — Sesión de trabajo individual — Líder de Desarrollo
+Diego Giraldo
+- Participación — Trabajo individual del Líder de Desarrollo en la documentación de seguridad y el Gateway de la prueba de concepto.
+- Qué hice — Completé docs/secciones/06-seguridad.tex con el flujo de emisión, verificación y renovación del JWT de demostración. Incorporé gateway/server.mjs para recibir POST /api/v1/inspecciones, validar el token y reenviar la solicitud a POST /inspecciones. También publiqué gateway/token.mjs para generar y verificar los tokens de la prueba.
+- Decisiones — Usé un JWT HS256 de cinco minutos para la entrada pública y una credencial separada para la comunicación de Inspecciones con Turnos y Pagos. El Gateway conserva Idempotency-Key al reenviar la solicitud. La clave de firma se obtiene de la variable de entorno RTV_JWT_KEY.
+- Resultados — Quedaron publicados la sección de seguridad y los dos módulos del Gateway. El código incluye la ruta de salud, el rechazo 401 cuando falta una credencial válida y el manejo de fallos al comunicarse con Inspecciones.
+- Verificación realizada — Con apoyo de Codex, se comprobó que los dos archivos publicados coincidían con los de la copia local y que ambos pasaban node --check. Queda pendiente comprobar el arranque en Docker Compose y contrastar las respuestas HTTP observadas con OpenAPI.
+- Problemas y resolución — La configuración de Compose y los servicios aún deben incorporarse a main para poder comprobar el flujo completo. La verificación de esta sesión quedó limitada a los módulos publicados. También quedó pendiente acordar la gestión de credenciales de usuario y la rotación de claves para el diseño final.
+- Commits publicados
+  - c5ecfda — Documento la emisión del JWT y la autenticación entre servicios. Ver commit
+  - 9fdd839 — Integro el Gateway y los servicios RTV en Docker Compose. Este commit incorpora gateway/server.mjs. Ver commit
+  - 9d4923b — Integro el Gateway y los servicios RTV en Docker Compose. Este commit incorpora gateway/token.mjs. Ver commit
+- Dependencias — Integrar con Kevin los Dockerfiles, Compose y los microservicios. Una vez levantado el entorno, comprobar con Nixon las respuestas con y sin JWT, contrastarlas con OpenAPI y guardar las capturas de ejecución.
