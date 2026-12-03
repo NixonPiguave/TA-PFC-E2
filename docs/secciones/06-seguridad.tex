@@ -2,4 +2,6 @@
 \section{Seguridad entre servicios}
 \label{sec:seguridad}
 
-% Escribir aqui el contenido de esta seccion.
+En la prueba, el operador emite el JWT desde el contenedor Gateway con \texttt{node token.mjs}. El token vence a los cinco minutos y se obtiene uno nuevo al repetir el comando. El Gateway verifica la firma HS256, el emisor \texttt{rtv-demo}, la audiencia \texttt{rtv-gateway}, el sujeto y el vencimiento. Si falla la comprobación, devuelve 401.
+
+El JWT de entrada termina en el Gateway. Inspecciones usa una credencial Bearer de servicio para solicitar la autorización a Turnos y Pagos. Compose inyecta las credenciales desde un archivo local excluido por Git. La clave del Gateway y las contraseñas de PostgreSQL son independientes. El equipo debe acordar el almacén de credenciales de usuario, la rotación y la protección del transporte para el diseño final.
