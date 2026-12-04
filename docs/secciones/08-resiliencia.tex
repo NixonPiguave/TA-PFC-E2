@@ -2,4 +2,8 @@
 \section{Resiliencia}
 \label{sec:resiliencia}
 
-% Escribir aqui el contenido de esta seccion.
+Para iniciar una inspección, Inspecciones consulta por REST a Turnos y Pagos y solo confirma el inicio cuando recibe una autorización válida. El Gateway espera hasta 5 segundos por Inspecciones. Si falla la conexión, responde con HTTP 503. Si se agota el plazo, responde con HTTP 504. Inspecciones tiene un plazo de 3 segundos por defecto para consultar a Turnos y Pagos y devuelve HTTP 503 por indisponibilidad, 504 por tiempo agotado y 502 por una respuesta inválida.
+
+El Gateway reenvía la cabecera \path{Idempotency-Key} y realiza un solo envío por solicitud. Si el cliente desconoce el resultado tras una falla, puede reenviar la solicitud con el mismo turno y la misma clave. La prueba de concepto funciona sin reintentos automáticos del Gateway ni disyuntor. Los controles de salud ordenan el arranque de los contenedores. Durante la ejecución, los plazos y los códigos HTTP permiten al cliente identificar la falla.
+
+Una prueba con Inspecciones simulada verificó HTTP 503 ante una conexión rechazada y HTTP 504 tras unos 5 segundos, con un solo envío al servicio. En Docker, la solicitud sin JWT devolvió HTTP 401. La primera solicitud autenticada devolvió HTTP 201 y su repetición con la misma clave devolvió HTTP 200 con el mismo identificador de inspección. Queda por comprobar la caída de Turnos y Pagos y la recuperación tras esa falla.

@@ -2,4 +2,8 @@
 \section{Estrategia de contenerización}
 \label{sec:contenerizacion}
 
-% Escribir aqui el contenido de esta seccion.
+Docker Compose levanta el Gateway, Inspecciones, Turnos y Pagos y dos bases PostgreSQL. Solo el Gateway publica un puerto en el equipo anfitrión (\texttt{127.0.0.1:8080}). Una red interna comunica el Gateway con Inspecciones y otra comunica Inspecciones con Turnos y Pagos. Cada base tiene una red exclusiva con su microservicio y un volumen propio para conservar los datos al recrear los contenedores.
+
+Los Dockerfiles usan varias etapas. El Gateway verifica la sintaxis de JavaScript antes de copiar el código a la imagen de ejecución. Los microservicios compilan con Maven y ejecutan sus archivos JAR en imágenes con Java 21. Los tres procesos corren con usuarios sin privilegios de administrador. Las contraseñas de PostgreSQL, la clave JWT y el token interno se suministran mediante variables de entorno. El archivo \path{.env.example} enumera las variables requeridas y sus valores se completan en el entorno local.
+
+Compose comprueba la disponibilidad de PostgreSQL con \texttt{pg\_isready}, la de los microservicios con \path{/actuator/health} y la del Gateway con \path{/salud}. Cada servicio espera a que sus dependencias estén saludables antes de arrancar. La captura \texttt{01-compose-salud.jpeg} registra el estado de los cinco contenedores durante la ejecución de la prueba de concepto.
