@@ -109,7 +109,7 @@ Allison Michelle Mera Jumbo
   - [`81a68ff`](https://github.com/NixonPiguave/TA-PFC-E2/commit/81a68ff) — Integre el contenido de E1 al informe acumulativo en una Parte I con sus figuras
 - **Dependencias:** Contenido de las secciones 07, 08, 10 y 11 de E2; la prueba de concepto (Compose, Dockerfiles y `.env.example`) para las capturas y el video; una referencia nueva más.
 
-##2026-12-03 — Sesión de trabajo individual — Líder de Desarrollo
+## 2026-12-03 — Sesión de trabajo individual — Líder de Desarrollo
 Diego Giraldo
 - Participación — Trabajo individual en la preparación del despliegue local de la prueba de concepto.
 - Qué hice — Publiqué docker-compose.yml, .env.example y .dockerignore. Agregué los Dockerfiles del Gateway, Inspecciones y Turnos y Pagos. Incorporé el pom.xml raíz y el módulo Maven soporte-http/, que contiene las clases Api.java y Claves.java compartidas por los servicios.
