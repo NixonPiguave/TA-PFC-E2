@@ -69,17 +69,17 @@ Nixon Antonio Piguave Montaño
 
 ## 2026-12-02 — Sesión de trabajo individual — Líder de Desarrollo
 Diego Giraldo
-- Participación — Trabajo individual del Líder de Desarrollo en la documentación de seguridad y el Gateway de la prueba de concepto.
-- Qué hice — Completé docs/secciones/06-seguridad.tex con el flujo de emisión, verificación y renovación del JWT de demostración. Incorporé gateway/server.mjs para recibir POST /api/v1/inspecciones, validar el token y reenviar la solicitud a POST /inspecciones. También publiqué gateway/token.mjs para generar y verificar los tokens de la prueba.
-- Decisiones — Usé un JWT HS256 de cinco minutos para la entrada pública y una credencial separada para la comunicación de Inspecciones con Turnos y Pagos. El Gateway conserva Idempotency-Key al reenviar la solicitud. La clave de firma se obtiene de la variable de entorno RTV_JWT_KEY.
-- Resultados — Quedaron publicados la sección de seguridad y los dos módulos del Gateway. El código incluye la ruta de salud, el rechazo 401 cuando falta una credencial válida y el manejo de fallos al comunicarse con Inspecciones.
-- Verificación realizada — Con apoyo de Codex, se comprobó que los dos archivos publicados coincidían con los de la copia local y que ambos pasaban node --check. Queda pendiente comprobar el arranque en Docker Compose y contrastar las respuestas HTTP observadas con OpenAPI.
-- Problemas y resolución — La configuración de Compose y los servicios aún deben incorporarse a main para poder comprobar el flujo completo. La verificación de esta sesión quedó limitada a los módulos publicados. También quedó pendiente acordar la gestión de credenciales de usuario y la rotación de claves para el diseño final.
-- Commits publicados
-  - c5ecfda — Documento la emisión del JWT y la autenticación entre servicios. Ver commit
-  - 9fdd839 — Integro el Gateway y los servicios RTV en Docker Compose. Este commit incorpora gateway/server.mjs. Ver commit
-  - 9d4923b — Integro el Gateway y los servicios RTV en Docker Compose. Este commit incorpora gateway/token.mjs. Ver commit
-- Dependencias — Integrar con Kevin los Dockerfiles, Compose y los microservicios. Una vez levantado el entorno, comprobar con Nixon las respuestas con y sin JWT, contrastarlas con OpenAPI y guardar las capturas de ejecución.
+- **Participación** — Trabajo individual del Líder de Desarrollo en la documentación de seguridad y el Gateway de la prueba de concepto.
+- **Qué hice** — Completé `docs/secciones/06-seguridad.tex` con el flujo de emisión, verificación y renovación del JWT de demostración. Incorporé `gateway/server.mjs` para recibir `POST /api/v1/inspecciones`, validar el token y reenviar la solicitud a `POST /inspecciones`. También publiqué `gateway/token.mjs` para generar y verificar los tokens de la prueba.
+- **Decisiones** — Usé un JWT HS256 de cinco minutos para la entrada pública y una credencial separada para la comunicación de Inspecciones con Turnos y Pagos. El Gateway conserva `Idempotency-Key` al reenviar la solicitud. La clave de firma se obtiene de la variable de entorno `RTV_JWT_KEY`.
+- **Resultados** — Quedaron publicados la sección de seguridad y los dos módulos del Gateway. El código incluye la ruta de salud, el rechazo `401` cuando falta una credencial válida y el manejo de fallos al comunicarse con Inspecciones.
+- **Verificación realizada** — Con apoyo de Codex, se comprobó que los dos archivos publicados coincidían con los de la copia local y que ambos pasaban `node --check`. Queda pendiente comprobar el arranque en Docker Compose y contrastar las respuestas HTTP observadas con OpenAPI.
+- **Problemas y resolución** — La configuración de Compose y los servicios aún deben incorporarse a `main` para poder comprobar el flujo completo. La verificación de esta sesión quedó limitada a los módulos publicados. También quedó pendiente acordar la gestión de credenciales de usuario y la rotación de claves para el diseño final.
+- **Commits publicados**
+  - [c5ecfda](https://github.com/NixonPiguave/TA-PFC-E2/commit/c5ecfda2c94119dda65a0f18cf26adf3a160e9d9) — Documento la emisión del JWT y la autenticación entre servicios.
+  - [9fdd839](https://github.com/NixonPiguave/TA-PFC-E2/commit/9fdd83970938f5c08ac73e5bb598f12ed0547a26) — Integro el Gateway y los servicios RTV en Docker Compose. Este commit incorpora `gateway/server.mjs`.
+  - [9d4923b](https://github.com/NixonPiguave/TA-PFC-E2/commit/9d4923b76a66d337adf33cb5bf75291b0dfb0ffb) — Integro el Gateway y los servicios RTV en Docker Compose. Este commit incorpora `gateway/token.mjs`.
+- **Dependencias** — Integrar con Kevin los Dockerfiles, Compose y los microservicios. Una vez levantado el entorno, comprobar con Nixon las respuestas con y sin JWT, contrastarlas con OpenAPI y guardar las capturas de ejecución.
 
 
 ## 2026-12-02 — Sesión de trabajo individual — Responsable de Documentación
@@ -118,8 +118,13 @@ Diego Giraldo
 - Verificación realizada — Con apoyo de Codex, revisé el árbol de main y confirmé que esos archivos estaban publicados. Al comparar los Dockerfiles con el contenido de src/, identifiqué que todavía faltaban los archivos necesarios para construir los dos microservicios desde un clon limpio.
 - Problemas y resolución — Los Dockerfiles ya están publicados, pero la construcción de ambos servicios sigue pendiente hasta incorporar sus pom.xml, el código Java y los recursos SQL, incluido demo.sql de Turnos y Pagos.
 - Commits publicados
-  - 8b79efb — Incorporé docker-compose.yml.
-  - 1e18fb6 y 59546ad — Agregué .env.example y .dockerignore.
-  - 1ef23f7, 0fd29a4 y eaab9d2 — Publiqué los Dockerfiles del Gateway, Inspecciones y Turnos y Pagos.
-  - f3c10a8 y 25ba758 — Agregué el pom.xml raíz y el módulo soporte-http/.
+ - **Commits publicados**
+  - [8b79efb](https://github.com/NixonPiguave/TA-PFC-E2/commit/8b79efb) — Incorporé `docker-compose.yml`.
+  - [1e18fb6](https://github.com/NixonPiguave/TA-PFC-E2/commit/1e18fb6) — Agregué `.env.example`.
+  - [59546ad](https://github.com/NixonPiguave/TA-PFC-E2/commit/59546ad) — Agregué `.dockerignore`.
+  - [1ef23f7](https://github.com/NixonPiguave/TA-PFC-E2/commit/1ef23f7) — Publiqué el Dockerfile del Gateway.
+  - [0fd29a4](https://github.com/NixonPiguave/TA-PFC-E2/commit/0fd29a4) — Publiqué el Dockerfile de Inspecciones.
+  - [eaab9d2](https://github.com/NixonPiguave/TA-PFC-E2/commit/eaab9d2) — Publiqué el Dockerfile de Turnos y Pagos.
+  - [f3c10a8](https://github.com/NixonPiguave/TA-PFC-E2/commit/f3c10a8) — Agregué el `pom.xml` raíz.
+  - [25ba758](https://github.com/NixonPiguave/TA-PFC-E2/commit/25ba758) — Agregué el módulo `soporte-http/`.
 - Dependencias — Incorporar el código y los recursos de los dos servicios, actualizar los pasos de arranque del README y levantar la prueba con Kevin. Después, contrastar con Nixon las respuestas del Gateway con OpenAPI y guardar las capturas de ejecución.
