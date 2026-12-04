@@ -7,7 +7,7 @@ Como responsable de Calidad, defino las comprobaciones del diseño, del contrato
 
 Antes de ejecutar registraré la revisión del código, fecha y hora de Ecuador, sistema operativo, versiones de Docker y Compose, imágenes y puertos. Las precondiciones comprenden contrato, instrucciones de arranque, cuentas ficticias con distintos permisos, mecanismo de tokens y turnos sintéticos elegibles e inválidos. Cada escenario utiliza datos independientes, salvo el que comprueba reintentos. La comprobación estática del contrato y sus ejemplos se documenta en la sección~\ref{sec:revision-contrato-e2}. Los ensayos del sistema se describen como procedimientos y resultados esperados; su ejecución no forma parte de la revisión estática realizada.
 
-La revisión documental del C4 disponible y su relación con los controles se recoge en la sección~\ref{sec:revision-c4-calidad}.
+La revisión documental del C4 disponible y su relación con los controles se recoge en la sección~\ref{sec:revision-c4-calidad}. La inspección estática del Gateway realizada el 3 de diciembre y su relación con los escenarios se documenta en la sección~\ref{sec:revision-gateway-e2}.
 
 \subsection{Casos para la prueba de concepto y controles de E2}
 
@@ -31,7 +31,7 @@ VC-E2-01 & Contenedores. & Desde una copia limpia, ejecutar los pasos del README
 VC-E2-02 & OpenAPI. & Validar \path{api/openapi.yaml}, registrando herramienta, versión, comando y salida sin errores. Revisar además parámetros, ejemplos, respuestas, seguridad y reglas de diseño; la sintaxis válida no prueba la corrección semántica. \\
 VC-E2-03 & RF-01 y RF-03. & Obtener JWT por el mecanismo acordado y llamar al endpoint de la prueba a través del Gateway con un turno nuevo, habilitado y pagado. Contrastar respuesta y registros vinculados con el contrato. \\
 VC-E2-04 & RF-03. & Llamar sin token con datos independientes: rechazo 401 documentado, sin nueva autorización ni inspección y sin detalles internos. \\
-VC-E2-05 & RF-01, RF-03 y RNF-06. & Probar JWT alterado y vencido, y rol insuficiente con JWT válido. Comprobar 401 o 403 según la causa, ausencia de efectos de negocio y renovación por el mecanismo acordado. \\
+VC-E2-05 & RF-01, RF-03 y RNF-06. & Probar JWT alterado, vencido, con emisor o audiencia distintos y sujeto inválido; contrastar 401. La emisión actual fija 300 s de vigencia. Evaluar por separado el rol insuficiente con JWT válido, el código de rechazo por permisos y la ausencia de efectos de negocio. \\
 VC-E2-06 & RNF-03. & Probar tres turnos inexistentes, tres con pago pendiente y tres no habilitados: nueve rechazos sin creación de autorización válida ni inspección. Añadir un control elegible que funcione. \\
 VC-E2-07 & RNF-04. & Tras crear una operación, repetirla diez veces con la misma clave. Conservar identificadores y un solo registro por servicio. En otro turno, dos solicitudes simultáneas con claves distintas no deben producir duplicados. \\
 VC-E2-08 & RNF-02. & Detener el proveedor y, en otro caso, demorar su respuesta más que el timeout efectivo. Comprobar error controlado y ninguna inspección confirmada sin autorización. Registrar tiempos configurados y observados. \\
@@ -40,11 +40,12 @@ VC-E2-10 & Resiliencia. & Con la política de Arquitectura, provocar fallas para
 VC-E2-11 & RNF-05. & Inventariar diez inspecciones confirmadas y sus autorizaciones; reiniciar servicios y bases conservando volúmenes. Debe mantenerse el 100\,\% de los identificadores, vínculos y estados. \\
 VC-E2-12 & RNF-06. & Probar cinco llamadas internas sin credencial y cinco con credencial inválida, más un control válido. Las diez negativas no deben modificar negocio. Comprobar la separación de credenciales internas y de cliente acordada. \\
 VC-E2-13 & Gateway y bases. & Contrastar ruta, destino y método con contrato y configuración. Verificar bases independientes y que puertos publicados o rutas alternativas no permitan eludir la protección. \\
-VC-E2-14 & Límite de solicitudes. & Superar el límite documentado y comprobar 429, formato de error y recuperación al finalizar la ventana. Registrar identidad o cliente utilizado. \\
+VC-E2-14 & Límite de solicitudes. & En una ventana exclusiva inferior a 60 s, enviar 61 solicitudes sin JWT a la ruta protegida: 60 rechazos 401 y después 429 con \texttt{Retry-After}. La cuota actual es global por instancia. Registrar duración, secuencia y recuperación sin tráfico concurrente. \\
 VC-E2-15 & Coherencia. & Comparar requisitos, matriz, C4, OpenAPI, cambios y ADR. No debe quedar un RF sin vínculo ni un servicio de negocio sin requisito al cierre. Contrastar los endpoints ejecutados con el contrato. \\
 VC-E2-16 & Mensajería. & Si existe broker, detener consumidor, publicar y restaurarlo para observar entrega, reintentos y duplicados. Si no existe, revisar la justificación por requisitos y marcar el ensayo como no aplicable. \\
 VC-E2-17 & Secretos. & Revisar archivos versionados, cambios y contexto de construcción. Verificar ejemplos sin secretos reales, configuración local excluida y evidencias sin contraseñas ni tokens completos. \\
 VC-E2-18 & Documento. & Regenerar el informe desde una copia limpia conforme al README y comprobar los requisitos de entrega: páginas nuevas, referencias, video, acceso público, formativa y PDF SGA de una página con URL en una línea. \\
+VC-E2-19 & Cuerpo de solicitud. & Con JWT vigente y una ventana de cuota disponible, enviar un cuerpo de más de 16\,384 bytes a la ruta pública. Comprobar 413, \texttt{CUERPO\_DEMASIADO\_GRANDE} y ausencia de creación de inspección. Registrar el tamaño UTF-8 exacto y contrastar el límite con una solicitud válida dentro de él. \\
 \end{xltabular}
 \endgroup
 
@@ -54,6 +55,7 @@ RNF-01 establece un criterio técnico local de p95 de 100 ms o menos para 1, 5 y
 
 Para cada caso registraré revisión, entorno, precondiciones, comando, datos ficticios, resultado esperado y observado, estado, evidencia e issue si existe un defecto. Los estados serán pendiente, aprobado, fallido, bloqueado o no aplicable con justificación. Un caso solo se aprueba después de ejecutarlo con evidencia y comprobar todas sus condiciones.
 
+\begin{samepage}
 \subsection{Evidencias previstas y dependencias}
 
 Obtendré las cuatro capturas requeridas con usuario, máquina, fecha y hora visibles:
@@ -65,3 +67,4 @@ Obtendré las cuatro capturas requeridas con usuario, máquina, fecha y hora vis
 \end{enumerate}
 
 Usaré el token desde una variable local sin imprimirlo. Coordinaré las fotografías y el video con el equipo. Ejecutaré las comprobaciones cuando estén disponibles el contrato y el entorno funcional.
+\par\end{samepage}

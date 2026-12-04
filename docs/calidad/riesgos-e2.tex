@@ -33,6 +33,6 @@ R-E2-07 & P: media\newline I: alto & Publicar contraseñas o tokens en archivos,
 
 \subsection{Revisión de los acuerdos de resiliencia}
 
-Las dos llamadas críticas son Gateway a Inspecciones e Inspecciones a Turnos y Pagos. El contrato documenta respuestas de error y el diseño propone conservar la clave al reintentar. La verificación de resiliencia utiliza los valores efectivos de timeout, cantidad y espera de reintentos, umbrales y recuperación del disyuntor que consten en la configuración del sistema.
+Las dos llamadas críticas son Gateway a Inspecciones e Inspecciones a Turnos y Pagos. En el Gateway revisado, el plazo saliente es de 5 s y la rama de reenvío realiza un único intento, sin reintento automático. El plazo empieza después de leer el cuerpo entrante. ADR-004 relaciona este tramo con la recuperación mediante la misma clave de idempotencia. La comprobación del segundo tramo y de los mecanismos de recuperación utiliza su configuración efectiva y los casos VC-E2-08 a VC-E2-10.
 
 Para evaluar R-E2-03 y R-E2-04 comprobaré que un rechazo de negocio no se reintente como una falla transitoria, que una autorización incierta se recupere con la misma clave y que no se confirme el inicio sin autorización. Registraré respuesta visible para el usuario, duración, intentos y estado de los datos. Los ensayos de caída, demora y reinicio se ejecutarán cuando la prueba de concepto esté disponible.

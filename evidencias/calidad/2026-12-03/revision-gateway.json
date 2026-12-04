@@ -1,0 +1,153 @@
+{
+  "tipo": "INSPECCION_ESTATICA_DE_CODIGO",
+  "fecha_revision": "2026-12-03T19:31:52-05:00",
+  "revision_github": "28b6900581fe07375bd05b979cd20012cf612dcc",
+  "archivos": {
+    "gateway/server.mjs": {
+      "sha256": "93c531e69e9f11e11a18ba083e5ab8ca92eb668538175e8454169a054e477a6c"
+    },
+    "gateway/token.mjs": {
+      "sha256": "c7c22505123bd7c4201c914e0616f2906ca5481e85b03ac036ef3dd8f324ad1f"
+    },
+    "api/openapi.yaml": {
+      "sha256": "6c073b8eebc5ed96d8b40fe2ad3c5436e758dc25e9f481453fcce9c35f289473"
+    },
+    "docs/adr/ADR-003-gateway.md": {
+      "sha256": "f67193779ca73ae6a904006bc67ec4168733e38b466b757cf3c5360d2f17cafb"
+    },
+    "docs/adr/ADR-004-comunicacion-resiliencia.md": {
+      "sha256": "2094d58f55cd1244742eec217a6e852c220c711591c58acd9fe9892dc83f2801"
+    }
+  },
+  "hallazgos_de_lectura": [
+    {
+      "id": "G-01",
+      "archivo": "gateway/server.mjs",
+      "linea": 12,
+      "fragmento_revisado": "req.method === 'GET' && req.url === '/salud'",
+      "interpretacion": "Salud pública del proceso Gateway, anterior al contador y al JWT.",
+      "casos": [
+        "VC-E2-01"
+      ]
+    },
+    {
+      "id": "G-02",
+      "archivo": "gateway/server.mjs",
+      "linea": 13,
+      "fragmento_revisado": "req.method !== 'POST' || req.url !== '/api/v1/inspecciones'",
+      "interpretacion": "La ruta pública POST se distingue de la ruta interna /inspecciones.",
+      "casos": [
+        "VC-E2-03",
+        "VC-E2-13"
+      ]
+    },
+    {
+      "id": "G-03",
+      "archivo": "gateway/server.mjs",
+      "linea": 21,
+      "fragmento_revisado": "if (++requests > 60)",
+      "interpretacion": "Cuota global en memoria: 60 solicitudes por ventana fija de 60000 ms; incluye solicitudes sin JWT.",
+      "casos": [
+        "VC-E2-14"
+      ]
+    },
+    {
+      "id": "G-04",
+      "archivo": "gateway/server.mjs",
+      "linea": 28,
+      "fragmento_revisado": "res.setHeader('www-authenticate', 'Bearer')",
+      "interpretacion": "Rechazo 401 para token ausente o inválido.",
+      "casos": [
+        "VC-E2-04",
+        "VC-E2-05"
+      ]
+    },
+    {
+      "id": "G-05",
+      "archivo": "gateway/server.mjs",
+      "linea": 41,
+      "fragmento_revisado": "if (bytes > 16_384)",
+      "interpretacion": "Límite de cuerpo de 16384 bytes; el exceso genera 413 después de comprobar el JWT.",
+      "casos": [
+        "VC-E2-19"
+      ]
+    },
+    {
+      "id": "G-06",
+      "archivo": "gateway/server.mjs",
+      "linea": 35,
+      "fragmento_revisado": "['content-type', 'idempotency-key']",
+      "interpretacion": "Reenvío de tipo y clave; el JWT del cliente termina en el Gateway.",
+      "casos": [
+        "VC-E2-03",
+        "VC-E2-07"
+      ]
+    },
+    {
+      "id": "G-07",
+      "archivo": "gateway/server.mjs",
+      "linea": 51,
+      "fragmento_revisado": "const signal = AbortSignal.timeout(5000)",
+      "interpretacion": "Plazo de 5000 ms para la llamada saliente, creado después de leer el cuerpo entrante.",
+      "casos": [
+        "VC-E2-08"
+      ]
+    },
+    {
+      "id": "G-08",
+      "archivo": "gateway/server.mjs",
+      "linea": 68,
+      "fragmento_revisado": "send(res, 504, 'INSPECCIONES_TIEMPO_AGOTADO')",
+      "interpretacion": "504 si vence el plazo; 503 en los demás fallos del fetch o de la lectura de respuesta.",
+      "casos": [
+        "VC-E2-08",
+        "VC-E2-09"
+      ]
+    },
+    {
+      "id": "G-09",
+      "archivo": "gateway/server.mjs",
+      "linea": 61,
+      "fragmento_revisado": "['content-type', 'x-request-id']",
+      "interpretacion": "Copia el identificador recibido del destino; los errores locales se generan con send().",
+      "casos": [
+        "VC-E2-03",
+        "VC-E2-15"
+      ]
+    },
+    {
+      "id": "G-10",
+      "archivo": "gateway/token.mjs",
+      "linea": 5,
+      "fragmento_revisado": "Buffer.byteLength(key) < 32",
+      "interpretacion": "La clave se toma del entorno y requiere al menos 32 bytes.",
+      "casos": [
+        "VC-E2-17"
+      ]
+    },
+    {
+      "id": "G-11",
+      "archivo": "gateway/token.mjs",
+      "linea": 22,
+      "fragmento_revisado": "decode(header).alg === 'HS256'",
+      "interpretacion": "Validación de firma, algoritmo, emisor, audiencia, sujeto y vencimiento.",
+      "casos": [
+        "VC-E2-05"
+      ]
+    },
+    {
+      "id": "G-12",
+      "archivo": "gateway/token.mjs",
+      "linea": 31,
+      "fragmento_revisado": "+ 300",
+      "interpretacion": "Emisión con sujeto operador-demo y vigencia de 300 segundos.",
+      "casos": [
+        "VC-E2-03",
+        "VC-E2-05"
+      ]
+    }
+  ],
+  "servicios_ejecutados": false,
+  "solicitudes_http_ejecutadas": false,
+  "alcance": "Inspección de las ramas y parámetros del código, contrastada con OpenAPI y los ADR. Las ubicaciones y huellas identifican las fuentes; no son resultados de ensayos HTTP."
+}

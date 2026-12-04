@@ -1,9 +1,9 @@
 # Plan de verificación de Calidad — TA-PFC-E2
 
 Fecha de preparación: 1 de diciembre de 2026.  
-Última revisión: 2 de diciembre de 2026.  
+Última revisión: 3 de diciembre de 2026.  
 Responsabilidad: Calidad.  
-Estado: revisión estática del contrato realizada; ensayos de ejecución definidos en el plan.
+Estado: revisión estática del contrato y del Gateway realizada; ensayos de ejecución definidos en el plan.
 
 ## 1. Objetivo y alcance
 
@@ -76,11 +76,12 @@ Los números de entregable corresponden a la consigna de E2.
 | VC-E2-11 | RNF-05; entregable 8 | Preparar diez inspecciones confirmadas y sus autorizaciones; inventariar identificadores, vínculos y estados. Reiniciar servicios y bases conservando volúmenes. Debe conservarse el 100 % de esos registros y de sus vínculos. No confundir reinicio con restauración de respaldo. |
 | VC-E2-12 | RNF-06; entregable 7 | Sobre el punto interno de autorización, ejecutar cinco llamadas sin credencial de servicio y cinco con credencial inválida, además de un control válido. Las diez negativas no deben modificar negocio. Comprobar que un token de cliente no sustituya automáticamente una credencial interna si la política no lo autoriza. |
 | VC-E2-13 | Gateway y bases; entregables 3, 4 y 8 | Contrastar rutas externas, destino y método con OpenAPI y configuración. Verificar que bases y puertos internos no queden publicados sin necesidad y que cada servicio use su propia base. Probar que las rutas protegidas no se eludan por un puerto público alternativo. |
-| VC-E2-14 | Gateway; entregable 4 | Configurar el límite documentado de solicitudes y superarlo con datos de prueba. Verificar 429 y el formato de error del contrato; comprobar recuperación al finalizar la ventana. Registrar cliente o identidad usada y no interpretar límites como fallas del servicio de negocio. |
+| VC-E2-14 | Gateway; entregable 4 | Con una ventana exclusiva sin tráfico concurrente, enviar 61 solicitudes sin JWT a la ruta protegida en menos de 60 s: las primeras 60 deben responder 401 y la siguiente 429 con `Retry-After`. El contador es global por instancia e incluye rechazos de autenticación. Registrar duración, secuencia y recuperación al finalizar la ventana. |
 | VC-E2-15 | Contrato y trazabilidad; entregables 2, 3, 5, 10 y 12 | Comparar los 10 RF y 41 criterios con matriz, C4, ADR, cambios y operaciones del contrato. No debe faltar ningún RF ni aparecer un servicio de negocio sin requisito. Para endpoints ejecutados, validar códigos, tipos, campos y ejemplos frente al contrato; registrar diferencias concretas. |
 | VC-E2-16 | Mensajería; entregable 6 | Si existe broker, revisar eventos, esquemas, productor, consumidor y persistencia. Detener consumidor, publicar un evento y restaurarlo para observar la política real de entrega, reintentos y duplicados. Si no se usa broker, revisar la justificación basada en requisitos y marcar el ensayo de entrega como no aplicable. |
 | VC-E2-17 | Seguridad; entregables 7 y 8 | Revisar archivos versionados y cambios antes de publicarlos. `.env.example` contiene nombres y ejemplos sin valores reales; `.env` y credenciales locales quedan excluidos. Verificar Dockerfiles y contexto de construcción para evitar copiar secretos a las imágenes. No guardar tokens completos en evidencias ni documentos. |
 | VC-E2-18 | Documento y entrega | Desde otra copia limpia, regenerar el informe acumulativo con `pdflatex → biber → pdflatex → pdflatex`, conforme al README. Comprobar extensión de contenido nuevo exigida por la consigna, referencias y figuras. Revisar también repo público, formativa vinculada entregada, video de 5–7 minutos y PDF SGA de una página con URL completa en una sola línea. |
+| VC-E2-19 | Límite de cuerpo; contrato y Gateway | Con JWT vigente y cuota disponible, enviar más de 16384 bytes y comprobar 413 con `CUERPO_DEMASIADO_GRANDE`, sin creación de inspección. Registrar el tamaño UTF-8 exacto. Contrastar con una solicitud válida dentro del límite. |
 
 Las configuraciones de límites, reintentos y disyuntor deben proceder de las decisiones de Arquitectura; este plan no fija umbrales nuevos sin acuerdo. Los ensayos de falla y recuperación requieren datos y mecanismos de inyección de fallas preparados por Desarrollo. Una limitación de la prueba mínima se documentará y no se registrará como una comprobación superada.
 
@@ -108,3 +109,9 @@ Cada resultado debe registrar ID del caso, revisión, entorno, precondiciones, c
 Este plan desarrolla la cobertura inicial de los 10 RF y sus 41 criterios, el vínculo con los seis RNF y los controles específicos de E2. La revisión estática del OpenAPI y de sus ejemplos está realizada y registrada en `evidencias/calidad/2026-12-02/contrato.json`. La correspondencia con las respuestas HTTP y la ejecución en Docker requieren el entorno funcional.
 
 La comprobación del sistema utiliza la configuración de rutas, autenticación y comunicación, el contrato y un entorno funcional reproducible. Cada ensayo relacionará sus resultados con los casos y evidencias definidos en este plan.
+
+## 9. Revisión estática del Gateway
+
+La inspección estática del 03-12-2026 revisó rutas, JWT, cuota global de 60 solicitudes por minuto, cuerpo máximo de 16384 bytes y plazo saliente de 5000 ms. Los doce puntos de lectura y sus fuentes se conservan en `evidencias/calidad/2026-12-03/revision-gateway.json`; no son resultados de llamadas HTTP. El emisor utiliza HS256, `rtv-demo`, `rtv-gateway`, sujeto `operador-demo` y vigencia de 300 s. VC-E2-05 comprueba además emisor, audiencia, sujeto y expiración, distinguiendo estos controles de los permisos por rol.
+
+Los casos del plan relacionan cada control identificado en el código con su criterio de comprobación. Esta revisión documenta las fuentes y los parámetros publicados; los resultados de ejecución se registran únicamente al realizar los escenarios en el entorno funcional.

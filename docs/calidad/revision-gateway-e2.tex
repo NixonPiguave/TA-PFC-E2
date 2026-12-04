@@ -1,0 +1,46 @@
+\section{Revisión de Calidad del Gateway}
+\label{sec:revision-gateway-e2}
+
+\subsection{Fuentes y método de revisión}
+
+Como responsable de Calidad, revisé el 3 de diciembre de 2026 el código de \path{gateway/server.mjs} y \path{gateway/token.mjs}. Contrasté sus rutas, parámetros y ramas de respuesta con \path{api/openapi.yaml}, ADR-003 y ADR-004. La revisión es estática: identifica decisiones presentes en el código y las relaciona con los escenarios del plan; no incluyó el arranque de servicios ni llamadas HTTP.
+
+El registro de lectura se conserva en \path{evidencias/calidad/2026-12-03/revision-gateway.json}. Contiene doce puntos de inspección, las ubicaciones de los fragmentos revisados y las huellas de los archivos. La separación entre inspección del código y pruebas de integración permite mantener el alcance de cada evidencia, conforme a las estrategias de prueba descritas por Ponce \emph{et al.}~\cite{ponce2025testing}.
+
+\subsection{Correspondencia entre código, contrato y controles}
+
+La tabla relaciona las decisiones identificadas en el Gateway con los criterios del contrato y los casos que permiten comprobar su comportamiento.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\caption{Correspondencia documental del Gateway con el plan de verificación}\label{tab:gateway-verificacion}\\
+\toprule
+\textbf{Aspecto} & \textbf{Comportamiento identificado en el código} & \textbf{Comprobación del plan} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Aspecto} & \textbf{Comportamiento identificado en el código} & \textbf{Comprobación del plan} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Rutas & \texttt{GET /salud} responde sobre el proceso Gateway. \texttt{POST /api/v1/inspecciones} se dirige a \texttt{POST /inspecciones}. Los demás pares de método y ruta reciben 404. & VC-E2-01, VC-E2-03 y VC-E2-13. \\
+JWT & Se verifica firma HS256, emisor \texttt{rtv-demo}, audiencia \texttt{rtv-gateway}, sujeto no vacío y vencimiento. Un token ausente o inválido produce 401 y \texttt{WWW-Authenticate: Bearer}. & VC-E2-04 y VC-E2-05. La autorización por rol se evalúa como criterio separado de la validez del token. \\
+Emisión y clave & El emisor fija una vigencia de 300 s y el sujeto \texttt{operador-demo}. La clave procede de \texttt{RTV\_JWT\_KEY} y requiere al menos 32 bytes. & VC-E2-03, VC-E2-05 y VC-E2-17. \\
+Cuota de entrada & Contador global en memoria, con ventana fija de 60 s y hasta 60 solicitudes a la ruta protegida. Se incrementa antes de validar el JWT. El exceso devuelve 429 y \texttt{Retry-After}. & VC-E2-14. Evaluación aislada de la cuota por instancia y ventana. \\
+Tamaño de cuerpo & Tras validar el JWT, el Gateway admite cuerpos de hasta 16\,384 bytes. Al superar el límite responde 413 con \texttt{CUERPO\_DEMASIADO\_GRANDE}. & VC-E2-19. Comprobar tamaño en bytes y usar token vigente. \\
+Reenvío y respuesta & Reenvía cuerpo, \texttt{Content-Type} e \texttt{Idempotency-Key}. Devuelve estado y cuerpo del destino, y copia \texttt{X-Request-Id} cuando lo recibe. & VC-E2-03, VC-E2-07 y VC-E2-15. \\
+Falla y demora & El plazo saliente es de 5000 ms. Si el plazo vence, devuelve 504; otros fallos de la solicitud saliente o lectura de respuesta generan 503. La rama revisada realiza un único intento. & VC-E2-08 y VC-E2-09; relación con ADR-004. \\
+\end{xltabular}
+\endgroup
+
+\subsection{Interpretación de los controles}
+
+La salud del Gateway acredita la disponibilidad de ese proceso; la salud de Inspecciones, Turnos y Pagos y sus bases se comprueba por separado. La cuota es compartida por las solicitudes de la instancia, incluso las rechazadas por autenticación, por lo que sus ensayos se realizan en una ventana sin tráfico de otros escenarios.
+
+El plazo de cinco segundos comienza después de leer el cuerpo entrante y se aplica a la operación saliente hacia Inspecciones. No equivale por sí solo al tiempo total de atención al cliente. Tampoco acredita el tiempo de la llamada de Inspecciones a Turnos y Pagos. La unicidad de autorizaciones e inspecciones se evalúa con los datos persistidos y los casos de idempotencia.
+
+La inspección identifica la copia del identificador de correlación recibido desde el destino. El recorrido completo de ese identificador y el tratamiento de errores locales se contrastan mediante VC-E2-15. La validación del JWT comprueba la credencial; el acceso por permisos conserva su criterio propio en VC-E2-05.

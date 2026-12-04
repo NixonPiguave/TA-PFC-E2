@@ -26,7 +26,7 @@ El enunciado de E2 exige un API Gateway como punto único de entrada, con autent
 Se incorpora un API Gateway con la ruta pública \texttt{POST /api/v1/inspecciones}, que reenvía a la ruta interna. La autorización de Turnos y Pagos queda solo en la red interna. &
 ADR-003 \\
 \addlinespace
-Autenticación: Solo existía una credencial compartida entre servicios (\texttt{RTV\_SERVICE\_TOKEN}); no había autenticación de usuarios. &
+Autenticación: Solo existía una credencial compartida entre servicios (\texttt{RTV\_\allowbreak SERVICE\_\allowbreak TOKEN}); no había autenticación de usuarios. &
 La ruta pública necesita identificar al usuario y rechazar solicitudes sin credencial válida. &
 El Gateway valida un JWT HS256 de cinco minutos (firma, emisor, audiencia, sujeto y vigencia) y responde \texttt{401} si falta o es inválido. La credencial entre servicios se mantiene separada. La clave de firma se toma de \texttt{RTV\_JWT\_KEY}. &
 ADR-003 \\
