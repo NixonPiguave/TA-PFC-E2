@@ -2,6 +2,20 @@
 \section{Análisis CAP y PACELC y riesgos}
 \label{sec:cap-riesgos}
 
-% Escribir aqui el contenido de esta seccion.
+La prueba usa dos bases independientes, cada una con sus propios datos.
+CAP y PACELC orientan qué priorizar si esos datos se llegan a replicar
+\cite{camilleri_horizontally_2024}.
+
+\begin{itemize}
+  \item \textbf{Turnos y Pagos.} Si se pierde el acceso al pago vigente,
+  se suspende la autorización. Ante una futura partición entre réplicas
+  se priorizará la consistencia. Con la red disponible se acepta el costo
+  de coordinar antes de confirmar una autorización única.
+  \item \textbf{Inspecciones.} Si Turnos y Pagos queda incomunicado, no se
+  confirma un inicio nuevo. Una repetición previamente confirmada puede
+  resolverse con el registro local. Con réplicas, se priorizará la
+  consistencia para mantener un único inicio por turno, incluso si la
+  coordinación aumenta la latencia.
+\end{itemize}
 
 \input{calidad/riesgos-e2}

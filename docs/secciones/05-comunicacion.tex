@@ -2,4 +2,11 @@
 \section{Comunicación asincrónica}
 \label{sec:comunicacion}
 
-% Escribir aqui el contenido de esta seccion.
+El inicio se confirma en la misma solicitud y necesita una decisión
+sobre el turno y su pago. Por eso Inspecciones llama a Turnos y Pagos
+por REST síncrono. La prueba de concepto funciona sin broker ni eventos.
+Si Turnos y Pagos guarda una autorización pero se pierde la respuesta,
+el cliente repite la petición con la misma \texttt{Idempotency-Key} y el
+mismo turno. Inspecciones puede recuperar la autorización para completar
+su registro local. La prueba con bases de datos debe confirmar que el
+reintento conserva los identificadores y evita duplicados.

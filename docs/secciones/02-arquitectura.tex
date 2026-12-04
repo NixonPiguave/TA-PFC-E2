@@ -2,4 +2,19 @@
 \section{Arquitectura de microservicios}
 \label{sec:arquitectura}
 
-% Escribir aqui el contenido de esta seccion.
+Turnos y Pagos es dueño de los turnos, la confirmación del pago, la
+habilitación y las autorizaciones. Inspecciones registra el inicio de la
+revisión y conserva los identificadores del turno y la autorización como
+referencias externas. Cada servicio escribe en su propia base PostgreSQL.
+Inspecciones pide la autorización por HTTP porque la decisión depende
+de los datos de Turnos y Pagos. Este límite permite cambiar el almacenamiento
+de un servicio sin que el otro dependa de sus tablas. Los cambios en las
+operaciones compartidas deben coordinarse con sus consumidores
+\cite{lercher2024evolution}.
+
+El C4 nivel 3 muestra el controlador \texttt{Inspecciones}, el soporte HTTP,
+la reserva de claves y el cliente REST de Turnos y Pagos. El Gateway aparece
+como la entrada de E2. El repositorio contiene la
+\href{https://github.com/NixonPiguave/TA-PFC-E2/blob/main/docs/diagramas/c4-componentes-inspecciones.png}{figura}
+y su
+\href{https://github.com/NixonPiguave/TA-PFC-E2/blob/main/docs/diagramas/c4-componentes-inspecciones.drawio}{fuente editable}.

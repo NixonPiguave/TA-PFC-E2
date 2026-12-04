@@ -2,4 +2,18 @@
 \section{API Gateway}
 \label{sec:api-gateway}
 
-% Escribir aqui el contenido de esta seccion.
+El Gateway responde a \texttt{GET /salud}. Para registrar un inicio,
+reenvía la ruta pública \path{/api/v1/inspecciones} a
+\path{/inspecciones} con el método POST. Conserva el cuerpo y las
+cabeceras \texttt{Content-Type} e \texttt{Idempotency-Key}.
+La ruta pública exige JWT. Si falta o es inválido, devuelve 401 con
+\texttt{WWW-Authenticate: Bearer}. El límite global es de 60 solicitudes por
+minuto y se aplica antes de validar la credencial. Al agotarse, responde
+429 con \texttt{Retry-After}. Un cuerpo mayor de 16 KiB recibe 413.
+
+La llamada a Inspecciones tiene un plazo de cinco segundos. El Gateway
+devuelve 504 si se agota y 503 si falla la conexión. La prueba local con un
+destino simulado comprobó ambos códigos, el rechazo sin JWT y el reenvío
+del POST autenticado. El Gateway copia el \texttt{X-Request-Id} de la respuesta
+del destino. Falta acordar cómo generarlo y conservarlo también en errores
+locales. La comprobación del permiso de la operación sigue pendiente.
