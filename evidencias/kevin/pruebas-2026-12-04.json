@@ -1,0 +1,61 @@
+{
+  "fecha": "2026-12-04T17:54:27.902150-05:00",
+  "usuario": "Dispositivo",
+  "equipo": "HP",
+  "caida": [
+    504,
+    {
+      "codigo": "TURNOS_TIEMPO_AGOTADO"
+    }
+  ],
+  "intentos_recuperacion": 4,
+  "recuperacion": [
+    201,
+    {
+      "inspeccionId": "4e096e8a-3d9a-415e-8374-8e3f8fae5f2f",
+      "turnoId": 9102,
+      "autorizacionId": "cd8f5e2d-8fbe-4c7b-8b29-f4ae8c279fff",
+      "estado": "INICIADA"
+    }
+  ],
+  "repeticion": [
+    200,
+    {
+      "inspeccionId": "4e096e8a-3d9a-415e-8374-8e3f8fae5f2f",
+      "turnoId": 9102,
+      "autorizacionId": "cd8f5e2d-8fbe-4c7b-8b29-f4ae8c279fff",
+      "estado": "INICIADA"
+    }
+  ],
+  "persistencia": {
+    "antes": [
+      "3a36b50f-5ac2-4165-9656-6c52965f4a21|101|ad86080b-b85e-48c8-9291-91071016b69f|prueba-kevin-101\n7f96d078-7ffe-4715-a54c-1178719fcd51|9101|672879d1-7da6-413b-a00a-1a6ae43c9ddb|kevin-recuperacion-9101\n4e096e8a-3d9a-415e-8374-8e3f8fae5f2f|9102|cd8f5e2d-8fbe-4c7b-8b29-f4ae8c279fff|kevin-recuperacion-9102\nb4a5c7b2-c7a1-4444-bb2b-f0aa0f4e5954|9103|6b560871-c4af-4ba1-a85f-283b4df0c617|kevin-persistencia-9103\n6eea5b11-3339-4b49-96f4-79907d93ab27|9104|4f53ec77-6408-44c5-bd4c-34db3ff57216|kevin-persistencia-9104\nc87260dd-6f19-4c5e-a920-8fd6e31a35a7|9105|d1277de2-4f5a-41f8-b8b9-c2f03b6e5b21|kevin-persistencia-9105\n1c0c224a-11a1-49a8-867a-9bc5330c9505|9106|b6432f26-f8e5-42a8-9a5b-8a2e777d9c59|kevin-persistencia-9106\ne755b5d3-f28f-4f26-a531-dd89d958d3ea|9107|92f82b13-711f-4eb9-8f95-b0a9a7b84755|kevin-persistencia-9107\nb0adc032-2f23-4b9b-9c12-ed6720dd6d4e|9108|562d6da3-f9c9-4e4b-a69b-df255b45f84d|kevin-persistencia-9108\n9058dc0f-9304-492d-a1bb-6cd6c0fa731d|9109|7523fb41-f424-4956-a6ac-e273b80ea206|kevin-persistencia-9109",
+      "ad86080b-b85e-48c8-9291-91071016b69f|101|prueba-kevin-101\n672879d1-7da6-413b-a00a-1a6ae43c9ddb|9101|kevin-recuperacion-9101\ncd8f5e2d-8fbe-4c7b-8b29-f4ae8c279fff|9102|kevin-recuperacion-9102\n6b560871-c4af-4ba1-a85f-283b4df0c617|9103|kevin-persistencia-9103\n4f53ec77-6408-44c5-bd4c-34db3ff57216|9104|kevin-persistencia-9104\nd1277de2-4f5a-41f8-b8b9-c2f03b6e5b21|9105|kevin-persistencia-9105\nb6432f26-f8e5-42a8-9a5b-8a2e777d9c59|9106|kevin-persistencia-9106\n92f82b13-711f-4eb9-8f95-b0a9a7b84755|9107|kevin-persistencia-9107\n562d6da3-f9c9-4e4b-a69b-df255b45f84d|9108|kevin-persistencia-9108\n7523fb41-f424-4956-a6ac-e273b80ea206|9109|kevin-persistencia-9109"
+    ],
+    "despues": [
+      "3a36b50f-5ac2-4165-9656-6c52965f4a21|101|ad86080b-b85e-48c8-9291-91071016b69f|prueba-kevin-101\n7f96d078-7ffe-4715-a54c-1178719fcd51|9101|672879d1-7da6-413b-a00a-1a6ae43c9ddb|kevin-recuperacion-9101\n4e096e8a-3d9a-415e-8374-8e3f8fae5f2f|9102|cd8f5e2d-8fbe-4c7b-8b29-f4ae8c279fff|kevin-recuperacion-9102\nb4a5c7b2-c7a1-4444-bb2b-f0aa0f4e5954|9103|6b560871-c4af-4ba1-a85f-283b4df0c617|kevin-persistencia-9103\n6eea5b11-3339-4b49-96f4-79907d93ab27|9104|4f53ec77-6408-44c5-bd4c-34db3ff57216|kevin-persistencia-9104\nc87260dd-6f19-4c5e-a920-8fd6e31a35a7|9105|d1277de2-4f5a-41f8-b8b9-c2f03b6e5b21|kevin-persistencia-9105\n1c0c224a-11a1-49a8-867a-9bc5330c9505|9106|b6432f26-f8e5-42a8-9a5b-8a2e777d9c59|kevin-persistencia-9106\ne755b5d3-f28f-4f26-a531-dd89d958d3ea|9107|92f82b13-711f-4eb9-8f95-b0a9a7b84755|kevin-persistencia-9107\nb0adc032-2f23-4b9b-9c12-ed6720dd6d4e|9108|562d6da3-f9c9-4e4b-a69b-df255b45f84d|kevin-persistencia-9108\n9058dc0f-9304-492d-a1bb-6cd6c0fa731d|9109|7523fb41-f424-4956-a6ac-e273b80ea206|kevin-persistencia-9109",
+      "ad86080b-b85e-48c8-9291-91071016b69f|101|prueba-kevin-101\n672879d1-7da6-413b-a00a-1a6ae43c9ddb|9101|kevin-recuperacion-9101\ncd8f5e2d-8fbe-4c7b-8b29-f4ae8c279fff|9102|kevin-recuperacion-9102\n6b560871-c4af-4ba1-a85f-283b4df0c617|9103|kevin-persistencia-9103\n4f53ec77-6408-44c5-bd4c-34db3ff57216|9104|kevin-persistencia-9104\nd1277de2-4f5a-41f8-b8b9-c2f03b6e5b21|9105|kevin-persistencia-9105\nb6432f26-f8e5-42a8-9a5b-8a2e777d9c59|9106|kevin-persistencia-9106\n92f82b13-711f-4eb9-8f95-b0a9a7b84755|9107|kevin-persistencia-9107\n562d6da3-f9c9-4e4b-a69b-df255b45f84d|9108|kevin-persistencia-9108\n7523fb41-f424-4956-a6ac-e273b80ea206|9109|kevin-persistencia-9109"
+    ],
+    "coinciden": true,
+    "inspecciones": 10
+  },
+  "puertos": {
+    "gateway": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8080"
+        }
+      ]
+    },
+    "inspecciones": {},
+    "turnos-pagos": {},
+    "db-turnos": {
+      "5432/tcp": null
+    },
+    "db-inspecciones": {
+      "5432/tcp": null
+    }
+  },
+  "acceso_interno": "Puertos 8081 y 8082 sin acceso TCP desde 127.0.0.1. Las bases de Compose no publican puertos. El 5432 pertenece al PostgreSQL del anfitrión."
+}
