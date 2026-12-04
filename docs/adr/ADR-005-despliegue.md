@@ -1,22 +1,17 @@
 # ADR-005 — Despliegue local con Docker Compose
 
-**Estado:** Propuesta para E2. Pendiente de comprobar con los contenedores en ejecución.
+**Estado:** Implementado y verificado para la prueba de concepto de E2.
 
 ## Decisión
 
-El despliegue previsto tiene cinco contenedores: Gateway, Inspecciones, Turnos y Pagos y una instancia PostgreSQL por servicio. Cada base tendrá su propio volumen y compartirá una red privada solo con el servicio que la utiliza. El Gateway será el único contenedor con un puerto publicado en el host.
+Docker Compose levanta el Gateway, Inspecciones, Turnos y Pagos y una instancia PostgreSQL por microservicio. Cada base usa un volumen persistente y una red privada con su servicio. Solo el Gateway publica un puerto en el equipo anfitrión, en 127.0.0.1:8080.
 
-OpenAPI deja el Gateway en `127.0.0.1:8080`. En la red de Compose, el Gateway llama a `inspecciones:8082` e Inspecciones solicita autorización a `turnos-pagos:8081`. La clave del JWT, la credencial interna y las contraseñas de las bases se guardan fuera del repositorio. El archivo `.env.example` contiene los nombres de las variables y valores de muestra.
+El Gateway se comunica con Inspecciones por una red interna. Inspecciones solicita la autorización a Turnos y Pagos por otra. Las claves y contraseñas se suministran mediante variables de entorno. El archivo .env.example enumera las variables que se deben completar localmente.
 
-Las bases deben pasar una comprobación de disponibilidad antes de iniciar sus servicios. El Gateway ya tiene `GET /salud`, que comprueba que su proceso responde. La disponibilidad de Inspecciones y Turnos y Pagos se comprueba por separado. Sus rutas de salud y la configuración de arranque se cotejarán con los Dockerfiles y el Compose del equipo.
+Compose comprueba la disponibilidad de las bases con pg_isready y la de los microservicios con /actuator/health. El Gateway ofrece GET /salud. Las dependencias de arranque esperan a que los servicios requeridos estén saludables.
 
-## Comprobaciones para el cierre
+## Verificación
 
-| Caso del plan | Comprobación |
-| --- | --- |
-| VC-E2-01 | Desde un clon limpio, ejecutar `docker compose config --quiet`, `docker compose up --build -d` y `docker compose ps`. Verificar los cinco contenedores y sus comprobaciones de salud. |
-| VC-E2-03 y VC-E2-04 | Enviar el POST de inicio con JWT válido y verificar el `201`. Repetir sin JWT con datos de prueba distintos y verificar `401`, sin registros nuevos. |
-| VC-E2-11 | Inventariar diez inspecciones y sus autorizaciones. Reiniciar los servicios y las bases conservando los volúmenes. Comparar los identificadores, vínculos y estados antes y después. |
-| VC-E2-13 | Revisar los puertos publicados y la asignación de redes y volúmenes. Comprobar que el host solo accede por el Gateway. |
+El 4 de diciembre, los cinco contenedores quedaron saludables (VC-E2-01). La solicitud de inicio devolvió HTTP 201 con JWT y HTTP 401 sin JWT (VC-E2-03 y VC-E2-04). Los pasos reproducibles están en el [README](../../README.md#ejecutar-el-sistema) y las capturas en [evidencias de ejecución](../../evidencias/ejecuci%C3%B3n/).
 
-Al 3 de diciembre, `main` contiene el Gateway y el contrato. Quedan pendientes el archivo de Compose, los Dockerfiles y la prueba integral.
+La declaración de redes, volúmenes y puertos se revisó en Docker Compose. Quedan pendientes las pruebas de persistencia tras el reinicio (VC-E2-11) y de acceso desde el anfitrión a las rutas internas (VC-E2-13).

@@ -1,8 +1,12 @@
-# ADR-003 — Gateway como entrada a la API pública
+# ADR-003 — Descomposición en servicios y entrada por el Gateway
 
-**Estado:** Implementación parcial verificada el 2 de diciembre de 2026 sobre `9d4923b`. Pendiente de revisión con Desarrollo y Calidad.
+**Estado:** Implementado para la prueba de concepto de E2.
 
-## Política del prototipo
+## Separación de servicios
+
+Inspecciones administra el inicio de la inspección y guarda su estado y el identificador de la autorización. Turnos y Pagos administra los turnos, el estado de pago y las autorizaciones de inspección. Cada servicio tiene su propia base y accede a los datos del otro mediante su API. Al iniciar una inspección, Inspecciones consulta a Turnos y Pagos para comprobar el pago y la habilitación del turno. Así, las reglas de autorización se mantienen en el servicio que posee esos datos.
+
+## Entrada por el Gateway
 
 El Gateway expone `GET /salud` y `POST /api/v1/inspecciones`. Reenvía el segundo a `POST /inspecciones` con el cuerpo, el tipo de contenido y `Idempotency-Key`. La autorización de Turnos y Pagos queda en la red interna.
 
@@ -16,4 +20,4 @@ La ruta pública usa JWT HS256 y comprueba firma, emisor, audiencia, sujeto y vi
 
 ## Verificación del componente
 
-Ejecuté el Gateway con Node y un servicio HTTP simulado para Inspecciones. Comprobé salud `200`, rechazo de la ruta interna desde el Gateway `404`, rechazo de JWT ausente y malformado `401`, reenvío autenticado con `201` simulado, propagación de la clave y del identificador de respuesta, límite de cuerpo `413` y cuota `429`. La verificación de permisos y el aislamiento de los servicios requieren la integración completa.
+Ejecuté el Gateway con Node y un servicio HTTP simulado para Inspecciones. Comprobé salud `200`, rechazo de la ruta interna desde el Gateway `404`, rechazo de JWT ausente y malformado `401`, reenvío autenticado con `201` simulado, propagación de la clave y del identificador de respuesta, límite de cuerpo `413` y cuota `429`. En Docker, la solicitud autenticada devolvió HTTP 201 y la solicitud sin JWT devolvió HTTP 401. La verificación de permisos por rol queda pendiente.
