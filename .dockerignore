@@ -1,0 +1,7 @@
+**
+!pom.xml
+!soporte-http/
+!soporte-http/**
+!src/
+!src/**
+**/target
