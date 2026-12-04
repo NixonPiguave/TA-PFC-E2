@@ -140,3 +140,21 @@ Nixon Antonio Piguave Montaño
 - **Commits publicados:**
   - [a5355c1](https://github.com/NixonPiguave/TA-PFC-E2/commit/a5355c1bc691663d5e8881401ac63779ebe1ff0c) — Documento la revisión de Calidad del Gateway y actualizo sus criterios de verificación
 - **Dependencias:** ejecutar personalmente los escenarios cuando el entorno completo esté disponible y guardar las respuestas, capturas y datos observados para contrastarlos con el contrato.
+
+## 2026-12-04 — Integración y ejecución de la prueba de concepto — Líder de Desarrollo
+
+Diego Giraldo
+
+- **Participación** — Trabajo individual de integración y ejecución de la prueba de concepto.
+- **Qué hice** — Incorporé el código Java, la configuración Maven y los recursos SQL de Inspecciones y Turnos y Pagos. Agregué los datos ficticios de Turnos y Pagos y ejecuté la prueba desde un clon nuevo en Windows PowerShell.
+- **Decisiones** — Usé un proyecto de Compose con volúmenes nuevos para comprobar la primera creación de una inspección. Usé el turno `101` para la llamada autenticada y el `102` para la llamada sin JWT. Conservé el token en una variable de PowerShell para mantener su valor fuera de las capturas.
+- **Problemas y resolución** — El servicio de Turnos y Pagos se había publicado en `src/turnos-pago/`. Retiré esa carpeta e incorporé el servicio en `src/turnos-pagos/`, que es la ruta que usan Docker Compose y Maven.
+- **Verificación realizada** — Ejecuté `docker compose up --build -d --wait` y comprobé con `docker compose ps` que los cinco contenedores estaban saludables. Validé `api/openapi.yaml` con Redocly CLI 1.34.5. El Gateway devolvió `201 Created` con JWT para el turno `101` y `401 Unauthorized` con `CREDENCIAL_INVALIDA` al enviar la solicitud sin JWT.
+- **Resultados** — Publiqué las cuatro capturas en `evidencias/ejecución/`. Incluyen usuario, máquina, fecha y hora de la ejecución.
+- **Commits publicados**
+  - [98a2f70](https://github.com/NixonPiguave/TA-PFC-E2/commit/98a2f70) — Incorporé el código y la configuración de Inspecciones.
+  - [a3d652c](https://github.com/NixonPiguave/TA-PFC-E2/commit/a3d652c) — Incorporé inicialmente el código y los datos de Turnos y Pagos.
+  - [5e1b78f](https://github.com/NixonPiguave/TA-PFC-E2/commit/5e1b78f) — Retiré la carpeta `src/turnos-pago/`.
+  - [d10a69a](https://github.com/NixonPiguave/TA-PFC-E2/commit/d10a69a) — Incorporé Turnos y Pagos en `src/turnos-pagos/`.
+  - [4a3b0c9](https://github.com/NixonPiguave/TA-PFC-E2/commit/4a3b0c9) — Publiqué las evidencias de ejecución de la prueba de concepto.
+- **Dependencias** — Incorporar al README los pasos de reproducción y cotejar con Nixon las respuestas observadas y el contrato OpenAPI para cerrar la sección 10 del informe.
