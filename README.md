@@ -58,7 +58,59 @@ Las citas y la lista de referencias se generan desde `referencias.bib` con el fo
 
 ## Ejecutar el sistema
 
-Las instrucciones de arranque, variables de entorno, datos de prueba y comprobación de servicios se documentarán al incorporar la configuración de Docker Compose.
+Se necesita Docker Desktop con contenedores Linux, Docker Compose v2, PowerShell y el puerto local `8080` libre. Para validar OpenAPI con Redocly se necesita Node.js con npm.
+
+### Levantar los servicios
+
+Desde la raíz de un clon del repositorio, ejecuta estos bloques en la misma ventana de PowerShell. El archivo `.env` se genera una sola vez, contiene valores locales de prueba y se conserva fuera de Git.
+
+```powershell
+if (-not (Test-Path -LiteralPath .env)) {
+    Get-Content .env.example | ForEach-Object {
+        if ($_ -match '^([A-Z_]+)=$') {
+            "$($Matches[1])=$([guid]::NewGuid().ToString('N'))$([guid]::NewGuid().ToString('N'))"
+        }
+    } | Set-Content -Encoding ascii .env
+}
+
+$proyecto = "rtv-e2-$(Get-Date -Format 'yyyyMMddHHmmss')"
+docker compose -p $proyecto config --quiet
+docker compose -p $proyecto up --build -d --wait
+docker compose -p $proyecto ps
+```
+
+Deben aparecer cinco contenedores saludables: Gateway, Inspecciones, Turnos y Pagos, y sus dos bases PostgreSQL.
+
+### Validar OpenAPI
+
+```powershell
+npx.cmd --yes @redocly/cli@1.34.5 lint api/openapi.yaml --extends minimal
+```
+
+### Probar el inicio de una inspección
+
+Con volúmenes nuevos, el turno de prueba `101` permite iniciar una inspección. La llamada con JWT debe devolver `201 Created` y el estado `INICIADA`. La llamada sin JWT debe devolver `401 Unauthorized` y el código `CREDENCIAL_INVALIDA`.
+
+```powershell
+$url = 'http://127.0.0.1:8080/api/v1/inspecciones'
+$token = (docker compose -p $proyecto exec -T gateway node token.mjs).Trim()
+
+'{"turnoId":101}' | curl.exe -sS -i $url `
+    -H "Authorization: Bearer $token" `
+    -H 'Content-Type: application/json' `
+    -H 'Idempotency-Key: evidencia-con-jwt-101' `
+    --data-binary '@-'
+
+'{"turnoId":102}' | curl.exe -sS -i $url `
+    -H 'Content-Type: application/json' `
+    -H 'Idempotency-Key: evidencia-sin-jwt-102' `
+    --data-binary '@-'
+
+Remove-Variable token
+docker compose -p $proyecto down
+```
+
+El comando `down` conserva los volúmenes. Las capturas del 4 de diciembre están en [evidencias de ejecución](evidencias/ejecuci%C3%B3n/).
 
 ## Presentación
 
