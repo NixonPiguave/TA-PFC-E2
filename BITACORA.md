@@ -95,3 +95,16 @@ Allison Michelle Mera Jumbo
   - [`ea1b07b`](https://github.com/NixonPiguave/TA-PFC-E2/commit/ea1b07b) — Integre las referencias de E1 al bib, unifique su formato y agregue la de Lercher
   - [`271a692`](https://github.com/NixonPiguave/TA-PFC-E2/commit/271a692) — Complete el registro de cambios de E1 a E2 con los cambios del Gateway, JWT, contrato, tiempos de espera y despliegue
 - **Dependencias:** Una referencia nueva más; las observaciones del docente sobre E1 para completar el registro de cambios; integrar el contenido del `informe.tex` de E1.
+
+
+## 2026-12-03 — Sesión de trabajo individual — Responsable de Documentación
+Allison Michelle Mera Jumbo
+- **Participación:** Trabajo individual de la responsable de Documentación.
+- **Qué hice:** Integré el contenido de la Entrega 1 en el informe para que sea acumulativo, como pide el enunciado ("10 páginas nuevas además de las de la entrega 1"). Separé el `informe.tex` de E1 en 16 archivos dentro de `docs/secciones/e1/`, uno por sección, y copié sus 7 figuras a `docs/figuras/e1/`. Organicé `informe.tex` en dos partes: Parte I con la Entrega 1 y Parte II con la Entrega 2.
+- **Decisiones:** Mantuve el texto de E1 sin cambios de redacción, porque ya fue entregado y revisado. Agregué el prefijo `e1:` a las etiquetas de E1, porque algunas coincidían con las de E2 (por ejemplo `sec:comunicacion`). Sumé al preámbulo los paquetes que usaba E1 (graphicx, tabularx, listings, xcolor, entre otros). Renombré "Tablero de issues.png" a `tablero-issues-e1.png` para evitar espacios en el nombre.
+- **Resultados:** Informe de 69 páginas con la Entrega 1 completa en la Parte I y las secciones de E2 en la Parte II. Las citas de E1 se resuelven con el `referencias.bib` integrado el día anterior.
+- **Verificación realizada:** Con apoyo de Claude separé el `.tex` de E1, renombré las etiquetas y probé la compilación. Compilé con pdfLaTeX → Biber → pdfLaTeX → pdfLaTeX, más una pasada adicional porque biblatex pedía volver a compilar. Revisé que no quedaran errores ni referencias sin resolver y que el índice mostrara las dos partes.
+- **Problemas y resolución:** Al hacer `git pull` llegó un cambio de Nixon en `informe.tex` (su párrafo de Alcance de Calidad y la revisión del Gateway); comprobé que la versión nueva lo conservaba antes de reemplazar el archivo.
+- **Commits publicados:**
+  - [`81a68ff`](https://github.com/NixonPiguave/TA-PFC-E2/commit/81a68ff) — Integre el contenido de E1 al informe acumulativo en una Parte I con sus figuras
+- **Dependencias:** Contenido de las secciones 07, 08, 10 y 11 de E2; la prueba de concepto (Compose, Dockerfiles y `.env.example`) para las capturas y el video; una referencia nueva más.
