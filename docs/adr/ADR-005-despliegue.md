@@ -14,4 +14,4 @@ Compose comprueba la disponibilidad de las bases con pg_isready y la de los micr
 
 El 4 de diciembre, los cinco contenedores quedaron saludables (VC-E2-01). La solicitud de inicio devolvió HTTP 201 con JWT y HTTP 401 sin JWT (VC-E2-03 y VC-E2-04). Los pasos reproducibles están en el [README](../../README.md#ejecutar-el-sistema) y las capturas en [evidencias de ejecución](../../evidencias/ejecuci%C3%B3n/).
 
-La declaración de redes, volúmenes y puertos se revisó en Docker Compose. Quedan pendientes las pruebas de persistencia tras el reinicio (VC-E2-11) y de acceso desde el anfitrión a las rutas internas (VC-E2-13).
+La declaración de redes, volúmenes y puertos se revisó en Docker Compose. Se compararon diez inspecciones y diez autorizaciones antes y después de reiniciar los servicios y sus bases. Los registros coincidieron (VC-E2-11). Los puertos 8081 y 8082 rechazaron conexiones desde el anfitrión y las bases de Compose carecen de puertos publicados (VC-E2-13). El puerto 5432 pertenece al PostgreSQL local del anfitrión. Los resultados están en evidencias/kevin/pruebas-2026-12-04.json.
