@@ -158,3 +158,11 @@ Diego Giraldo
   - [d10a69a](https://github.com/NixonPiguave/TA-PFC-E2/commit/d10a69a) — Incorporé Turnos y Pagos en `src/turnos-pagos/`.
   - [4a3b0c9](https://github.com/NixonPiguave/TA-PFC-E2/commit/4a3b0c9) — Publiqué las evidencias de ejecución de la prueba de concepto.
 - **Dependencias** — Incorporar al README los pasos de reproducción y cotejar con Nixon las respuestas observadas y el contrato OpenAPI para cerrar la sección 10 del informe.
+
+## 2026-12-04 — Documentación y verificación del despliegue — Arquitecto
+
+Kevin García
+
+- **Aporte:** incorporé al [README](https://github.com/NixonPiguave/TA-PFC-E2/commit/c083e07) los pasos de ejecución y completé las [secciones de contenerización y resiliencia](https://github.com/NixonPiguave/TA-PFC-E2/commit/ae98cb0). Actualicé los ADR de separación de servicios, comunicación y despliegue.
+- **Verificación:** con Docker Compose, los cinco contenedores quedaron saludables. Redocly validó OpenAPI. El Gateway devolvió HTTP 201 con JWT y HTTP 401 sin JWT. Al repetir la solicitud autenticada con la misma clave, devolvió HTTP 200 con los mismos identificadores.
+- **Pendiente:** revisar con Nixon la recuperación tras una caída de Turnos y Pagos.
