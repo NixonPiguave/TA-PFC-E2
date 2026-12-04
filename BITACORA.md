@@ -128,3 +128,15 @@ Diego Giraldo
   - [f3c10a8](https://github.com/NixonPiguave/TA-PFC-E2/commit/f3c10a8) — Agregué el `pom.xml` raíz.
   - [25ba758](https://github.com/NixonPiguave/TA-PFC-E2/commit/25ba758) — Agregué el módulo `soporte-http/`.
 - Dependencias — Incorporar el código y los recursos de los dos servicios, actualizar los pasos de arranque del README y levantar la prueba con Kevin. Después, contrastar con Nixon las respuestas del Gateway con OpenAPI y guardar las capturas de ejecución.
+
+## 2026-12-03 — Sesión de trabajo individual — Responsable de Calidad
+Nixon Antonio Piguave Montaño
+- **Participación:** trabajo individual del responsable de Calidad.
+- **Qué hice:** revisé el código del Gateway y del emisor de JWT frente al contrato OpenAPI y los ADR publicados. Incorporé al informe la correspondencia entre rutas, autenticación, cuota, tamaño del cuerpo, reenvío y manejo de fallas. Actualicé el plan y los riesgos con los parámetros identificados.
+- **Decisiones:** centré el aporte en la revisión estática del código disponible. Separé sus resultados de los ensayos del sistema y mantuve la ejecución de las pruebas como actividad personal con evidencias reales.
+- **Resultados:** documenté doce puntos de inspección estática con sus fuentes y huellas de archivos. Precisé los criterios de JWT, la cuota global de 60 solicitudes por minuto y el plazo saliente de cinco segundos. Añadí VC-E2-19 para comprobar el límite de 16384 bytes y actualicé las fuentes y el PDF del informe.
+- **Verificación realizada:** contrasté el código con OpenAPI y ADR-003 y ADR-004. Compilé el informe con pdfLaTeX y Biber, revisé el PDF y comprobé que la subida conservara el contenido de mis compañeros. Esta sesión no incluyó arranque de servicios ni llamadas HTTP.
+- **Problemas y resolución:** corregí un desbordamiento de texto en la tabla del registro de cambios mediante puntos de corte tipográfico, conservando la redacción original.
+- **Commits publicados:**
+  - [a5355c1](https://github.com/NixonPiguave/TA-PFC-E2/commit/a5355c1bc691663d5e8881401ac63779ebe1ff0c) — Documento la revisión de Calidad del Gateway y actualizo sus criterios de verificación
+- **Dependencias:** ejecutar personalmente los escenarios cuando el entorno completo esté disponible y guardar las respuestas, capturas y datos observados para contrastarlos con el contrato.
