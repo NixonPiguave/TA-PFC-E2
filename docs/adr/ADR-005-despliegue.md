@@ -6,7 +6,7 @@
 
 El despliegue previsto tiene cinco contenedores: Gateway, Inspecciones, Turnos y Pagos y una instancia PostgreSQL por servicio. Cada base tendrá su propio volumen y compartirá una red privada solo con el servicio que la utiliza. El Gateway será el único contenedor con un puerto publicado en el host.
 
-OpenAPI deja el Gateway en `127.0.0.1:8080`. En la red de Compose, el Gateway llama a `inspecciones:8082` e Inspecciones solicita autorización a `turnos-pagos:8081`. Se configuran los destinos por nombre de servicio. La clave del JWT, la credencial interna y las contraseñas de las bases se guardan fuera del repositorio. El archivo `.env.example` contiene los nombres de las variables y valores de muestra.
+OpenAPI deja el Gateway en `127.0.0.1:8080`. En la red de Compose, el Gateway llama a `inspecciones:8082` e Inspecciones solicita autorización a `turnos-pagos:8081`. La clave del JWT, la credencial interna y las contraseñas de las bases se guardan fuera del repositorio. El archivo `.env.example` contiene los nombres de las variables y valores de muestra.
 
 Las bases deben pasar una comprobación de disponibilidad antes de iniciar sus servicios. El Gateway ya tiene `GET /salud`, que comprueba que su proceso responde. La disponibilidad de Inspecciones y Turnos y Pagos se comprueba por separado. Sus rutas de salud y la configuración de arranque se cotejarán con los Dockerfiles y el Compose del equipo.
 
