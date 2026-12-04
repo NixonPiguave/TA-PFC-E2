@@ -1,0 +1,32 @@
+% Contenido de la Entrega 1 (TA-PFC-E1), integrado sin cambios de redacción.
+% Fuente: https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1 — docs/informe.tex
+	\section{Trabajos relacionados}
+	Se revisaron cuatro artículos que abordan los problemas técnicos centrales del proyecto: la migración de un sistema monolítico a microservicios, la conveniencia real de esa migración, la consistencia de los datos entre servicios y la elección del mecanismo de comunicación.\\
+	
+	Ayas, Leitner y Hebig~\cite{ayas2023migration} estudian cómo las organizaciones migran hacia microservicios mediante un análisis cualitativo de 19 entrevistas y 215 discusiones de StackOverflow. Su resultado es una teoría con dos modos de cambio, 14 actividades y 53 resultados de solución, y muestra que gran parte de la migración técnica consiste en preparar artefactos de soporte y en cambiar la forma de desarrollar el software. De este trabajo el proyecto toma la idea de migrar por iteraciones y de preparar desde E1 la infraestructura de soporte (repositorio, contenedores y comunicación entre servicios) antes de trasladar la lógica de negocio del sistema RTV anterior. La diferencia es que aquel estudio describe el proceso en organizaciones, mientras que este proyecto aplica la migración a un sistema concreto con dos servicios.
+	\\
+	Blinowski, Ojdowska y Przybyłek~\cite{blinowski2022monolithic} implementan una misma aplicación de referencia como monolito y como microservicios, en Java con Spring Boot y en C\# con .NET, y miden su rendimiento con JMeter en un equipo local y en Azure. Encuentran que en una sola máquina el monolito rinde mejor y que, para sistemas pequeños sin muchos usuarios concurrentes, el monolito suele ser la opción más adecuada. El proyecto toma de este trabajo dos cosas: el método de medición para los indicadores de OE-4 y la advertencia de que distribuir no mejora el rendimiento por sí solo. Por eso la justificación de la arquitectura de este proyecto se apoya en la tolerancia a fallos y en la independencia de despliegue de los servicios, no en el rendimiento.
+	\\
+	
+	Daraghmi, Zhang y Yuan~\cite{daraghmi2022saga} analizan el patrón saga, que mantiene la consistencia entre microservicios mediante transacciones locales en secuencia y, si una falla, transacciones de compensación. Señalan que la saga carece de aislamiento, porque permite leer datos de una transacción incompleta, y proponen una versión mejorada del patrón para resolverlo. El proyecto toma este análisis para la secuencia turno, pago e inicio de la revisión, en la que una línea no debe iniciar una revisión a partir de un pago que aún no se ha confirmado (OE-3). En el prototipo, este antecedente orienta la regla de negocio, pero no implica implementar una saga: la autorización de inicio se coordina mediante REST síncrono e idempotencia, según ADR-002.
+	\\
+	
+	Maharjan, Chy, Arju y Cerny~\cite{maharjan2023benchmarking} comparan la latencia y el rendimiento de Redis, ActiveMQ Artemis, RabbitMQ y Apache Kafka con la herramienta OpenMessaging Benchmark. Kafka obtiene el mayor rendimiento, mientras que RabbitMQ mantiene una latencia constante en todas las cargas probadas. Estos resultados permiten examinar la mensajería como alternativa de comunicación en ADR-002. Para el flujo de autorización de inicio, ADR-002 propone REST síncrono; el artículo se conserva como antecedente de una alternativa no seleccionada, sin atribuir sus mediciones a REST. La diferencia es que el estudio mide intermediarios de mensajería de forma aislada, con un productor y un consumidor, mientras el prototipo necesita obtener una autorización antes de iniciar la inspección.
+	
+	\begin{xltabular}{\textwidth}{L{3cm}XX}
+		\caption{Comparación con trabajos relacionados}\label{e1:tab:relacionados}\\
+		\toprule
+		\textbf{Trabajo} & \textbf{Lo que se toma} & \textbf{Diferencia con el proyecto} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{Trabajo} & \textbf{Lo que se toma} & \textbf{Diferencia con el proyecto} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		Ayas \emph{et al.}~\cite{ayas2023migration} & Migración iterativa, con la infraestructura de soporte preparada antes de trasladar la lógica de negocio. & Estudia organizaciones; el proyecto migra un sistema concreto con dos servicios. \\
+		Blinowski \emph{et al.}~\cite{blinowski2022monolithic} & Método de medición del rendimiento y advertencia de que distribuir no mejora el rendimiento por sí solo. & Compara rendimiento; el proyecto justifica la distribución por tolerancia a fallos e independencia de despliegue. \\
+		Daraghmi \emph{et al.}~\cite{daraghmi2022saga} & Patrón saga y su problema de aislamiento para la secuencia turno, pago y revisión. & Propone una mejora de saga; el prototipo toma la regla de consistencia y utiliza REST síncrono e idempotencia. \\
+		Maharjan \emph{et al.}~\cite{maharjan2023benchmarking} & Comparación de latencia y rendimiento de la mensajería como alternativa considerada en ADR-002. & Mide intermediarios aislados; el prototipo propone REST síncrono para la autorización de inicio. \\
+	\end{xltabular}

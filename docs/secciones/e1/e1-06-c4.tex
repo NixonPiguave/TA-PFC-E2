@@ -1,0 +1,38 @@
+% Contenido de la Entrega 1 (TA-PFC-E1), integrado sin cambios de redacción.
+% Fuente: https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1 — docs/informe.tex
+	\section{Arquitectura base con el modelo C4}
+	Los diagramas se elaboraron en draw.io. Sus archivos editables están versionados en la carpeta \texttt{docs/diagramas/} del repositorio: \path{c4-contexto-rtv.drawio} corresponde al nivel~1 y \path{c4-contenedores-rtv-final.drawio}, al nivel~2.
+	
+	\subsection{Diagrama de contexto (nivel 1)}
+	El diagrama de contexto (Figura~\ref{e1:fig:c4-contexto}) representa el Sistema de Revisión Técnica Vehicular como un único sistema de software y a sus dos usuarios. El personal de atención envía los datos del turno y el registro del pago, y recibe la confirmación del turno y el estado del pago. El inspector técnico solicita la consulta del turno y recibe sus datos y la condición de inicio; después envía las mediciones, observaciones y el resultado, y recibe la confirmación del registro de inspección. El alcance propuesto comprende al personal interno y al RTV; el detalle técnico se presenta en el diagrama de contenedores.
+	% Revisar con Kevin: el enunciado pide mostrar los sistemas externos en el nivel 1;
+	% la sección 1.2 menciona verificaciones que dependen de la ANT y el SRI.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{c4-contexto-rtv.png}
+		\caption{Diagrama C4 de contexto (nivel 1) del sistema RTV}
+		\label{e1:fig:c4-contexto}
+	\end{figure}
+	
+	\subsection{Diagrama de contenedores (nivel 2)}
+	El diagrama de contenedores (Figura~\ref{e1:fig:c4-contenedores}) muestra, dentro del límite del sistema, cinco contenedores: la aplicación web RTV, que sirve de interfaz al personal y al inspector; el Servicio de Turnos y Pagos (Java y Spring Boot), que valida turnos y pagos y emite autorizaciones de inicio; el Servicio de Inspecciones (Java y Spring Boot), que solicita la autorización y registra inspecciones y resultados; y dos almacenes PostgreSQL, \texttt{rtv\_turnos\_pagos} para turnos, pagos y autorizaciones, y \texttt{rtv\_inspecciones} para inspecciones y resultados.
+	
+	La aplicación web se comunica con cada servicio mediante REST sobre HTTP/JSON. El Servicio de Inspecciones solicita la autorización de inicio al Servicio de Turnos y Pagos mediante REST síncrono, y cada servicio lee y escribe únicamente en su propia base mediante SQL/JDBC, con credenciales independientes. Cada una de estas relaciones se describe en la sección~\ref{e1:sec:comunicacion}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{c4-contenedores.drawio.png}
+		\caption{Diagrama C4 de contenedores (nivel 2) del sistema RTV}
+		\label{e1:fig:c4-contenedores}
+	\end{figure}
+	
+	\subsection{Evolución del diseño}
+	El primer bosquejo de la arquitectura (Figura~\ref{e1:fig:bosquejo}), registrado en el repositorio el 18 de noviembre de 2026, ya separaba la aplicación web, el Servicio de Turnos y Pagos y el Servicio de Inspecciones, cada uno con su propio almacén. En el diagrama de contenedores, la relación del bosquejo \enquote{verifica si el turno está pagado} pasó a ser una solicitud de autorización de inicio mediante REST síncrono, definida en un contrato; el almacén de \enquote{expedientes y resultados} se convirtió en la base \texttt{rtv\_inspecciones}; y se añadieron las tecnologías y los mecanismos de cada relación (Java y Spring Boot, PostgreSQL, REST sobre HTTP/JSON y SQL/JDBC), además de la indicación de que cada servicio usa credenciales propias.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[height=0.55\textheight]{bosquejo-inicial-rtv.jpeg}
+		\caption{Primer bosquejo de la arquitectura del sistema RTV}
+		\label{e1:fig:bosquejo}
+	\end{figure}

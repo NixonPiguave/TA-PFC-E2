@@ -1,0 +1,212 @@
+% Contenido de la Entrega 1 (TA-PFC-E1), integrado sin cambios de redacción.
+% Fuente: https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1 — docs/informe.tex
+	\section{Modelo de comunicación entre servicios}
+	\label{e1:sec:comunicacion}
+	\subsection{Objetivo y alcance}
+	
+	Describir las relaciones del diagrama de contenedores del sistema de Revisión Técnica Vehicular: quién inicia cada intercambio, qué información envía, qué respuesta necesita y qué ocurre si no puede completarlo.
+	
+	El diseño propone una aplicación web Angular, los servicios Java Spring Boot de Turnos y Pagos e Inspecciones, y una base de datos PostgreSQL propia para cada servicio.
+	
+	La demostración de E1 se centra en la comunicación entre los dos servicios. Las operaciones completas del frontend, los pagos y los resultados de la revisión representan el alcance de evolución del RTV; su presencia en el diagrama no significa que ya estén implementadas.
+	
+	\subsection{Cómo leer el modelo}
+	
+	\begin{itemize}[nosep]
+		\item \textbf{Comunicación síncrona:} el proceso necesita recibir el resultado de una operación antes de continuar con el paso que depende de ella.
+		\item \textbf{Comunicación asíncrona:} el proceso puede continuar sin esperar el resultado inmediato; requiere gestionar por separado la entrega y el procesamiento posterior.
+		\item \textbf{REST sobre HTTP con JSON:} los servicios ofrecen operaciones mediante direcciones y métodos HTTP, y representan los datos intercambiados en JSON.
+		\item \textbf{JDBC y SQL:} el servicio utiliza el controlador de PostgreSQL para consultar o modificar su propia base de datos. No se utiliza REST para acceder directamente a las tablas.
+	\end{itemize}
+	
+	El navegador puede realizar una petición sin bloquear la pantalla y mostrar un indicador de espera. Aun así, confirmar un pago o un inicio depende de la respuesta del servidor. Aquí se clasifica esa dependencia del proceso, no la forma en que una librería ejecuta la petición internamente.
+	
+	\subsection{Relaciones del diagrama de contenedores}
+	
+	Cada fila corresponde a una flecha del diseño. La respuesta de una operación queda incluida en la misma relación.
+	
+	\begin{xltabular}{\textwidth}{L{2.9cm}XXX}
+		\caption{Interacciones entre los contenedores del sistema}\label{e1:tab:comunicacion}\\
+		\toprule
+		\textbf{Origen y destino} & \textbf{Información enviada y recibida} & \textbf{Tipo y mecanismo} & \textbf{Justificación} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{Origen y destino} & \textbf{Información enviada y recibida} & \textbf{Tipo y mecanismo} & \textbf{Justificación} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		\textbf{Personal de atención $\rightarrow$ Aplicación web RTV} & Introduce datos del turno y del registro de pago. Recibe confirmaciones o errores. & Interacción humana mediante la interfaz web; no es una llamada entre servicios. & El personal necesita una pantalla que permita operar sin acceder directamente a la base de datos. \\
+		\textbf{Inspector técnico $\rightarrow$ Aplicación web RTV} & Solicita información del turno, pide iniciar una inspección y registra datos de la revisión. Recibe datos, confirmaciones o rechazos. & Interacción humana mediante la interfaz web; no es una llamada entre servicios. & El inspector debe conocer si puede continuar y distinguir un guardado confirmado de una operación pendiente. \\
+		\textbf{Aplicación web RTV $\rightarrow$ Turnos y Pagos} & Envía las solicitudes de gestión de turnos y pagos. Recibe los datos consultados, la confirmación del registro o un error. & Petición y respuesta mediante REST sobre HTTP/JSON. La confirmación depende de la respuesta. & Las reglas y los registros de turnos y pagos pertenecen a este servicio. Las rutas concretas de estas operaciones se definirán al implementarlas; no forman parte del contrato mínimo entre servicios. \\
+		\textbf{Aplicación web RTV $\rightarrow$ Inspecciones} & Solicita iniciar una inspección para un turno e incluye la clave que identifica la operación. Recibe el registro de inspección o el motivo por el que no puede iniciarse. & Síncrona para confirmar el inicio; REST sobre HTTP/JSON. & La interfaz no debe mostrar una inspección como iniciada sin confirmación del servicio responsable. En el esqueleto, curl o Postman pueden representar al cliente. \\
+		\textbf{Inspecciones $\rightarrow$ Turnos y Pagos} & Envía el identificador del turno, la clave de operación y la credencial de servicio. Recibe una autorización identificada o un rechazo. & Síncrona; REST sobre HTTP/JSON. & Inspecciones necesita la autorización antes de guardar un nuevo inicio. No consulta ni modifica las tablas del otro servicio. \\
+		\textbf{Turnos y Pagos $\rightarrow$ PostgreSQL de Turnos y Pagos} & Consulta el turno y el pago; guarda la autorización y la clave de operación. Recibe datos y el resultado de las operaciones. & Acceso síncrono mediante JDBC, controlador PostgreSQL y SQL. & El servicio confirma la operación solo después de comprobar su resultado. Las validaciones y la autorización deben protegerse mediante una transacción y restricciones de persistencia. \\
+		\textbf{Inspecciones $\rightarrow$ PostgreSQL de Inspecciones} & Conserva la clave de operación, consulta registros existentes y guarda la inspección vinculada a su autorización. Recibe datos y confirmaciones o errores. & Acceso síncrono mediante JDBC, controlador PostgreSQL y SQL. & Permite recuperar operaciones repetidas y evitar registros duplicados. Las restricciones deben comprobarse también ante solicitudes simultáneas. \\
+	\end{xltabular}
+	
+	Cada base tendrá credenciales independientes. Los servicios no accederán directamente a las tablas ajenas. Una respuesta con error de base de datos no se interpretará como un guardado correcto.
+	
+	\subsection{Intercambio principal: autorización de inicio}
+	
+	\subsubsection{Paso 1. Solicitud a Inspecciones}
+	
+	El cliente solicita iniciar una inspección mediante:
+	
+	\texttt{POST /\allowbreak{}inspecciones}
+	
+	Incluye la cabecera \texttt{Idempotency-Key} y un cuerpo JSON con el identificador del turno, por ejemplo:
+	
+	\begin{lstlisting}
+		{
+			"turnoId": 123
+		}
+	\end{lstlisting}
+	
+	El identificador es ficticio. El cliente debe conservar la clave para reconocer los reintentos de la misma operación. Si ya existe una inspección asociada a esa operación, se devolverá el registro existente.
+	
+	\subsubsection{Paso 2. Solicitud de autorización a Turnos y Pagos}
+	
+	Para una operación nueva, Inspecciones llama a:
+	
+	\texttt{POST /\allowbreak{}turnos/\allowbreak{}\{turnoId\}/\allowbreak{}autorizaciones-inspeccion}
+	
+	La petición identifica el turno en la dirección e incluye:
+	
+	\begin{itemize}[nosep]
+		\item \texttt{Content-Type: application/json} y un cuerpo JSON vacío, \texttt{\{\}}.
+		\item \texttt{Idempotency-Key}: la misma clave de la operación, de 1 a 128 caracteres (letras ASCII, números, punto, guion y guion bajo). Puede ser un UUID, pero no es el único formato admitido.
+		\item \texttt{Authorization}: \texttt{Bearer} seguido de la credencial del servicio consumidor, configurada fuera del repositorio mediante \texttt{RTV\_SERVICE\_TOKEN}.
+		\item \texttt{X-Request-Id}: identificador de correlación para relacionar los registros de ambos servicios.
+	\end{itemize}
+	
+	El identificador del turno es un entero positivo de 64 bits. Los formatos completos se detallan en la versión 0.2 del contrato REST (\path{docs/contratos/contrato-inspecciones-turnos-pagos.md}). Se utiliza POST porque se registra una autorización; no es una consulta que se limite a leer el estado del pago.
+	
+	\subsubsection{Paso 3. Validación en Turnos y Pagos}
+	
+	El proveedor comprobará que el turno existe, que está habilitado y que su pago está confirmado. También verificará la credencial y el uso de la clave de operación.
+	
+	Si corresponde, guardará una autorización y la devolverá con \texttt{201 Created}. Si la misma operación ya produjo una autorización, devolverá la original con \texttt{200 OK} y los mismos identificadores. La respuesta mínima acordada para E1 contiene dos campos: \texttt{autorizacionId}, un UUID representado como texto, y \texttt{turnoId}, un entero positivo. Por ejemplo, con identificadores ficticios:
+	
+	\begin{lstlisting}
+		{
+			"autorizacionId": "d747ef3b-ef2d-4c55-8b87-f4a91ac01234",
+			"turnoId": 123
+		}
+	\end{lstlisting}
+	
+	Si las condiciones no se cumplen, devolverá un error con un único campo \texttt{codigo}, por ejemplo \texttt{\{"codigo": "PAGO\_NO\_CONFIRMADO"\}}. Los errores no incluyen consultas SQL, contraseñas ni detalles internos. La Tabla~\ref{e1:tab:errores-proveedor} resume los códigos del proveedor. Solicitar autorización no realiza un cobro ni convierte un pago pendiente en confirmado.
+	
+	\begin{xltabular}{\textwidth}{L{1.2cm}L{5.4cm}X}
+		\caption{Errores de Turnos y Pagos según el contrato REST 0.2}\label{e1:tab:errores-proveedor}\\
+		\toprule
+		\textbf{HTTP} & \textbf{Código} & \textbf{Significado} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{HTTP} & \textbf{Código} & \textbf{Significado} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		400 & \texttt{SOLICITUD\_INVALIDA} & Identificador, clave o cuerpo JSON inválidos. \\
+		401 & \texttt{CREDENCIAL\_INVALIDA} & Credencial del servicio ausente o incorrecta. \\
+		404 & \texttt{TURNO\_INEXISTENTE} & El turno no existe. \\
+		409 & \texttt{PAGO\_NO\_CONFIRMADO} & El pago no está confirmado. \\
+		409 & \texttt{TURNO\_NO\_HABILITADO} & El turno no permite iniciar la inspección. \\
+		409 & \texttt{TURNO\_YA\_AUTORIZADO} & Otra clave ya produjo una autorización para ese turno. \\
+		409 & \texttt{CLAVE\_REUTILIZADA} & La clave está asociada a otro turno. \\
+		415 & \texttt{FORMATO\_NO\_SOPORTADO} & El tipo de contenido no es compatible con la operación. \\
+		503 & \texttt{PERSISTENCIA\_NO\_DISPONIBLE} & Falló el acceso a la base de datos. \\
+	\end{xltabular}
+	
+	En E1 se permite una sola autorización y una sola inspección por turno. Las reinspecciones y la revocación de autorizaciones requieren reglas adicionales.
+	
+	\subsubsection{Paso 4. Registro en Inspecciones}
+	
+	Después de recibir y validar la autorización, Inspecciones guardará el inicio en su propia base y vinculará los identificadores del turno, de la autorización y de la inspección.
+	
+	Solo después de confirmar el registro responderá al cliente con el resultado: \texttt{201} al crear el registro o \texttt{200} al recuperar el existente. Por ejemplo, con identificadores ficticios:
+	
+	\begin{lstlisting}
+		{
+			"inspeccionId": "b4fd4b48-f219-4f14-b44a-7cc8e1956789",
+			"turnoId": 123,
+			"autorizacionId": "d747ef3b-ef2d-4c55-8b87-f4a91ac01234",
+			"estado": "INICIADA"
+		}
+	\end{lstlisting}
+	
+	No existe una transacción única que abarque las dos bases: las escrituras de cada servicio son transacciones locales independientes, y puede existir temporalmente una autorización sin inspección registrada.
+	
+	\subsection{Fallos, reintentos y seguridad}
+	
+	\begin{xltabular}{\textwidth}{L{4.2cm}X}
+		\caption{Comportamiento ante fallos, reintentos y problemas de seguridad}\label{e1:tab:fallos}\\
+		\toprule
+		\textbf{Situación} & \textbf{Comportamiento acordado (contrato REST 0.2)} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{Situación} & \textbf{Comportamiento acordado (contrato REST 0.2)} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		Turnos y Pagos no responde o no puede alcanzarse. & Inspecciones responde \texttt{503 TURNOS\_NO\_DISPONIBLE} e informa que no pudo confirmarse la autorización. No crea un nuevo inicio sin autorización válida. \\
+		La respuesta supera el límite de espera. & Inspecciones responde \texttt{504 TURNOS\_TIEMPO\_AGOTADO} al cumplirse \texttt{TURNOS\_TIMEOUT}, configurado inicialmente en 3 segundos. No asume que el proveedor canceló lo que estaba haciendo. \\
+		La autorización se guardó, pero su respuesta se perdió. & Reintentar con la misma clave y el mismo turno para recuperar la autorización original con \texttt{200}. \\
+		La autorización llegó, pero falló el registro local de la inspección. & Inspecciones responde \texttt{503 PERSISTENCIA\_NO\_DISPONIBLE} y no anuncia un inicio guardado. Permite la recuperación posterior utilizando la misma clave. \\
+		La misma clave llega con otro turno. & El proveedor rechaza la reutilización con \texttt{409 CLAVE\_REUTILIZADA}. \\
+		Otra clave llega para un turno ya autorizado. & El proveedor rechaza una segunda autorización con \texttt{409 TURNO\_YA\_AUTORIZADO}. \\
+		Llegan solicitudes simultáneas. & Transacción, bloqueo del turno y restricciones de unicidad conservan una sola autorización y una sola inspección por turno. \\
+		La credencial está ausente o es inválida. & El proveedor responde \texttt{401 CREDENCIAL\_INVALIDA} sin modificar los datos de negocio. \\
+		La respuesta no tiene el formato esperado. & Inspecciones responde \texttt{502 RESPUESTA\_TURNOS\_INVALIDA} y no confirma una nueva inspección a partir de datos inválidos. \\
+	\end{xltabular}
+	
+	El límite de espera no es una promesa sobre el tiempo de respuesta del proveedor. Una cancelación del lado consumidor tampoco revierte automáticamente una escritura ya realizada por el proveedor.
+	
+	Las credenciales no se guardarán en archivos versionados ni se mostrarán en las evidencias. HTTP sin cifrado se limita al entorno local de demostración; para desplegar fuera de ese entorno se deberá configurar HTTPS.
+	
+	\subsection{Alternativas y motivo de la elección}
+	
+	\begin{xltabular}{\textwidth}{L{3.2cm}XX}
+		\caption{Alternativas de comunicación consideradas}\label{e1:tab:alternativas-com}\\
+		\toprule
+		\textbf{Alternativa} & \textbf{Qué aportaría} & \textbf{Decisión para este intercambio} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{Alternativa} & \textbf{Qué aportaría} & \textbf{Decisión para este intercambio} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		\textbf{REST con HTTP/JSON} & Un intercambio explícito de solicitud y respuesta, inspeccionable con curl o Postman y coherente con el contrato definido. & Seleccionado porque el inicio depende de obtener una autorización y encaja con las tecnologías acordadas. No se afirma que sea el mecanismo más rápido. \\
+		\textbf{gRPC} & Un contrato tipado y clientes generados para invocar operaciones remotas. & Es una alternativa válida. La necesidad de esperar autorización no lo descarta; el equipo ha elegido REST por la integración y el contrato propuestos. \\
+		\textbf{Mensajería asíncrona} & Posibilidad de procesar una solicitud cuando el consumidor esté disponible. & No se incorpora al flujo mínimo. Requeriría mostrar un inicio pendiente, identificar la respuesta posterior y gestionar la entrega de mensajes. \\
+		\textbf{Sockets TCP directos} & Control del formato y del intercambio de bytes. & No se seleccionan para esta integración. El equipo tendría que definir y mantener el protocolo de aplicación, la separación de mensajes y los errores que ya organiza el contrato HTTP propuesto. \\
+	\end{xltabular}
+	
+	Una librería puede enviar internamente una petición sin bloquear su hilo. Eso no convierte el proceso en mensajería asíncrona si Inspecciones sigue necesitando el resultado antes de registrar el inicio.
+	
+	\subsection{Relación con la práctica experimental PE-U1}
+	
+	La práctica experimental PE-U1 estudia la comunicación entre procesos mediante sockets TCP y gRPC. Sus escenarios consideran tamaños de mensaje, solicitudes simultáneas y tiempos de ida y vuelta: aspectos relevantes para evaluar el costo de las llamadas entre los servicios del RTV.\footnote{Contrato experimental de PE-U1: \url{https://github.com/yaser-uwu/GA-SUM-02-PE-U1/blob/main/docs/CONTRATO.md}; datos: \url{https://github.com/yaser-uwu/GA-SUM-02-PE-U1/tree/main/data}.}
+	
+	En este diseño, REST se selecciona por el contrato HTTP/JSON y porque Inspecciones necesita obtener una autorización antes de registrar un nuevo inicio. La comparación experimental entre TCP y gRPC no establece por sí sola el rendimiento de esta API REST.
+	
+	\subsection{Comprobación del modelo}
+	
+	Para validar el intercambio, se conservarán peticiones y respuestas, registros de los dos servicios y verificaciones de sus datos. Debe comprobarse:
+	
+	\begin{enumerate}[nosep]
+		\item Una autorización válida que permita registrar una inspección.
+		\item Un turno rechazado sin un nuevo inicio de inspección.
+		\item Una caída o demora del proveedor con respuesta controlada al cliente.
+		\item Un reintento que conserve los identificadores y no duplique registros.
+		\item El acceso de cada servicio únicamente a su propia base.
+	\end{enumerate}
+	
+	Estas comprobaciones forman parte de la suite de integración del esqueleto. Los diez casos ejecutados el 20 de noviembre de 2026 finalizaron correctamente; su detalle se encuentra en \path{docs/arquitectura/revision-esqueleto.md} y en la sección de evidencias de comunicación de este informe. El contrato 0.2, el código y las pruebas utilizan los mismos formatos de identificador y los mismos códigos de error.

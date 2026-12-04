@@ -1,0 +1,54 @@
+% Contenido de la Entrega 1 (TA-PFC-E1), integrado sin cambios de redacción.
+% Fuente: https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1 — docs/informe.tex
+	\section{Esqueleto funcional}
+	
+	\subsection{Estructura del repositorio}
+	\begin{lstlisting}
+		/src/inspecciones/     servicio de Inspecciones (Spring Boot)
+		/src/turnos-pagos/     servicio de Turnos y Pagos (Spring Boot)
+		/soporte-http/         modulo compartido de soporte HTTP
+		/db/                   preparacion de las dos bases y sus roles
+		/pruebas/              suite de integracion y medidor de rendimiento
+		/docs/                 informe.tex, referencias.bib y PDF
+		/docs/adr/             ADR-001 y ADR-002
+		/docs/arquitectura/    justificacion, comunicacion, CAP/PACELC
+		/docs/contratos/       contrato REST 0.2
+		/docs/diagramas/       editables y vistas del C4
+		/evidencias/           capturas, fotografias y mediciones
+		BITACORA.md
+		README.md
+	\end{lstlisting}
+	
+	\subsection{Servicios mínimos}
+	El esqueleto está formado por dos aplicaciones Java con Spring Boot que se compilan y ejecutan por separado, cada una con su propia base PostgreSQL y su propio usuario de base de datos:
+	
+	\begin{itemize}[nosep]
+		\item \textbf{Turnos y Pagos} (puerto 8081 por defecto) administra los turnos, los estados de pago y las autorizaciones en la base \texttt{rtv\_turnos\_pagos}. Expone \path{POST /turnos/{turnoId}/autorizaciones-inspeccion}, que comprueba que el turno exista, que esté habilitado y que su pago esté confirmado antes de crear la autorización.
+		\item \textbf{Inspecciones} (puerto 8082 por defecto) registra los inicios de inspección en la base \texttt{rtv\_inspecciones}. Expone \texttt{POST /inspecciones}, que recibe el identificador del turno y una clave de idempotencia.
+	\end{itemize}
+	
+	Cuando recibe una solicitud de inicio, Inspecciones consulta a Turnos y Pagos con el mecanismo definido en ADR-002: una petición REST síncrona con HTTP y JSON, realizada por la clase \texttt{ClienteTurnos}, con la credencial \texttt{Bearer} configurada en \texttt{RTV\_SERVICE\_TOKEN}, la misma \texttt{Idempotency-Key} y un límite de espera configurado en \texttt{TURNOS\_TIMEOUT} (3 segundos por defecto). Solo después de recibir la autorización guarda el inicio en su base y responde al cliente. Las credenciales y contraseñas se definen como variables de entorno y no se guardan en el repositorio; \texttt{configurar.examples.ps1} muestra las variables necesarias sin valores reales. Las instrucciones para compilar y ejecutar ambos servicios se encuentran en \texttt{README.md}.
+	
+	\subsection{Evidencia de ejecución}
+	Las capturas siguientes fueron tomadas por Nixon Piguave el 20 de noviembre de 2026. En cada una se observan el usuario (\texttt{whoami}), el nombre de la máquina (\texttt{hostname}) y la fecha y hora del sistema (\texttt{Get-Date}). La Figura~\ref{e1:fig:ev-suite} muestra los diez casos de la suite de integración finalizados correctamente y el código de salida 0. La Figura~\ref{e1:fig:ev-inicio} muestra un inicio de inspección autorizado: \texttt{HTTP 201} con \texttt{inspeccionId}, \texttt{turnoId}, \texttt{autorizacionId} y estado \texttt{INICIADA}. La Figura~\ref{e1:fig:ev-reintento} muestra el reintento con la misma clave, que devuelve \texttt{200} con los mismos identificadores, y el rechazo \texttt{409 PAGO\_NO\_CONFIRMADO} para un turno con pago pendiente.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{01-suite-integracion.png}
+		\caption{Ejecución de la suite de integración con los diez casos correctos}
+		\label{e1:fig:ev-suite}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{02-inicio-autorizado.png}
+		\caption{Inicio de inspección autorizado por Turnos y Pagos}
+		\label{e1:fig:ev-inicio}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{03-reintento-y-pago-pendiente.png}
+		\caption{Reintento con la misma clave y rechazo por pago no confirmado}
+		\label{e1:fig:ev-reintento}
+	\end{figure}

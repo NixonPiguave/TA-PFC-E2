@@ -1,0 +1,27 @@
+% Contenido de la Entrega 1 (TA-PFC-E1), integrado sin cambios de redacción.
+% Fuente: https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1 — docs/informe.tex
+	\section{Objetivos}
+	
+	\subsection{Objetivo general}
+	Desarrollar, durante el periodo académico, un sistema distribuido para el CRTVMV formado por un servicio de Inspecciones y un servicio de Turnos y Pagos, que permita a recepción, recaudación, líneas de revisión y digitación compartir el estado de cada revisión sin transcripciones manuales y que mantenga la atención cuando uno de los servicios falle.
+	
+	\subsection{Objetivos específicos}
+	Cada objetivo indica entre paréntesis la entrega del proyecto en la que se cumple: E1 (definición y arquitectura base), E2 (microservicios, API y contenedores), E3 (base de datos distribuida y procesamiento) o E4 (sistema final, pruebas y defensa).
+	% Las cifras de OE-3 y OE-4 deben coincidir con los RNF de la sección 4.2.
+	\begin{xltabular}{\textwidth}{lXL{5.2cm}}
+		\caption{Objetivos específicos e indicadores de cumplimiento}\label{e1:tab:objetivos}\\
+		\toprule
+		\textbf{ID} & \textbf{Objetivo específico} & \textbf{Indicador} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{ID} & \textbf{Objetivo específico} & \textbf{Indicador} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		OE-1 & Especificar los requisitos del sistema a partir del levantamiento realizado en el CRTVMV (E1). & Al menos 10 RF y 6 RNF cuantificados; el 100\,\% de los RF citan la pregunta del acta de la que provienen. \\
+		OE-2 & Implementar los servicios de Inspecciones y de Turnos y Pagos como microservicios independientes, con API documentada y desplegados en contenedores (E2). & Ambos servicios se levantan desde un clon limpio siguiendo el \texttt{README.md}; el 100\,\% de los endpoints está documentado en OpenAPI; cada servicio puede redesplegarse sin detener el otro. \\
+		OE-3 & Garantizar que el estado del turno y del pago sea consistente entre ambos servicios (E3). & Con 10 reintentos de una misma solicitud y 2 solicitudes simultáneas para un mismo turno, se crea exactamente 1 autorización y como máximo 1 inspección activa por turno (RNF-04); el 100\,\% de los intentos con pago sin confirmar se rechaza sin iniciar una inspección (RNF-03). \\
+		OE-4 & Verificar el rendimiento y la tolerancia a fallos del sistema final (E4). & El percentil 95 del tiempo de respuesta de la solicitud de inicio, incluida la autorización de Turnos y Pagos, es de 100 ms o menos con 1, 5 y 10 usuarios simultáneos en el entorno documentado (RNF-01); con Turnos y Pagos detenido o demorado más de 3 segundos, Inspecciones no inicia ninguna inspección sin autorización (RNF-02). \\
+	\end{xltabular}

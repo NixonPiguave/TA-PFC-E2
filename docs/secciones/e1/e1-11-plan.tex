@@ -1,0 +1,52 @@
+% Contenido de la Entrega 1 (TA-PFC-E1), integrado sin cambios de redacción.
+% Fuente: https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1 — docs/informe.tex
+	\section{Plan del proyecto}
+	
+	\subsection{Roles y responsabilidades}
+	\begin{xltabular}{\textwidth}{L{3.5cm}L{3.5cm}X}
+		\caption{Roles y responsabilidades del equipo}\label{e1:tab:roles}\\
+		\toprule
+		\textbf{Integrante} & \textbf{Rol} & \textbf{Responsabilidades} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{Integrante} & \textbf{Rol} & \textbf{Responsabilidades} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		Kevin Garcia       & Arquitecto                   & Diseñar la arquitectura del sistema: diagramas C4 de contexto y de contenedores, ADR-001 y ADR-002, contrato REST acordado con desarrollo, justificación de la arquitectura distribuida, modelo de comunicación y análisis CAP/PACELC. Revisar la coherencia entre el diseño y el esqueleto. \\
+		Diego Giraldo      & Líder de Desarrollo          & Implementar el esqueleto funcional: servicios de Inspecciones y de Turnos y Pagos, bases de datos y configuración, suite de integración e instrucciones de ejecución en \texttt{README.md}. Demostrar la comunicación entre servicios en el video. \\
+		Nixon Piguave      & Responsable de Calidad       & Definir y verificar la calidad: RF-01 a RF-05, requisitos no funcionales cuantificados según ISO/IEC 25010, matriz de riesgos técnicos, medición del p95 y capturas de ejecución. Comprobar la coherencia del documento, el acceso público al repositorio y la compilación desde un clon limpio. \\
+		Allison Mera Jumbo & Responsable de Documentación & Estructurar e integrar el informe LaTeX: contexto y problema, objetivos, RF-06 a RF-10, trabajos relacionados, referencias IEEE, plan del proyecto, tabla de aportes y declaración de uso de IA. Preparar el PDF de una página y realizar el envío al SGA. \\
+	\end{xltabular}
+	
+	\subsection{Tablero del proyecto}
+	Las tareas de E1 y E2 se gestionan en GitHub Projects: \tablerourl.
+	La Figura~\ref{e1:fig:tablero} muestra el tablero con los issues de E1 y E2. Las capturas filtradas por integrante se encuentran en la carpeta \texttt{evidencias/}.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\textwidth]{tablero-issues-e1.png}
+		\caption{Tablero del proyecto en GitHub Projects}
+		\label{e1:fig:tablero}
+	\end{figure}
+	
+	\subsection{Cronograma de entregas}
+	\begin{xltabular}{\textwidth}{llX}
+		\caption{Cronograma de las cuatro entregas del PFC}\label{e1:tab:cronograma}\\
+		\toprule
+		\textbf{Entrega} & \textbf{Semana} & \textbf{Contenido} \\
+		\midrule
+		\endfirsthead
+		\toprule
+		\textbf{Entrega} & \textbf{Semana} & \textbf{Contenido} \\
+		\midrule
+		\endhead
+		\bottomrule
+		\endfoot
+		E1 & 5 (23–29 nov. 2026) & Definición, requisitos y arquitectura base \\
+		E2 & 9 (21–27 dic. 2026)  & Microservicios, API y contenedores \\
+		E3 & 13 (18–24 ene. 2027) & Base de datos distribuida y procesamiento \\
+		E4 & 17 (15–21 feb. 2027) & Sistema final en capas, calidad, pruebas y defensa \\
+	\end{xltabular}

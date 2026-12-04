@@ -1,0 +1,18 @@
+% Contenido de la Entrega 1 (TA-PFC-E1), integrado sin cambios de redacción.
+% Fuente: https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1 — docs/informe.tex
+	\section*{Resumen ejecutivo}
+	\addcontentsline{toc}{section}{Resumen ejecutivo}
+	% Debe responder, en este orden:
+	%  (1) qué problema real resuelve el sistema;
+	%  (2) quién lo usará;
+	%  (3) por qué un sistema distribuido es la solución apropiada;
+	%  (4) qué alcance se logrará en el periodo (E1 a E4).
+	% Extensión obligatoria: entre 300 y 400 palabras. Se redacta al final,
+	% cuando el resto del documento esté cerrado.
+	El Centro de Revisión Técnica Vehicular del Municipio de Valencia (CRTVMV) verifica que los vehículos del cantón cumplan las condiciones técnicas exigidas por la Agencia Nacional de Tránsito antes de su matriculación. La atención de cada vehículo recorre cinco puestos de trabajo: guardia, recepción, recaudación, línea de revisión y digitación. El estado de una misma revisión (turno, pago, línea asignada y resultado) lo modifican personas distintas en momentos distintos, y parte de las validaciones depende de información que el centro no administra, como el pago de citaciones. Cuando un puesto no ve a tiempo lo que registró otro, aparecen esperas, transcripciones manuales y el riesgo de iniciar una revisión con un pago que todavía no está confirmado.
+	
+	El sistema propuesto lo utilizarán el personal de atención, que registra turnos y pagos, y los inspectores técnicos, que inician y registran las inspecciones. Como beneficiarios indirectos están los propietarios de los vehículos, la supervisión y la gerencia del centro.
+	
+	La solución se organiza en dos servicios independientes, cada uno con su propia base de datos: Turnos y Pagos, responsable de los turnos, los pagos y las autorizaciones, e Inspecciones, responsable de los inicios y resultados de revisión. Un sistema distribuido es apropiado porque separa la responsabilidad sobre cada dato, permite desplegar y probar cada servicio por separado y hace explícito, mediante un contrato REST, el único punto en el que ambos deben coincidir: la autorización para iniciar una inspección. La distribución no se justifica por rendimiento, ya que un monolito puede rendir mejor en una sola máquina, sino por la tolerancia a fallos y la independencia de despliegue. Si Turnos y Pagos no responde, Inspecciones no inicia ninguna revisión sin autorización, y los reintentos con la misma clave de idempotencia no duplican registros.
+	
+	En esta primera entrega se definen el problema, los requisitos, la arquitectura C4, las decisiones de arquitectura y un esqueleto funcional en el que los dos servicios se comunican. Las pruebas de integración ejecutadas terminaron correctamente en sus diez casos, y la medición inicial del tiempo de respuesta quedó por debajo de 100 ms en el percentil 95 en el entorno local. Durante el periodo académico, el sistema evolucionará a microservicios en contenedores con API documentada (E2), una base de datos distribuida con su procesamiento (E3) y un sistema final con pruebas de calidad y defensa (E4).

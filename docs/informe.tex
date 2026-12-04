@@ -13,6 +13,20 @@
 \fancyhead[R]{\small Aplicaciones Distribuidas}
 \fancyfoot[C]{\thepage}
 \usepackage{array,booktabs,xltabular}
+% Paquetes necesarios para el contenido integrado de la Entrega 1
+\usepackage{graphicx}
+\graphicspath{{figuras/}{figuras/e1/}{diagramas/}}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{2.2em}
+\setlength{\cftsubsecnumwidth}{2.8em}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{csquotes}
@@ -23,6 +37,10 @@
 \newcommand{\proyecto}{Sistema distribuido para el Centro de Revisión Técnica Vehicular del Municipio de Valencia}
 \newcommand{\proyectocorto}{RTV}
 \newcommand{\repourl}{https://github.com/NixonPiguave/TA-PFC-E2}
+\newcommand{\repourlEuno}{https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1}
+\newcommand{\tablerourl}{\url{https://github.com/users/NixonPiguave/projects/1}}
+\newcommand{\pendiente}[1]{\textcolor{red}{[\textit{#1}]}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \hypersetup{pdftitle={RTV - Proyecto Fin de Curso - Entrega 2},pdfauthor={Garcia, Giraldo, Piguave, Mera Jumbo}}
 \begin{document}
 \input{secciones/00-portada}
@@ -31,6 +49,31 @@
 \tableofcontents
 \clearpage
 
+% ---------------------------------------------------------------------
+% Parte I: contenido de la Entrega 1 (documento acumulativo)
+% ---------------------------------------------------------------------
+\part{Entrega 1: definición, requisitos y arquitectura base}
+\input{secciones/e1/e1-00-resumen}
+\input{secciones/e1/e1-01-contexto}
+\input{secciones/e1/e1-02-objetivos}
+\input{secciones/e1/e1-03-trabajos-relacionados}
+\input{secciones/e1/e1-04-requisitos}
+\input{secciones/e1/e1-05-justificacion}
+\input{secciones/e1/e1-06-c4}
+\input{secciones/e1/e1-07-comunicacion}
+\input{secciones/e1/e1-08-cap-pacelc}
+\input{secciones/e1/e1-09-adr}
+\input{secciones/e1/e1-10-riesgos}
+\input{secciones/e1/e1-11-plan}
+\input{secciones/e1/e1-12-esqueleto}
+\input{secciones/e1/e1-13-evidencias}
+\input{secciones/e1/e1-14-aportes}
+\input{secciones/e1/e1-15-uso-ia}
+
+% ---------------------------------------------------------------------
+% Parte II: contenido de la Entrega 2
+% ---------------------------------------------------------------------
+\part{Entrega 2: microservicios, contrato del API y contenerización}
 \input{secciones/01-registro-cambios}
 \input{secciones/02-arquitectura}
 \input{secciones/03-api-gateway}
