@@ -108,3 +108,18 @@ Allison Michelle Mera Jumbo
 - **Commits publicados:**
   - [`81a68ff`](https://github.com/NixonPiguave/TA-PFC-E2/commit/81a68ff) — Integre el contenido de E1 al informe acumulativo en una Parte I con sus figuras
 - **Dependencias:** Contenido de las secciones 07, 08, 10 y 11 de E2; la prueba de concepto (Compose, Dockerfiles y `.env.example`) para las capturas y el video; una referencia nueva más.
+
+##2026-12-03 — Sesión de trabajo individual — Líder de Desarrollo
+Diego Giraldo
+- Participación — Trabajo individual en la preparación del despliegue local de la prueba de concepto.
+- Qué hice — Publiqué docker-compose.yml, .env.example y .dockerignore. Agregué los Dockerfiles del Gateway, Inspecciones y Turnos y Pagos. Incorporé el pom.xml raíz y el módulo Maven soporte-http/, que contiene las clases Api.java y Claves.java compartidas por los servicios.
+- Decisiones — Configuré Compose con un Gateway, dos microservicios y una instancia PostgreSQL por servicio. Dejé el Gateway como único punto de entrada publicado en el equipo anfitrión y usé .env.example como plantilla para configurar las credenciales localmente.
+- Resultados — Quedaron en main la configuración de Compose, los tres Dockerfiles, el pom.xml raíz y el módulo HTTP compartido.
+- Verificación realizada — Con apoyo de Codex, revisé el árbol de main y confirmé que esos archivos estaban publicados. Al comparar los Dockerfiles con el contenido de src/, identifiqué que todavía faltaban los archivos necesarios para construir los dos microservicios desde un clon limpio.
+- Problemas y resolución — Los Dockerfiles ya están publicados, pero la construcción de ambos servicios sigue pendiente hasta incorporar sus pom.xml, el código Java y los recursos SQL, incluido demo.sql de Turnos y Pagos.
+- Commits publicados
+  - 8b79efb — Incorporé docker-compose.yml.
+  - 1e18fb6 y 59546ad — Agregué .env.example y .dockerignore.
+  - 1ef23f7, 0fd29a4 y eaab9d2 — Publiqué los Dockerfiles del Gateway, Inspecciones y Turnos y Pagos.
+  - f3c10a8 y 25ba758 — Agregué el pom.xml raíz y el módulo soporte-http/.
+- Dependencias — Incorporar el código y los recursos de los dos servicios, actualizar los pasos de arranque del README y levantar la prueba con Kevin. Después, contrastar con Nixon las respuestas del Gateway con OpenAPI y guardar las capturas de ejecución.
