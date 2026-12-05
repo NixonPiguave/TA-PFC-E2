@@ -43,15 +43,57 @@ Se añade un plazo de 5~s entre el Gateway e Inspecciones, con \texttt{503} si n
 ADR-004 \\
 \addlinespace
 Despliegue: Ambas bases de datos podían alojarse en una misma instalación de PostgreSQL. &
-El enunciado de E2 exige la contenerización con Docker Compose y una base de datos por servicio. &
-Cada servicio tiene su propia base PostgreSQL en un contenedor independiente, levantada con Docker Compose. % COMPLETAR: confirmar con Kevin y Diego
-&
+Recomendación del docente sobre E1: automatizar la preparación de las bases con un script o con Docker Compose, porque el esqueleto exigía pasos manuales (\texttt{initdb}, variables y \texttt{psql}). El enunciado de E2 exige además una base de datos por servicio. &
+Cada servicio tiene su propia base PostgreSQL en un contenedor independiente, y todo el sistema se levanta con \texttt{docker compose up}. &
 ADR-005 \\
 \end{xltabular}
 \endgroup
 
-\subsection{Observaciones no aplicadas}
-\label{subsec:observaciones-no-aplicadas}
+\subsection{Observaciones del docente sobre la Entrega 1}
+\label{subsec:observaciones-docente}
 
-% COMPLETAR: indicar cada observación del docente sobre E1 que no se aplicó y la razón.
-% Si se aplicaron todas, indicarlo de forma explícita.
+La Tabla~\ref{tab:observaciones-docente} recoge cada observación de la calificación de la Entrega 1, indica si se aplicó en la Entrega 2 y, cuando no se aplicó, la razón.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X@{}}
+\caption{Atención de las observaciones del docente sobre la Entrega 1}\label{tab:observaciones-docente}\\
+\toprule
+\textbf{Observación} & \textbf{Estado} & \textbf{Acción realizada o razón} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Observación} & \textbf{Estado} & \textbf{Acción realizada o razón} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+La portada indicaba ``Facultad de Ciencias de la Computación y Diseño Digital''. &
+Aplicada &
+Se corrigió a ``Facultad de Ciencias de la Computación'' en la portada del informe y en el PDF del SGA. \\
+\addlinespace
+El informe y la bitácora afirmaban que se redactó a partir de una entrevista sin respaldo en el repositorio. &
+Aplicada parcialmente &
+La entrevista se realizó en el semestre anterior, pero no se conserva un acta. En el contexto (Sección~\ref{e1:sec:contexto}) se aclara su origen y se indica que los datos P1 a P13 son antecedentes no verificables; la declaración de uso de IA de E1 se corrigió para indicar contra qué se revisaron los textos. No puede presentarse el acta porque no existe. \\
+\addlinespace
+El esqueleto exigía muchos pasos manuales; se recomendó automatizar las bases con un script o con Docker Compose. &
+Aplicada &
+El sistema se levanta con \texttt{docker compose up}, con una base PostgreSQL por servicio (ADR-005). \\
+\addlinespace
+Los trabajos relacionados eran estudios de arquitectura y no sistemas que resuelvan un problema similar al de una RTV. &
+Aplicada &
+Se agregó el trabajo de Tapak \emph{et al.}~\cite{tapak2023periodical}, sobre el sistema de revisión técnica usado en todas las estaciones de Eslovaquia. \\
+\addlinespace
+Algunas probabilidades de los riesgos no estaban justificadas. &
+% COMPLETAR con Nixon: Aplicada si justifica P en riesgos-e2.tex
+Pendiente &
+% COMPLETAR
+Por definir con el responsable de Calidad. \\
+\addlinespace
+Las consecuencias del problema estaban poco cuantificadas y no todos los requisitos rastreaban a la encuesta. &
+No aplicada &
+La Entrega 2 se centra en la arquitectura, el contrato y la contenerización. Cuantificar las consecuencias requiere datos del centro que el equipo no tiene; se mantiene el contexto de E1 como antecedente. \\
+\end{xltabular}
+\endgroup
