@@ -166,3 +166,12 @@ Kevin García
 - **Aporte:** incorporé al [README](https://github.com/NixonPiguave/TA-PFC-E2/commit/c083e07) los pasos de ejecución y completé las [secciones de contenerización y resiliencia](https://github.com/NixonPiguave/TA-PFC-E2/commit/ae98cb0). Actualicé los ADR de separación de servicios, comunicación y despliegue.
 - **Verificación:** con Docker Compose, los cinco contenedores quedaron saludables. Redocly validó OpenAPI. El Gateway devolvió HTTP 201 con JWT y HTTP 401 sin JWT. Al repetir la solicitud autenticada con la misma clave, devolvió HTTP 200 con los mismos identificadores.
 - **Pendiente:** revisar con Nixon la recuperación tras una caída de Turnos y Pagos.
+
+## 2026-12-04 — Recuperación y persistencia — Arquitecto
+
+Kevin García
+
+- **Verificación:** con apoyo de Codex, comprobé la caída de Turnos y Pagos y la recuperación con la misma clave. La solicitud fallida devolvió HTTP 504. Tras recuperar el servicio, el cuarto intento devolvió HTTP 201 y la repetición devolvió HTTP 200 con los mismos identificadores.
+- **Persistencia:** comparé diez inspecciones y sus diez autorizaciones antes y después de reiniciar los servicios y sus bases. Los registros coincidieron.
+- **Aislamiento:** los microservicios y sus bases carecen de puertos publicados. Comprobé el rechazo de conexiones a 8081 y 8082 desde el anfitrión.
+- **Resultados:** evidencias/kevin/pruebas-2026-12-04.json.
