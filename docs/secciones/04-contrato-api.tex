@@ -2,12 +2,15 @@
 \section{Contrato del API REST}
 \label{sec:contrato-api}
 
-El contrato OpenAPI 3.0.3 de la prueba se guarda en \texttt{api/openapi.yaml}. La entrada pública usa el prefijo \texttt{/api/v1}, nombres de recursos en plural y JSON. Las operaciones de la prueba son puntuales y carecen de colecciones paginadas. El cuerpo de error tiene el campo \texttt{codigo} y la correlación de solicitudes usa \texttt{X-Request-Id}.
+El diseño general acordado con Arquitectura contempla la gestión de inspecciones, turnos y pagos. La prueba de concepto de E2 valida un flujo concreto de ese diseño: iniciar una inspección mediante el Gateway y comprobar con Turnos y Pagos que el turno esté habilitado y que el pago se haya confirmado. También incluye una consulta de salud del Gateway. Las demás operaciones de gestión quedan en el diseño general, pendientes de implementación y verificación.
+
+El contrato OpenAPI 3.0.3 de la prueba se guarda en \texttt{api/openapi.yaml}. La ruta pública de negocio usa el prefijo \texttt{/api/v1}, nombres de recursos en plural y JSON. La prueba cubre operaciones puntuales. La convención de paginación corresponde a los listados del diseño general. El cuerpo de error tiene el campo \texttt{codigo} y la correlación de solicitudes usa \texttt{X-Request-Id}.
 
 \begin{itemize}
 \item \texttt{POST /api/v1/inspecciones} recibe el JWT, \texttt{Idempotency-Key} y un objeto con \texttt{turnoId}. Devuelve 201 al crear y 200 al repetir una solicitud ya registrada con la misma clave. Una solicitud sin JWT recibe 401.
 \item \texttt{POST /inspecciones} es el destino interno del Gateway. Recibe el mismo cuerpo y la misma clave. Devuelve los identificadores de la inspección y de su autorización al confirmar el registro.
 \item \texttt{POST /turnos/\{id\}/autorizaciones-inspeccion} recibe el identificador en la ruta, la clave de idempotencia, la correlación y la credencial interna. Para un turno pagado y habilitado devuelve la autorización. Un turno inexistente produce 404 y un pago pendiente produce 409.
+\item \texttt{GET /salud} comprueba la disponibilidad del Gateway y responde 200 si el proceso está disponible.
 \end{itemize}
 
-Las rutas adicionales de la matriz y su convención de paginación requieren cotejo con el diseño final del equipo.
+Las tres operaciones \texttt{POST} incluyen ejemplos completos de respuesta 201 y 200. Cada par usa los mismos identificadores para ilustrar que un reintento válido recupera el recurso ya registrado.
