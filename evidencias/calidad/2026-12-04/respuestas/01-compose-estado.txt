@@ -1,0 +1,6 @@
+﻿NAME                                         IMAGE                                   COMMAND                  SERVICE           CREATED          STATUS                    PORTS
+rtv-nixon-20261204190507-db-inspecciones-1   postgres:17-alpine                      "docker-entrypoint.sÔÇª"   db-inspecciones   14 minutes ago   Up 14 minutes (healthy)   5432/tcp
+rtv-nixon-20261204190507-db-turnos-1         postgres:17-alpine                      "docker-entrypoint.sÔÇª"   db-turnos         14 minutes ago   Up 14 minutes (healthy)   5432/tcp
+rtv-nixon-20261204190507-gateway-1           rtv-nixon-20261204190507-gateway        "docker-entrypoint.sÔÇª"   gateway           14 minutes ago   Up 14 minutes (healthy)   127.0.0.1:8080->8080/tcp
+rtv-nixon-20261204190507-inspecciones-1      rtv-nixon-20261204190507-inspecciones   "java -jar /app/app.ÔÇª"   inspecciones      14 minutes ago   Up 14 minutes (healthy)   
+rtv-nixon-20261204190507-turnos-pagos-1      rtv-nixon-20261204190507-turnos-pagos   "java -jar /app/app.ÔÇª"   turnos-pagos      14 minutes ago   Up 14 minutes (healthy)   

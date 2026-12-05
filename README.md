@@ -130,3 +130,12 @@ python -m venv .venv-calidad
 El resultado se guarda en `.local/calidad/contrato.json`. El archivo conserva fecha, entorno, versiones, huellas de los archivos y resultados. Las evidencias publicadas se mantienen separadas de las nuevas ejecuciones locales.
 
 El código de salida 1 identifica errores de estructura, ejemplos inválidos o una revisión que no pudo completarse. Sin esos errores se devuelve 0, manteniendo visibles las observaciones. Al añadir `--estricto`, se devuelve 2 si quedan observaciones documentales. Un resultado válido del contrato no demuestra que los servicios respondan conforme a él.
+
+### Contrastar las evidencias de ejecución
+
+Las respuestas HTTP y consultas originales de la sesión de Calidad están en `evidencias/calidad/2026-12-04/respuestas/`. Con las mismas dependencias Python, este comando contrasta estados, códigos, esquemas, repetición y conteos guardados:
+
+```powershell
+.\.venv-calidad\Scripts\python.exe pruebas/verificar_evidencias.py --entrada evidencias/calidad/2026-12-04/respuestas --salida .local/validacion-respuestas.json
+```
+El lector no envía solicitudes ni levanta servicios. Su salida se limita a los archivos conservados y los criterios descritos en el informe; devuelve 1 cuando detecta un incumplimiento.

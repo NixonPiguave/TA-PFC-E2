@@ -1,0 +1,53 @@
+\subsection{Ejecución personal de Calidad del 4 de diciembre}
+\label{sec:resultados-manuales-e2}
+
+Como responsable de Calidad, ejecuté manualmente la prueba desde PowerShell en el equipo \texttt{NIXON}, con el usuario \texttt{user}. El entorno registró Docker Engine 29.9.3 y Compose 5.7.0. La ejecución utilizó un proyecto de Compose propio, bases nuevas y los turnos sintéticos del repositorio. Las capturas muestran las fechas y horas locales con zona UTC-5; las cabeceras HTTP conservan la fecha del servidor en GMT.
+
+El arranque dejó saludables el Gateway, Inspecciones, Turnos y Pagos y ambas bases PostgreSQL. La validación de \path{api/openapi.yaml} mediante \texttt{openapi-spec-validator} 0.7.2 terminó con resultado \texttt{OK} y código de salida 0. Las solicitudes se enviaron con \texttt{curl.exe}, utilizando el JWT desde una variable local.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}X@{}}
+\caption{Resultados de las solicitudes ejecutadas personalmente por Calidad}\label{tab:resultados-manuales-e2}\\
+\toprule
+\textbf{Escenario} & \textbf{HTTP} & \textbf{Resultado observado y contrastado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Escenario} & \textbf{HTTP} & \textbf{Resultado observado y contrastado} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Inicio con JWT, turno 101 & 201 & Estado \texttt{INICIADA}, turno 101 e identificadores UUID válidos. \\
+Solicitud sin JWT & 401 & \texttt{CREDENCIAL\_INVALIDA} y \texttt{WWW-Authenticate: Bearer}. \\
+Mismo turno, cuerpo y clave & 200 & Mismos identificadores de inspección y autorización que en la creación inicial. \\
+Pago pendiente, turno 102 & 409 & \texttt{PAGO\_NO\_CONFIRMADO}. \\
+Identificador inválido, valor 0 & 400 & \texttt{SOLICITUD\_INVALIDA}. \\
+Turno inexistente, 999999 & 404 & \texttt{TURNO\_INEXISTENTE}. \\
+Turno no habilitado, 103 & 409 & \texttt{TURNO\_NO\_HABILITADO}. \\
+Cuerpo superior a 16 KiB & 413 & \texttt{CUERPO\_DEMASIADO\_GRANDE}. \\
+\end{xltabular}
+\endgroup
+
+Contrasté los ocho cuerpos con el esquema de respuesta del estado HTTP correspondiente en OpenAPI. Verifiqué también el tipo de contenido, los códigos de negocio esperados y los identificadores de correlación UUID de las dos respuestas de éxito. El verificador obtuvo ocho respuestas conformes y cero errores en estas comprobaciones.
+
+Las consultas finales sobre las tablas completas devolvieron únicamente \texttt{101|1} tanto en inspecciones como en autorizaciones. El conjunto final contiene una inspección y una autorización para el turno válido; la repetición y las solicitudes rechazadas conservaron ese conjunto. Esta comprobación secuencial se relaciona con VC-E2-03, VC-E2-04, los subescenarios de elegibilidad de VC-E2-06, la repetición de VC-E2-07 y el exceso de cuerpo de VC-E2-19.
+
+\subsection{Registro y reproducción del contraste}
+
+Las respuestas HTTP, cabeceras, consultas y contexto originales se conservan en:
+\begin{quote}
+\path{evidencias/calidad/2026-12-04/respuestas/}
+\end{quote}
+El registro \path{validacion-respuestas.json}, en la carpeta fechada de Calidad, relaciona cada escenario con sus valores esperados, observados y las huellas de las fuentes.
+
+El contraste de los archivos se reproduce desde la raíz del repositorio con las dependencias de Calidad instaladas:
+\begin{quote}
+\texttt{python pruebas/verificar\_evidencias.py}\par
+\texttt{--entrada evidencias/calidad/2026-12-04/respuestas}\par
+\texttt{--salida .local/validacion-respuestas.json}
+\end{quote}
+
+Este comando lee los resultados conservados; las solicitudes fueron ejecutadas personalmente en la sesión documentada. Los resultados se limitan a los ocho escenarios y las consultas registradas. La prueba de concurrencia, la cuota global, el rendimiento, los permisos por rol y la totalidad de los criterios funcionales conservan sus propios controles en el plan.

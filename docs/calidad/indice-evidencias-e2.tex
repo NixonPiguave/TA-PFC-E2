@@ -26,3 +26,33 @@ Revisé las cuatro capturas originales publicadas por Desarrollo. Muestran el co
 \endgroup
 
 Las huellas de los archivos revisados se conservan en el registro de contraste de Calidad. La autoría de la ejecución corresponde a Desarrollo; el contraste documental y de datos con el contrato corresponde a la revisión de Calidad de esta entrega.
+
+\subsection{Evidencias de mi ejecución personal}
+
+Las capturas de mi sesión se conservan en \path{evidencias/calidad/2026-12-04/}. Muestran el usuario \texttt{user}, el equipo \texttt{NIXON} y la fecha local de ejecución. Las cuatro primeras corresponden a los requisitos de captura de esta entrega; las demás complementan el seguimiento del prototipo.
+
+\begingroup\small
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}X@{}}
+\caption{Capturas originales de la ejecución de Calidad}\label{tab:capturas-calidad-e2}\\
+\toprule
+\textbf{Archivo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Archivo} & \textbf{Contenido} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\path{01-compose-salud.png} & Cinco contenedores saludables y contexto visible. \\
+\path{02-openapi-valido.png} & Contrato válido y código de salida 0. \\
+\path{03-inicio-con-jwt.png} & Inicio autenticado con HTTP 201. \\
+\path{04-rechazo-sin-jwt.png} & Rechazo HTTP 401 sin token. \\
+\path{05-docker-desktop.png} & Vista complementaria del proyecto y registros de Docker Desktop. \\
+\path{06-idempotencia-y-pago.png} & Repetición HTTP 200 y pago pendiente HTTP 409. \\
+\path{07-unicidad-registros.png} & Consultas de inspecciones y autorizaciones con un registro del turno válido. \\
+\path{08-rechazos-adicionales.png} & Respuestas 400, 404, 409 y 413 de los escenarios adicionales. \\
+\end{xltabular}
+\endgroup
+
+Las capturas se conservan en sus archivos originales. Los resultados y sus archivos de respaldo se describen en la sección~\ref{sec:resultados-manuales-e2}.

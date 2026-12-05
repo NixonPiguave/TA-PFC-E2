@@ -1,0 +1,143 @@
+{
+  "tipo": "CONTRASTE_DE_ARCHIVOS_DE_EJECUCION_MANUAL",
+  "fecha_verificacion": "2026-12-04T19:24:24-05:00",
+  "contexto_original": {
+    "equipo": "NIXON",
+    "fecha_registro": "2026-12-04T19:12:01.1345997-05:00",
+    "proyecto_compose": "rtv-nixon-20261204190507",
+    "revision_git": "d49bdfd5c083c6d6f698dea36b6dca2f7abc0184",
+    "usuario": "user"
+  },
+  "herramientas": {
+    "openapi-spec-validator": "0.7.2",
+    "openapi-schema-validator": "0.6.3",
+    "PyYAML": "6.0.3"
+  },
+  "sha256_openapi": "6c073b8eebc5ed96d8b40fe2ad3c5436e758dc25e9f481453fcce9c35f289473",
+  "sha256_verificador": "cf8d9f741647df6ec0b1a19e2c9e24b7e9f8bef4c87e74aa2c03047ac9997af5",
+  "fuentes_sha256": {
+    "contexto.json": "c8e5f4f2f27da184040630a3286b3e889e27b20dfed8129d5fcd1a1ac77c4391",
+    "03-con-jwt-cabeceras.txt": "9278a44af16f150045d2572f08fedfa2ca975c4bae0dc9e01ed20e959d5d4ca6",
+    "03-con-jwt.json": "f714062d85433c253ef0e271045a48daf725b1b3081a6f1a71c1b9000ed5803c",
+    "04-sin-jwt-cabeceras.txt": "f9bd74a16378f5861124d0fd20d33622ad119a55c914df2c7ff157e5ff665105",
+    "04-sin-jwt.json": "8dd008780fb321389779b029817cc2e56c4f973e7bb71bdad2dd2da948c9341b",
+    "05-repeticion-cabeceras.txt": "fb33d394a373310ec4b68e7339bc9790967551792759b1768eb0861b5be2b63f",
+    "05-repeticion.json": "f714062d85433c253ef0e271045a48daf725b1b3081a6f1a71c1b9000ed5803c",
+    "06-pago-pendiente-cabeceras.txt": "b2c2c5e645cbae5c4a1afba44810d6de6eed405fe5aa9115086518aa03c55eaa",
+    "06-pago-pendiente.json": "9617d534b9fe28c2983fb6575d40ca6312bd7d9a3cafa152319c54a75decd036",
+    "08-solicitud-invalida-cabeceras.txt": "cd2b6185354da6e04eb3f0a042798ba58507dec1810853fa9ecec4454a0b19dd",
+    "08-solicitud-invalida.json": "26c23218442e07682ef20bb6dbf5d3285bb0f97c051325f5e6ccbe6b44a3f890",
+    "09-turno-inexistente-cabeceras.txt": "d2650e9424de143e6376493fcd630dc28e72e9efce0c159239dda83dcbc4eade",
+    "09-turno-inexistente.json": "fbcc5ab366e2081b2f4d29b765ac061d11b4501e4d38a3ae325de9e5799abec5",
+    "10-turno-no-habilitado-cabeceras.txt": "b9b2b7812be0f22a45cea535dc775b6fb30984947c6fe70a7d310e8347786e86",
+    "10-turno-no-habilitado.json": "687e3526f1fbd4b3aa0ee17321b8efa3dc1dd7481f855b7d26a29e10cb51044d",
+    "11-cuerpo-excesivo-cabeceras.txt": "0e0d9b42fb7ff4ebaaeb0657a6a29b0008bad55bce21d1e10681185ea5cb5c2a",
+    "11-cuerpo-excesivo.json": "baf8302b8de1520896c31866930cb9978e96e3236f6a95905c4efc1ff5e3355d",
+    "12-inspecciones-finales.txt": "64b17d2e1871a24c96060ca2cd7d1fea0791cca40a70b8c03e6fe6838af36ff8",
+    "12-autorizaciones-finales.txt": "64b17d2e1871a24c96060ca2cd7d1fea0791cca40a70b8c03e6fe6838af36ff8"
+  },
+  "respuestas": [
+    {
+      "caso": "03-con-jwt",
+      "http_esperado": 201,
+      "codigo_esperado": null,
+      "http_observado": 201,
+      "codigo_observado": null,
+      "fecha_cabecera_en_ecuador": "2026-12-04T19:09:46-05:00",
+      "errores": [],
+      "conforme_al_criterio": true
+    },
+    {
+      "caso": "04-sin-jwt",
+      "http_esperado": 401,
+      "codigo_esperado": "CREDENCIAL_INVALIDA",
+      "http_observado": 401,
+      "codigo_observado": "CREDENCIAL_INVALIDA",
+      "fecha_cabecera_en_ecuador": "2026-12-04T19:10:05-05:00",
+      "errores": [],
+      "conforme_al_criterio": true
+    },
+    {
+      "caso": "05-repeticion",
+      "http_esperado": 200,
+      "codigo_esperado": null,
+      "http_observado": 200,
+      "codigo_observado": null,
+      "fecha_cabecera_en_ecuador": "2026-12-04T19:11:36-05:00",
+      "errores": [],
+      "conforme_al_criterio": true
+    },
+    {
+      "caso": "06-pago-pendiente",
+      "http_esperado": 409,
+      "codigo_esperado": "PAGO_NO_CONFIRMADO",
+      "http_observado": 409,
+      "codigo_observado": "PAGO_NO_CONFIRMADO",
+      "fecha_cabecera_en_ecuador": "2026-12-04T19:11:36-05:00",
+      "errores": [],
+      "conforme_al_criterio": true
+    },
+    {
+      "caso": "08-solicitud-invalida",
+      "http_esperado": 400,
+      "codigo_esperado": "SOLICITUD_INVALIDA",
+      "http_observado": 400,
+      "codigo_observado": "SOLICITUD_INVALIDA",
+      "fecha_cabecera_en_ecuador": "2026-12-04T19:19:07-05:00",
+      "errores": [],
+      "conforme_al_criterio": true
+    },
+    {
+      "caso": "09-turno-inexistente",
+      "http_esperado": 404,
+      "codigo_esperado": "TURNO_INEXISTENTE",
+      "http_observado": 404,
+      "codigo_observado": "TURNO_INEXISTENTE",
+      "fecha_cabecera_en_ecuador": "2026-12-04T19:19:07-05:00",
+      "errores": [],
+      "conforme_al_criterio": true
+    },
+    {
+      "caso": "10-turno-no-habilitado",
+      "http_esperado": 409,
+      "codigo_esperado": "TURNO_NO_HABILITADO",
+      "http_observado": 409,
+      "codigo_observado": "TURNO_NO_HABILITADO",
+      "fecha_cabecera_en_ecuador": "2026-12-04T19:19:07-05:00",
+      "errores": [],
+      "conforme_al_criterio": true
+    },
+    {
+      "caso": "11-cuerpo-excesivo",
+      "http_esperado": 413,
+      "codigo_esperado": "CUERPO_DEMASIADO_GRANDE",
+      "http_observado": 413,
+      "codigo_observado": "CUERPO_DEMASIADO_GRANDE",
+      "fecha_cabecera_en_ecuador": "2026-12-04T19:19:07-05:00",
+      "errores": [],
+      "conforme_al_criterio": true
+    }
+  ],
+  "inicio_y_repeticion_identicos": true,
+  "registros_finales": {
+    "12-inspecciones-finales.txt": {
+      "filas_observadas": [
+        "101|1"
+      ],
+      "un_registro_101_sin_registros_para_rechazos": true
+    },
+    "12-autorizaciones-finales.txt": {
+      "filas_observadas": [
+        "101|1"
+      ],
+      "un_registro_101_sin_registros_para_rechazos": true
+    }
+  },
+  "resumen": {
+    "respuestas_revisadas": 8,
+    "respuestas_conformes": 8,
+    "errores": 0
+  },
+  "errores": [],
+  "alcance": "Contraste de archivos producidos por la ejecución manual: estados, cuerpos, cabeceras y consultas finales conservadas. No ejecuta servicios, no mide rendimiento ni aprueba casos distintos de los registrados."
+}

@@ -42,3 +42,7 @@ Para evaluar R-E2-03 y R-E2-04 comprobaré que un rechazo de negocio no se reint
 Para R-E2-01 contrasté la separación de redes y la publicación exclusiva del Gateway con Compose y el inventario de puertos conservado por Arquitectura. Para R-E2-03 comparé la recuperación HTTP 201 y la repetición HTTP 200 del mismo turno: mantienen los mismos identificadores. Para R-E2-06 contrasté los diez registros de cada tabla antes y después del reinicio, conservando valores, claves y relaciones. Los resultados y sus fuentes se detallan en la sección~\ref{sec:contraste-integracion-e2}.
 
 Estas evidencias respaldan las medidas en los escenarios registrados. Las valoraciones cualitativas de probabilidad e impacto se mantienen como criterios de priorización; no se convierten en tasas de falla ni en una declaración de ausencia total de riesgo.
+
+\subsection{Comprobación manual de controles del flujo}
+
+Mi ejecución personal verificó el rechazo sin credencial, la recuperación del mismo recurso al repetir la clave, el rechazo de un turno con pago pendiente, un turno inexistente y otro no habilitado, y el límite de cuerpo. Las consultas finales conservaron una inspección y una autorización. Estos resultados respaldan los controles de entrada y los escenarios secuenciales relacionados con R-E2-01, R-E2-03 y R-E2-05. La sección~\ref{sec:resultados-manuales-e2} identifica los archivos y el alcance de cada comprobación.

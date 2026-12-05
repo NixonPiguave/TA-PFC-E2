@@ -1,0 +1,8 @@
+HTTP/1.1 201 Created
+content-type: application/json
+x-request-id: 65a9bea2-7752-4d24-82f5-3523e9a2c86f
+Date: Sat, 05 Dec 2026 00:09:46 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+

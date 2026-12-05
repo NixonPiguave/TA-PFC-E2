@@ -122,3 +122,12 @@ El registro `evidencias/calidad/2026-12-04/revision-publicada.json` conserva las
 
 El estado de estos controles es **evidencia publicada contrastada**: identifica resultados ejecutados por sus autores y revisados por Calidad. Se diferencia de una nueva ejecución personal. Las comprobaciones se aplican a los escenarios y datos guardados; la aprobación global de cada caso exige revisar todos sus subcriterios.
 
+
+## 11. Resultados de mi ejecución manual del 4 de diciembre
+
+Ejecuté personalmente los escenarios desde PowerShell, con usuario `user`, equipo `NIXON`, Docker 29.9.3 y Compose 5.7.0. El contexto original conserva la revisión Git y el proyecto de Compose. El arranque dejó cinco servicios saludables y la validación de OpenAPI terminó con código 0.
+
+Se registraron ocho respuestas: inicio con JWT 201, ausencia de JWT 401, repetición 200, pago pendiente 409, solicitud inválida 400, turno inexistente 404, turno no habilitado 409 y cuerpo excesivo 413. Los ocho cuerpos satisfacen el esquema del estado correspondiente y los códigos esperados. Inicio y repetición conservan el mismo recurso. Las consultas finales de ambas tablas completas contienen únicamente `101|1`.
+
+Los archivos originales están en `evidencias/calidad/2026-12-04/respuestas/`; `validacion-respuestas.json` conserva el contraste reproducible. El lector Python `pruebas/verificar_evidencias.py` utiliza las dependencias ya fijadas en `pruebas/requirements-calidad.txt` y no envía solicitudes. Este resultado cubre los escenarios descritos; la concurrencia, cuota global, rendimiento y permisos por rol conservan sus criterios específicos.
+
