@@ -175,3 +175,18 @@ Kevin García
 - **Persistencia:** comparé diez inspecciones y sus diez autorizaciones antes y después de reiniciar los servicios y sus bases. Los registros coincidieron.
 - **Aislamiento:** los microservicios y sus bases carecen de puertos publicados. Comprobé el rechazo de conexiones a 8081 y 8082 desde el anfitrión.
 - **Resultados:** evidencias/kevin/pruebas-2026-12-04.json.
+
+
+## 2026-12-04 — Sesión de trabajo individual — Responsable de Calidad
+Nixon Antonio Piguave Montaño
+
+- **Participación:** trabajo individual del responsable de Calidad.
+- **Qué hice:** contrasté las evidencias de integración de Desarrollo y Arquitectura con el contrato OpenAPI y documenté sus resultados. Completé las cuatro referencias nuevas de E2, para un total de doce. Ejecuté personalmente las pruebas del Gateway y las consultas finales de las bases de datos, conservé las capturas y respuestas originales e incorporé al informe mis resultados y aportes.
+- **Decisiones:** mantuve diferenciadas las pruebas ejecutadas por mis compañeros y las que realicé personalmente. Dejé la ampliación de la matriz de trazabilidad para cuando Arquitectura y Desarrollo publiquen el diseño de los servicios y las rutas correspondientes.
+- **Verificación realizada:** comprobé los cinco contenedores saludables y validé OpenAPI sin errores. Ejecuté ocho solicitudes HTTP: inicio con JWT (201), rechazo sin JWT (401), repetición con la misma clave (200), pago pendiente (409), solicitud inválida (400), turno inexistente (404), turno no habilitado (409) y cuerpo excesivo (413). Las consultas finales mostraron una inspección y una autorización para el turno 101, sin registros adicionales. Contrasté las respuestas guardadas con OpenAPI mediante el verificador de evidencias, con ocho casos conformes.
+- **Resultados:** publiqué las evidencias originales, las respuestas HTTP, las consultas finales y el verificador de archivos. Actualicé el plan, los riesgos, la prueba de concepto y el índice de evidencias. Revisé las referencias, compilé y revisé el PDF e incorporé mi aporte y mi declaración de uso de IA en sus secciones correspondientes.
+- **Problemas y resolución:** comprobé que repetir la solicitud con la misma clave conserva los identificadores sin duplicar registros y que los rechazos ensayados no agregan inspecciones ni autorizaciones. Contrasté los archivos de integración con la versión publicada para conservar los aportes del equipo.
+- **Commits publicados:**
+  - [30e3485](https://github.com/NixonPiguave/TA-PFC-E2/commit/30e3485f90b520e43bf72ccc5f1af60c35b49614) — Agrego las evidencias de integración y completo las referencias de E2
+  - [73729e3](https://github.com/NixonPiguave/TA-PFC-E2/commit/73729e303454e5281736019a470db71b403859b0) — Registro mis pruebas manuales del Gateway y verifico sus resultados
+- **Dependencias:** justificar las probabilidades cualitativas de los riesgos, completar la trazabilidad con el diseño que publique el equipo, registrar los issues de mi aporte en GitHub Projects y participar en las fotografías y el video grupal.
