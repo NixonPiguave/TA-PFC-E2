@@ -2,7 +2,7 @@
 \subsection{Riesgos de Calidad y criterios de mitigación}
 \label{sec:riesgos-calidad-e2}
 
-Como responsable de Calidad, valoro los riesgos sobre la configuración y las evidencias de la prueba de concepto disponibles el 4 de diciembre de 2026. P indica probabilidad e I indica impacto. La probabilidad expresa una estimación cualitativa del riesgo que permanece con los controles existentes. El impacto corresponde a la consecuencia si el evento llegara a ocurrir. Cada riesgo relaciona el evento, su consecuencia y las medidas de mitigación con los casos del plan de verificación.
+Como responsable de Calidad, valoro los riesgos sobre la configuración y las evidencias de la prueba de concepto disponibles el 5 de diciembre de 2026, incluyendo las respuestas originales del día anterior. P indica probabilidad e I indica impacto. La probabilidad expresa una estimación cualitativa del riesgo que permanece con los controles existentes. El impacto corresponde a la consecuencia si el evento llegara a ocurrir. Cada riesgo relaciona el evento, su consecuencia y las medidas de mitigación con los casos del plan de verificación.
 \par\end{samepage}
 
 
@@ -26,7 +26,7 @@ Uso la misma escala para los siete riesgos: \textbf{baja} cuando el escenario re
 \bottomrule
 \endfoot
 R-E2-01 & P: baja\newline I: alto & Si la ruta interna sin seguridad declarada se publica fuera de su frontera de confianza, una llamada directa podría eludir el control del Gateway. Relación: RF-03 y VC-E2-13. & Aplicar aislamiento y control de acceso interno según la configuración de despliegue; limitar la publicación de puertos y aplicar la política de servicio elegida. VC-E2-13 comprueba llamadas por las rutas autorizadas y alternativas. \\
-R-E2-02 & P: media\newline I: alto & Un JWT válido con permisos insuficientes u obsoletos podría permitir una operación impropia o producir un rechazo no documentado. Relación: RF-02.4 y RF-03. & Definir la evaluación de permisos y la actualización o invalidación efectiva tras un cambio de roles. Documentar el rechazo y comprobarlo con un token emitido antes del cambio. VC-RF02, VC-RF03 y VC-E2-05. \\
+R-E2-02 & P: media\newline I: alto & Un JWT válido con permisos insuficientes u obsoletos podría permitir una operación impropia o producir un rechazo no documentado. Relación: RF-02.4 y RF-03. & Aplicar el permiso Inspector RTV acordado para el inicio y comprobarlo antes de escribir datos. Evaluar la actualización o invalidación efectiva tras un cambio de roles, usando un token emitido antes del cambio. VC-RF02, VC-RF03 y VC-E2-05. \\
 R-E2-03 & P: baja\newline I: alto & La respuesta de autorización puede perderse después de guardar el registro. Reintentar con otra clave o sin unicidad puede duplicar autorizaciones o inspecciones. Relación: RNF-03 y RNF-04. & Conservar clave y contenido, persistir su asociación y proteger la unicidad. Probar diez repeticiones, dos solicitudes simultáneas y recuperación de una respuesta perdida: una autorización y como máximo una inspección. VC-E2-07 y VC-E2-09. \\
 R-E2-04 & P: media\newline I: alto & Esperas o reintentos sin presupuesto común pueden saturar los servicios y acumular solicitudes durante una caída. Relación: RNF-02 y llamadas críticas. & Establecer en la configuración timeout por llamada y presupuesto de la cadena, reintentos limitados para errores recuperables y política del disyuntor. No reintentar rechazos de negocio indiscriminadamente. Verificar VC-E2-08 a VC-E2-10 con la configuración efectiva. \\
 R-E2-05 & P: media\newline I: medio & Las diferencias entre contrato, respuestas y registros pueden producir interpretaciones distintas entre consumidores y proveedores y dificultar el diagnóstico. & Mantener la correspondencia entre esquema, ejemplos y respuestas reales mediante validaciones de contrato. Conservar identificador de correlación conforme a la política aprobada. VC-E2-02, VC-E2-03 y VC-E2-15. \\
@@ -62,8 +62,8 @@ El acceso directo desde el anfitrión requiere publicar o habilitar una ruta int
 \path{docker-compose.yml}; inventario de puertos en \path{evidencias/kevin/pruebas-2026-12-04.json}; sección~\ref{sec:contraste-integracion-e2}. \\
 \addlinespace
 R-E2-02\newline Media &
-La firma y vigencia del JWT controlan la autenticación. El verificador revisado comprueba emisor, audiencia, sujeto y expiración; la decisión por rol y la actualización de permisos tras un cambio no forman parte de esa comprobación. El uso de un token aún vigente después de modificar un rol constituye un desencadenante plausible al incorporar esas operaciones. &
-\path{gateway/token.mjs}; revisión del Gateway en la sección~\ref{sec:revision-gateway-e2}; criterios RF-02.4 y RF-03. \\
+El diseño acuerda Inspector RTV para iniciar una inspección. El verificador del JWT comprueba firma, emisor, audiencia, sujeto y expiración. La evaluación por rol y la actualización de permisos tras un cambio corresponden a controles adicionales del diseño. La vigencia de un token tras modificar un rol conserva un desencadenante plausible para este riesgo. &
+\path{gateway/token.mjs}; política de la sección~\ref{sec:seguridad}; contraste de la sección~\ref{sec:estado-observaciones-contrato-e2}; RF-02.4 y RF-03. \\
 \addlinespace
 R-E2-03\newline Baja &
 Una respuesta perdida puede motivar un reenvío. Ambas bases imponen unicidad por turno y clave, y las repeticiones registradas conservaron los mismos identificadores. Duplicar registros exige además eludir esas restricciones o cambiar el esquema. La valoración se limita al esquema vigente y a los escenarios secuenciales y de recuperación conservados. &
@@ -74,8 +74,8 @@ La cadena contiene dos llamadas síncronas y la caída de Turnos y Pagos produjo
 \path{gateway/server.mjs}; ADR-004; sección~\ref{sec:resiliencia}; respuesta de caída en \path{evidencias/kevin/pruebas-2026-12-04.json}. \\
 \addlinespace
 R-E2-05\newline Media &
-La validación estructural, los 33 ejemplos y las ocho respuestas propias reducen la incertidumbre en los casos contrastados. La revisión también identifica ejemplos completos de éxito y correlación de errores por precisar. Esas diferencias pueden afectar a un consumidor que dependa de lo documentado al integrar una operación o interpretar una falla. &
-\path{api/openapi.yaml}; sección~\ref{sec:revision-contrato-e2}; \path{evidencias/calidad/2026-12-04/validacion-respuestas.json}. \\
+La validación de los 39 ejemplos y el contraste de las ocho respuestas originales respaldan los casos revisados. Las seis respuestas POST de éxito tienen un ejemplo completo. La representación del rechazo por permiso, la identidad del consumidor interno y la correlación de errores conservan diferencias entre diseño, contrato y ejecución que pueden afectar a sus consumidores. &
+\path{api/openapi.yaml}; sección~\ref{sec:revision-actual-contrato-e2}; \path{evidencias/calidad/2026-12-05/contrato.json}. \\
 \addlinespace
 R-E2-06\newline Baja &
 Los volúmenes nominales conservan los datos y los controles de salud ordenan el arranque. Las diez inspecciones y autorizaciones registradas coincidieron tras reiniciar. Perder esos registros por configuración requiere usar otro volumen, eliminarlo o actuar fuera del reinicio comprobado. El ensayo cubre persistencia con volúmenes conservados; la falla física del almacenamiento constituye otro escenario. &

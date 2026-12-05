@@ -1,0 +1,131 @@
+{
+  "fecha_revision": "2026-12-05T00:47:29-05:00",
+  "revision_origen": "63aea573ed5eb18074ecbe1a9ffed4f1ab95bac1",
+  "alcance": "Revision estatica del contrato, acuerdos de permisos y codigo; contraste de respuestas originales del 4 de diciembre. No se enviaron solicitudes ni se ejecutaron servicios.",
+  "resumen_contrato": {
+    "operaciones": 4,
+    "respuestas_documentadas": 30,
+    "ejemplos_validados": 39,
+    "ejemplos_invalidos": 0,
+    "ejemplos_por_tipo": {
+      "mensaje": 33,
+      "parametro": 2,
+      "campo": 4
+    },
+    "respuestas_post_sin_ejemplo_completo": 0,
+    "respuestas_error_sin_header_correlacion": 23,
+    "observaciones_documentales": 3
+  },
+  "resumen_respuestas_conservadas": {
+    "respuestas_revisadas": 8,
+    "respuestas_conformes": 8,
+    "errores": 0
+  },
+  "pares_ejemplos": [
+    {
+      "ruta": "/api/v1/inspecciones",
+      "ejemplos_200_201_mismo_recurso": true
+    },
+    {
+      "ruta": "/inspecciones",
+      "ejemplos_200_201_mismo_recurso": true
+    },
+    {
+      "ruta": "/turnos/{id}/autorizaciones-inspeccion",
+      "ejemplos_200_201_mismo_recurso": true
+    }
+  ],
+  "observaciones": [
+    {
+      "id": "C-E2-01",
+      "estado": "diseno_acordado",
+      "detalle": "Inspector RTV y 403 previstos; el prototipo conserva validacion JWT y OpenAPI no declara 403."
+    },
+    {
+      "id": "C-E2-02",
+      "estado": "resuelta_en_version_revisada",
+      "detalle": "Seis ejemplos completos validos en las respuestas 200/201 de las tres operaciones POST; cada par conserva el recurso."
+    },
+    {
+      "id": "C-E2-03",
+      "estado": "identidad_acordada_en_diseno",
+      "detalle": "Gateway es el consumidor previsto de Inspecciones; contrato security vacio y aislamiento de red corresponden al prototipo vigente."
+    },
+    {
+      "id": "C-E2-04",
+      "estado": "contraste_por_estado_y_servicio",
+      "detalle": "23 errores no declaran X-Request-Id; los errores locales 401 y 413 conservados tampoco lo incluyen."
+    }
+  ],
+  "errores_locales_originales": [
+    {
+      "archivo": "evidencias/calidad/2026-12-04/respuestas/04-sin-jwt-cabeceras.txt",
+      "estado_http": 401,
+      "x_request_id_presente": false,
+      "sha256": "f9bd74a16378f5861124d0fd20d33622ad119a55c914df2c7ff157e5ff665105"
+    },
+    {
+      "archivo": "evidencias/calidad/2026-12-04/respuestas/11-cuerpo-excesivo-cabeceras.txt",
+      "estado_http": 413,
+      "x_request_id_presente": false,
+      "sha256": "0e0d9b42fb7ff4ebaaeb0657a6a29b0008bad55bce21d1e10681185ea5cb5c2a"
+    }
+  ],
+  "fuentes": [
+    {
+      "archivo": "api/openapi.yaml",
+      "sha256": "12a393b593c39f25c4337d3bfb17bcc430a7439d41f13b05e0420b69d2cc0796"
+    },
+    {
+      "archivo": "docs/secciones/06-seguridad.tex",
+      "sha256": "010b40cbed46e629515b74b3fd4bc6e6763b1afa0cdce318aa5ed35991dd06f6"
+    },
+    {
+      "archivo": "gateway/server.mjs",
+      "sha256": "93c531e69e9f11e11a18ba083e5ab8ca92eb668538175e8454169a054e477a6c"
+    },
+    {
+      "archivo": "gateway/token.mjs",
+      "sha256": "c7c22505123bd7c4201c914e0616f2906ca5481e85b03ac036ef3dd8f324ad1f"
+    },
+    {
+      "archivo": "docker-compose.yml",
+      "sha256": "779df1915c453d0fde0e050040a18bfa1e53a86d2080eb685ab246130ebc129a"
+    },
+    {
+      "archivo": "src/inspecciones/src/main/java/ec/rtv/e1/Inspecciones.java",
+      "sha256": "761ad66bef45c2491c129d4387908675c59f55bd3eceef78cd7f4ffdc39c6b65"
+    },
+    {
+      "archivo": "src/turnos-pagos/src/main/java/ec/rtv/e1/Autorizaciones.java",
+      "sha256": "cda8554af089e2e374fb33d915322357c511629b60550dfdc5f0706336affcab"
+    },
+    {
+      "archivo": "pruebas/verificar_contrato.py",
+      "sha256": "7bb6bb4e73f4eb4e66a91046ddbd2d8b6d628dbbf50750bc15654906f64a0c5c"
+    },
+    {
+      "archivo": "pruebas/verificar_evidencias.py",
+      "sha256": "c24c56d699ce43f86de431f777247c86e757b78b22d619ecd920f624499acb93"
+    },
+    {
+      "archivo": "evidencias/calidad/2026-12-05/contrato.json",
+      "sha256": "c49d865946ec32820a0636d5b043651eefa16caf9e4289e967de59974305d541"
+    },
+    {
+      "archivo": "evidencias/calidad/2026-12-05/validacion-respuestas.json",
+      "sha256": "8914020558c9ed1ac96ce06a0cdb1b60fae69f174f701a9aa7aad75d68a04bac"
+    }
+  ],
+  "codigo_runtime_sin_cambios_desde_ejecucion_manual": true,
+  "matriz_conservada": true,
+  "seguimiento": {
+    "issue": "https://github.com/NixonPiguave/TA-PFC-E2/issues/11",
+    "asignado_a": "NixonPiguave",
+    "estado_issue": "closed",
+    "motivo_cierre": "completed",
+    "proyecto": "https://github.com/users/NixonPiguave/projects/1",
+    "estado_en_tablero": "Done",
+    "vinculo_y_estado_verificados_en": "interfaz de GitHub"
+  }
+}

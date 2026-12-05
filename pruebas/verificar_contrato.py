@@ -168,7 +168,7 @@ def inspect_document(document):
         observations.append({
             "id": "C-E2-01", "tipo": "coherencia_con_el_plan", "prioridad": "alta",
             "detalle": "La ruta pública no declara 403; VC-E2-05 contempla el rechazo de un JWT válido con rol insuficiente.",
-            "ruta": "/api/v1/inspecciones", "pendiente": "Acordar y documentar la respuesta por falta de permiso.",
+            "ruta": "/api/v1/inspecciones", "pendiente": "Contrastar la respuesta por falta de permiso con la politica de seguridad y reflejar su estado en el contrato.",
         })
     if missing_success_examples:
         observations.append({
@@ -182,14 +182,14 @@ def inspect_document(document):
         observations.append({
             "id": "C-E2-03", "tipo": "decision_de_frontera", "prioridad": "alta",
             "detalle": "La operación interna de Inspecciones declara security: []; debe contrastarse con el aislamiento de red y VC-E2-13.",
-            "pendiente": "Confirmar la política de acceso interno y probar que no pueda eludirse el Gateway; no se ha demostrado una vulnerabilidad en ejecución.",
+            "pendiente": "Contrastar la identidad del consumidor y el aislamiento con la politica de acceso interno; probar llamadas permitidas y alternativas sin asumir una vulnerabilidad demostrada.",
         })
     if missing_error_correlation:
         observations.append({
             "id": "C-E2-04", "tipo": "observabilidad", "prioridad": "media",
             "detalle": "Las respuestas de error no documentan X-Request-Id, aunque las respuestas de éxito lo declaran.",
             "casos": missing_error_correlation,
-            "pendiente": "Acordar y reflejar la correlación en errores; su ausencia real aún no está comprobada.",
+            "pendiente": "Contrastar por respuesta y servicio el origen y la propagacion del identificador; distinguir la ausencia en el contrato del resultado de ejecucion.",
         })
 
     invalid_examples = sum(bool(example["errores"]) for example in examples)

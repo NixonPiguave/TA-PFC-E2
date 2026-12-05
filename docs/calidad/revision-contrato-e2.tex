@@ -12,7 +12,7 @@ Utilicé \texttt{openapi-spec-validator} 0.7.2, \texttt{openapi-schema-validator
 
 La revisión sigue la distinción entre conformidad de especificaciones, pruebas de interfaces y evaluación del sistema descrita por Ponce \emph{et al.}~\cite{ponce2025testing}. Su alcance es estático: comprueba el contrato y los datos documentados. El comportamiento de los servicios se evalúa mediante los ensayos del plan de verificación.
 
-\subsection{Resultados de la revisión estática}
+\subsection{Resultados de la revisión estática del 2 de diciembre}
 
 \noindent\begin{tabularx}{\textwidth}{@{}Xr@{}}
 \toprule
@@ -69,3 +69,58 @@ Las instrucciones generales de instalación y ejecución están en README. El co
 El verificador escribe \texttt{contrato.json}. Devuelve 1 si detecta errores de estructura, ejemplos inválidos o imposibilidad de revisión. Sin esos errores devuelve 0 y conserva las observaciones documentales en el registro; con \texttt{--estricto}, devuelve 2 cuando las identifica. Los códigos distinguen los errores formales de los criterios de revisión documental.
 
 VC-E2-02 cuenta con evidencia de la comprobación estructural y de los ejemplos explícitos. La revisión realizada no incluyó ejecución de servicios, JWT real, concurrencia, caída de servicios ni persistencia. Estos ensayos se describen en el plan. Las estrategias de contrato e integración utilizan verificaciones complementarias, como señala la revisión de Miao, Shaafi y Song~\cite{miao2025generation}.
+
+
+\subsection{Actualización de la revisión del 5 de diciembre}
+\label{sec:revision-actual-contrato-e2}
+
+Como responsable de Calidad, contrasté el 5 de diciembre el contrato y la política de permisos publicados por el equipo. La revisión toma como base la versión \href{https://github.com/NixonPiguave/TA-PFC-E2/commit/63aea573ed5eb18074ecbe1a9ffed4f1ab95bac1}{63aea57} y conserva los registros anteriores con sus fechas. Los cambios incorporan ejemplos completos de éxito y el acuerdo entre Arquitectura y Desarrollo sobre el rol \textbf{Inspector RTV}, la identidad del Gateway ante Inspecciones y la identidad de Inspecciones ante Turnos y Pagos.
+
+\noindent\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\toprule
+\textbf{Comprobación sobre la versión actual} & \textbf{Resultado} \\
+\midrule
+Operaciones HTTP / respuestas documentadas & 4 / 30 \\
+Referencias locales resueltas & 36 \\
+Errores de estructura OpenAPI & 0 \\
+Ejemplos explícitos válidos / inválidos & 39 / 0 \\
+Respuestas POST 200 y 201 con ejemplo completo & 6 de 6 \\
+Observaciones documentales del contrato & 3 \\
+Respuestas originales contrastadas con el contrato actual & 8 de 8 \\
+\bottomrule
+\end{tabularx}
+
+Los 39 ejemplos comprenden 33 mensajes, dos parámetros y cuatro campos. En cada una de las tres operaciones POST, los ejemplos 200 y 201 conservan los mismos identificadores y valores del recurso. El lector de evidencias volvió a contrastar los ocho archivos de respuesta y sus consultas finales del 4 de diciembre: satisfacen los esquemas y criterios registrados. Esta comprobación reutiliza los archivos originales; la fecha de la nueva revisión identifica el análisis de esos archivos.
+
+\subsection{Contraste de permisos y tratamiento de las observaciones}
+\label{sec:estado-observaciones-contrato-e2}
+
+La política de la sección~\ref{sec:seguridad} exige el rol Inspector RTV para iniciar una inspección y propone HTTP 403 para una identidad autenticada sin permiso. El Gateway publicado comprueba firma y vigencia del JWT; la emisión de demostración contiene emisor, audiencia, sujeto y expiración. La evaluación por rol y la identidad del Gateway ante Inspecciones se describen como controles del diseño. Para Turnos y Pagos, el código contrasta la credencial Bearer de servicio antes de evaluar el turno y escribir la autorización.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\caption{Contraste actualizado de las observaciones de Calidad}\label{tab:estado-observaciones-e2}\\
+\toprule
+\textbf{ID} & \textbf{Resultado del contraste} & \textbf{Criterio técnico de aceptación} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Resultado del contraste} & \textbf{Criterio técnico de aceptación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C-E2-01 & El diseño acuerda Inspector RTV y distingue HTTP 401 de HTTP 403. OpenAPI describe el prototipo con rechazo 401; el 403 se mantiene como respuesta del diseño. & VC-E2-05 separa la autenticación de la autorización. El control por rol se acepta al comprobar el permiso correcto, el rechazo controlado sin permiso y la ausencia de efectos de negocio. \\
+\addlinespace
+C-E2-02 & Conforme en la versión revisada: las seis respuestas POST de éxito tienen un ejemplo completo y válido. La observación de ejemplos queda resuelta. & Cada cuerpo satisface el esquema de su operación. Los pares 200/201 representan el mismo recurso y sus identificadores coinciden. \\
+\addlinespace
+C-E2-03 & El diseño identifica al Gateway como consumidor interno de Inspecciones. El contrato vigente declara \texttt{security: []} en esa operación y Compose mantiene su aislamiento de red. & VC-E2-12 y VC-E2-13 distinguen identidad del consumidor, credencial de servicio y aislamiento. La aceptación del control de identidad comprende llamadas permitidas y alternativas sin escrituras indebidas. \\
+\addlinespace
+C-E2-04 & Las respuestas de éxito declaran \texttt{X-Request-Id}. Veintitrés respuestas de error del contrato no lo declaran. El Gateway copia el identificador de Inspecciones; sus errores locales generan el cuerpo con \texttt{codigo}. & VC-E2-15 contrasta el origen y la propagación del identificador con la política del Gateway. El esquema y las respuestas reales se revisan por estado y por servicio. \\
+\end{xltabular}
+\endgroup
+
+Los resultados actuales se conservan en \path{evidencias/calidad/2026-12-05/contrato.json}, \path{validacion-respuestas.json} y \path{revision-calidad.json}, dentro de la misma carpeta fechada. El último archivo registra las fuentes, sus huellas y la relación entre acuerdos, contrato y código. Los criterios de permisos por rol utilizan la identidad acordada y se evalúan de forma independiente de los rechazos de autenticación ya registrados.

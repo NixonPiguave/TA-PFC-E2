@@ -31,7 +31,7 @@ VC-E2-01 & Contenedores. & Desde una copia limpia, ejecutar los pasos del README
 VC-E2-02 & OpenAPI. & Validar \path{api/openapi.yaml}, registrando herramienta, versión, comando y salida sin errores. Revisar además parámetros, ejemplos, respuestas, seguridad y reglas de diseño; la sintaxis válida no prueba la corrección semántica. \\
 VC-E2-03 & RF-01 y RF-03. & Obtener JWT por el mecanismo acordado y llamar al endpoint de la prueba a través del Gateway con un turno nuevo, habilitado y pagado. Contrastar respuesta y registros vinculados con el contrato. \\
 VC-E2-04 & RF-03. & Llamar sin token con datos independientes: rechazo 401 documentado, sin nueva autorización ni inspección y sin detalles internos. \\
-VC-E2-05 & RF-01, RF-03 y RNF-06. & Probar JWT alterado, vencido, con emisor o audiencia distintos y sujeto inválido; contrastar 401. La emisión actual fija 300 s de vigencia. Evaluar por separado el rol insuficiente con JWT válido, el código de rechazo por permisos y la ausencia de efectos de negocio. \\
+VC-E2-05 & RF-01, RF-03 y RNF-06. & Probar JWT alterado, vencido, con emisor o audiencia distintos y sujeto inválido; contrastar 401. La emisión actual fija 300 s de vigencia. Evaluar por separado el rol Inspector RTV y un rol insuficiente con JWT válido, el 403 previsto en el diseño y la ausencia de efectos de negocio. Registrar la comprobación por rol al implementar ese control. \\
 VC-E2-06 & RNF-03. & Probar tres turnos inexistentes, tres con pago pendiente y tres no habilitados: nueve rechazos sin creación de autorización válida ni inspección. Añadir un control elegible que funcione. \\
 VC-E2-07 & RNF-04. & Tras crear una operación, repetirla diez veces con la misma clave. Conservar identificadores y un solo registro por servicio. En otro turno, dos solicitudes simultáneas con claves distintas no deben producir duplicados. \\
 VC-E2-08 & RNF-02. & Detener el proveedor y, en otro caso, demorar su respuesta más que el timeout efectivo. Comprobar error controlado y ninguna inspección confirmada sin autorización. Registrar tiempos configurados y observados. \\
@@ -76,3 +76,10 @@ La sección~\ref{sec:contraste-integracion-e2} relaciona los resultados publicad
 \subsection{Resultados de mi ejecución manual}
 
 La sección~\ref{sec:resultados-manuales-e2} documenta el arranque saludable, la validación del contrato y ocho solicitudes HTTP. La ejecución respalda el inicio autenticado y el rechazo sin JWT; comprende los tres tipos de rechazo por elegibilidad y un rechazo de entrada, la repetición secuencial y el exceso de cuerpo. Las consultas finales conservan una sola inspección y una sola autorización. Estos resultados se asocian a sus subescenarios y no sustituyen los ensayos de concurrencia, cuota, rendimiento o permisos por rol del plan.
+
+
+\subsection{Actualización del contrato y de los criterios de permisos}
+
+La revisión del 5 de diciembre se presenta en la sección~\ref{sec:revision-actual-contrato-e2}: cuatro operaciones, 39 ejemplos válidos y seis respuestas POST de éxito con ejemplo completo. C-E2-02 queda resuelta en la versión revisada. Las ocho respuestas originales del 4 de diciembre vuelven a satisfacer los esquemas actuales.
+
+Para VC-E2-05, el criterio de autorización utiliza el rol Inspector RTV acordado y HTTP 403 como rechazo de diseño para una identidad autenticada sin permiso. VC-E2-12 y VC-E2-13 contrastan que Inspecciones admita al Gateway y que Turnos y Pagos admita a Inspecciones. La evaluación se vincula con la implementación efectiva de cada control; los resultados de autenticación, el aislamiento y la comprobación por rol conservan registros diferenciados.
