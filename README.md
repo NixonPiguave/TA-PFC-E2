@@ -29,10 +29,12 @@ docs/
   informe.tex         Archivo principal del informe
   informe.pdf         Informe compilado
   referencias.bib     Fuentes bibliográficas
+  secciones/          Secciones de la Entrega 2, una por responsable
+    e1/               Contenido de la Entrega 1 (Parte I del documento acumulativo)
   calidad/            Trazabilidad y verificación
   adr/                Decisiones de arquitectura
   diagramas/          Diagramas y archivos editables
-  figuras/            Figuras del documento
+  figuras/            Figuras del documento (e1/ y evidencias/)
 evidencias/           Fotografías, capturas y registros de ejecución
 ```
 
@@ -40,8 +42,7 @@ Los archivos `.gitkeep` permiten conservar en Git las carpetas que todavía no c
 
 ## Compilar el informe
 
-Se necesita una distribución LaTeX, como MiKTeX o TeX Live, con pdfLaTeX, Biber y los paquetes del preámbulo: inputenc, fontenc, babel con español, lmodern, microtype, geometry, setspace, fancyhdr, array, booktabs, xltabular, hyperref, url, csquotes y biblatex con estilo IEEE.
-
+Se necesita una distribución LaTeX, como MiKTeX o TeX Live, con pdfLaTeX, Biber y los paquetes del preámbulo: inputenc, fontenc, babel con español, lmodern, microtype, geometry, setspace, fancyhdr, array, booktabs, xltabular, tabularx, multirow, float, caption, enumitem, tocloft, xcolor, listings, graphicx, hyperref, url, csquotes y biblatex con estilo IEEE. MiKTeX instala automáticamente los paquetes que falten durante la primera compilación.
 Desde la raíz del repositorio:
 
 ```powershell
@@ -50,7 +51,10 @@ pdflatex -interaction=nonstopmode -halt-on-error informe.tex
 biber informe
 pdflatex -interaction=nonstopmode -halt-on-error informe.tex
 pdflatex -interaction=nonstopmode -halt-on-error informe.tex
+pdflatex -interaction=nonstopmode -halt-on-error informe.tex
 ```
+
+El documento es extenso, por lo que se ejecuta una pasada adicional de pdfLaTeX para que el índice y las referencias cruzadas queden resueltos.
 
 El resultado es `docs/informe.pdf`. Deben conservarse `docs/referencias.bib` y los archivos incluidos mediante `\input`, en particular `docs/calidad/matriz-trazabilidad-e2.tex`. Los auxiliares de compilación están excluidos mediante `.gitignore`.
 
