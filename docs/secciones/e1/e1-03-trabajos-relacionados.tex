@@ -1,7 +1,7 @@
-% Contenido de la Entrega 1 (TA-PFC-E1), integrado sin cambios de redacción.
+% Contenido de la Entrega 1 (TA-PFC-E1). Corregido en E2 según la retroalimentación del docente (ver registro de cambios).
 % Fuente: https://github.com/NixonPiguave/TA-PFC-E1-PFC-Entrega-1 — docs/informe.tex
 	\section{Trabajos relacionados}
-	Se revisaron cuatro artículos que abordan los problemas técnicos centrales del proyecto: la migración de un sistema monolítico a microservicios, la conveniencia real de esa migración, la consistencia de los datos entre servicios y la elección del mecanismo de comunicación.\\
+	Se revisaron cuatro artículos que abordan los problemas técnicos centrales del proyecto: la migración de un sistema monolítico a microservicios, la conveniencia real de esa migración, la consistencia de los datos entre servicios y la elección del mecanismo de comunicación. En la Entrega 2 se agregó un quinto trabajo, que describe un sistema real de revisión técnica vehicular, a partir de la observación del docente.\\
 	
 	Ayas, Leitner y Hebig~\cite{ayas2023migration} estudian cómo las organizaciones migran hacia microservicios mediante un análisis cualitativo de 19 entrevistas y 215 discusiones de StackOverflow. Su resultado es una teoría con dos modos de cambio, 14 actividades y 53 resultados de solución, y muestra que gran parte de la migración técnica consiste en preparar artefactos de soporte y en cambiar la forma de desarrollar el software. De este trabajo el proyecto toma la idea de migrar por iteraciones y de preparar desde E1 la infraestructura de soporte (repositorio, contenedores y comunicación entre servicios) antes de trasladar la lógica de negocio del sistema RTV anterior. La diferencia es que aquel estudio describe el proceso en organizaciones, mientras que este proyecto aplica la migración a un sistema concreto con dos servicios.
 	\\
@@ -12,6 +12,9 @@
 	\\
 	
 	Maharjan, Chy, Arju y Cerny~\cite{maharjan2023benchmarking} comparan la latencia y el rendimiento de Redis, ActiveMQ Artemis, RabbitMQ y Apache Kafka con la herramienta OpenMessaging Benchmark. Kafka obtiene el mayor rendimiento, mientras que RabbitMQ mantiene una latencia constante en todas las cargas probadas. Estos resultados permiten examinar la mensajería como alternativa de comunicación en ADR-002. Para el flujo de autorización de inicio, ADR-002 propone REST síncrono; el artículo se conserva como antecedente de una alternativa no seleccionada, sin atribuir sus mediciones a REST. La diferencia es que el estudio mide intermediarios de mensajería de forma aislada, con un productor y un consumidor, mientras el prototipo necesita obtener una autorización antes de iniciar la inspección.
+
+	% Agregado en E2 por la observación del docente: incluir sistemas que resuelvan un problema similar al de una RTV.
+	Tapak, Kocur, Rabek y Matej~\cite{tapak2023periodical} describen una aplicación móvil para Android que se usa en todas las estaciones de revisión técnica de Eslovaquia. La aplicación funciona como cliente de un servidor nacional de revisión técnica mediante una API REST, con autenticación de usuarios y comunicación cifrada, y envía al servidor fotografías del odómetro y del VIN con su ubicación, las lecturas OBD del vehículo y los resultados de la prueba de frenado medida con el acelerómetro del teléfono. Con estos datos se comprueba que el vehículo revisado es el registrado y que la prueba se realizó en la estación. Los autores reportan los resultados de 2020 y 2021, con más de 1,5 millones de revisiones registradas en 2021.
 	
 	\begin{xltabular}{\textwidth}{L{3cm}XX}
 		\caption{Comparación con trabajos relacionados}\label{e1:tab:relacionados}\\
@@ -29,4 +32,5 @@
 		Blinowski \emph{et al.}~\cite{blinowski2022monolithic} & Método de medición del rendimiento y advertencia de que distribuir no mejora el rendimiento por sí solo. & Compara rendimiento; el proyecto justifica la distribución por tolerancia a fallos e independencia de despliegue. \\
 		Daraghmi \emph{et al.}~\cite{daraghmi2022saga} & Patrón saga y su problema de aislamiento para la secuencia turno, pago y revisión. & Propone una mejora de saga; el prototipo toma la regla de consistencia y utiliza REST síncrono e idempotencia. \\
 		Maharjan \emph{et al.}~\cite{maharjan2023benchmarking} & Comparación de latencia y rendimiento de la mensajería como alternativa considerada en ADR-002. & Mide intermediarios aislados; el prototipo propone REST síncrono para la autorización de inicio. \\
+		Tapak \emph{et al.}~\cite{tapak2023periodical} & Sistema real de revisión técnica con clientes en cada estación conectados a un servidor central por REST autenticado, y registro de evidencias que comprueban la identidad del vehículo. & Se centra en la recolección de datos de la inspección; el proyecto separa la inspección de los turnos y pagos en dos servicios con bases propias. \\
 	\end{xltabular}
