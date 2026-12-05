@@ -31,11 +31,6 @@ paths:
         content:
           application/json:
             schema: {$ref: '#/components/schemas/Inicio'}
-            example:
-              turnoId: 101
-              autorizacionId: "a2c049d7-e752-4725-b23a-209578a8d590"
-              inspeccionId: "53247794-17ef-47c4-ae52-fd834f9c4175"
-              estado: INICIADA
             example: {turnoId: 101}
       responses:
         '200':
@@ -46,6 +41,11 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Inspeccion'}
+              example:
+                turnoId: 101
+                inspeccionId: "53247794-17ef-47c4-ae52-fd834f9c4175"
+                autorizacionId: "a2c049d7-e752-4725-b23a-209578a8d590"
+                estado: INICIADA
         '201':
           description: Recurso creado
           headers:
@@ -54,6 +54,11 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Inspeccion'}
+              example:
+                turnoId: 101
+                inspeccionId: "53247794-17ef-47c4-ae52-fd834f9c4175"
+                autorizacionId: "a2c049d7-e752-4725-b23a-209578a8d590"
+                estado: INICIADA
         '400':
           description: SOLICITUD_INVALIDA
           content:
@@ -137,6 +142,11 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Inspeccion'}
+              example:
+                turnoId: 101
+                inspeccionId: "53247794-17ef-47c4-ae52-fd834f9c4175"
+                autorizacionId: "a2c049d7-e752-4725-b23a-209578a8d590"
+                estado: INICIADA
         '201':
           description: Recurso creado
           headers:
@@ -145,6 +155,11 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Inspeccion'}
+              example:
+                turnoId: 101
+                inspeccionId: "53247794-17ef-47c4-ae52-fd834f9c4175"
+                autorizacionId: "a2c049d7-e752-4725-b23a-209578a8d590"
+                estado: INICIADA
         '400':
           description: SOLICITUD_INVALIDA
           content:
@@ -208,9 +223,7 @@ paths:
         content:
           application/json:
             schema: {type: object}
-            example:
-              turnoId: 101
-              autorizacionId: "a2c049d7-e752-4725-b23a-209578a8d590"
+            example: {}
       responses:
         '200':
           description: Recurso persistido devuelto al repetir la clave
@@ -220,6 +233,9 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Autorizacion'}
+              example:
+                turnoId: 101
+                autorizacionId: "a2c049d7-e752-4725-b23a-209578a8d590"
         '201':
           description: Recurso creado
           headers:
@@ -228,6 +244,9 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Autorizacion'}
+              example:
+                turnoId: 101
+                autorizacionId: "a2c049d7-e752-4725-b23a-209578a8d590"
         '400':
           description: SOLICITUD_INVALIDA
           content:
