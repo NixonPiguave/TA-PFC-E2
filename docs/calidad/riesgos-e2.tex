@@ -2,8 +2,12 @@
 \subsection{Riesgos de Calidad y criterios de mitigación}
 \label{sec:riesgos-calidad-e2}
 
-Como responsable de Calidad, actualizo los riesgos a partir del C4, el diseño publicado y el contrato provisional de la prueba. P indica probabilidad e I indica impacto. Ambos son valoraciones cualitativas propuestas para priorizar la revisión; no son tasas medidas de ocurrencia. Cada riesgo relaciona un evento potencial, su consecuencia y las medidas de mitigación con los casos del plan de verificación.
+Como responsable de Calidad, valoro los riesgos sobre la configuración y las evidencias de la prueba de concepto disponibles el 4 de diciembre de 2026. P indica probabilidad e I indica impacto. La probabilidad expresa una estimación cualitativa del riesgo que permanece con los controles existentes. El impacto corresponde a la consecuencia si el evento llegara a ocurrir. Cada riesgo relaciona el evento, su consecuencia y las medidas de mitigación con los casos del plan de verificación.
 \par\end{samepage}
+
+
+\paragraph{Criterio para asignar la probabilidad.}
+Uso la misma escala para los siete riesgos: \textbf{baja} cuando el escenario revisado tiene una barrera concreta y el fallo requiere además modificarla, eludirla o actuar fuera de las condiciones comprobadas; \textbf{media} cuando existe un desencadenante plausible en el flujo y los controles cubren solo parte del escenario; \textbf{alta} cuando la exposición permite que el efecto adverso aparezca en el uso previsto sin una barrera efectiva. La justificación considera el desencadenante, los controles y su alcance. Una ejecución satisfactoria respalda el control ensayado; la escala no representa porcentajes ni frecuencias observadas en producción.
 
 \begingroup
 \small
@@ -21,13 +25,65 @@ Como responsable de Calidad, actualizo los riesgos a partir del C4, el diseño p
 \endhead
 \bottomrule
 \endfoot
-R-E2-01 & P: media\newline I: alto & Si la ruta interna sin seguridad declarada se publica fuera de su frontera de confianza, una llamada directa podría eludir el control del Gateway. Relación: RF-03 y VC-E2-13. & Aplicar aislamiento y control de acceso interno según la configuración de despliegue; limitar la publicación de puertos y aplicar la política de servicio elegida. VC-E2-13 comprueba llamadas por las rutas autorizadas y alternativas. \\
+R-E2-01 & P: baja\newline I: alto & Si la ruta interna sin seguridad declarada se publica fuera de su frontera de confianza, una llamada directa podría eludir el control del Gateway. Relación: RF-03 y VC-E2-13. & Aplicar aislamiento y control de acceso interno según la configuración de despliegue; limitar la publicación de puertos y aplicar la política de servicio elegida. VC-E2-13 comprueba llamadas por las rutas autorizadas y alternativas. \\
 R-E2-02 & P: media\newline I: alto & Un JWT válido con permisos insuficientes u obsoletos podría permitir una operación impropia o producir un rechazo no documentado. Relación: RF-02.4 y RF-03. & Definir la evaluación de permisos y la actualización o invalidación efectiva tras un cambio de roles. Documentar el rechazo y comprobarlo con un token emitido antes del cambio. VC-RF02, VC-RF03 y VC-E2-05. \\
-R-E2-03 & P: media\newline I: alto & La respuesta de autorización puede perderse después de guardar el registro. Reintentar con otra clave o sin unicidad puede duplicar autorizaciones o inspecciones. Relación: RNF-03 y RNF-04. & Conservar clave y contenido, persistir su asociación y proteger la unicidad. Probar diez repeticiones, dos solicitudes simultáneas y recuperación de una respuesta perdida: una autorización y como máximo una inspección. VC-E2-07 y VC-E2-09. \\
+R-E2-03 & P: baja\newline I: alto & La respuesta de autorización puede perderse después de guardar el registro. Reintentar con otra clave o sin unicidad puede duplicar autorizaciones o inspecciones. Relación: RNF-03 y RNF-04. & Conservar clave y contenido, persistir su asociación y proteger la unicidad. Probar diez repeticiones, dos solicitudes simultáneas y recuperación de una respuesta perdida: una autorización y como máximo una inspección. VC-E2-07 y VC-E2-09. \\
 R-E2-04 & P: media\newline I: alto & Esperas o reintentos sin presupuesto común pueden saturar los servicios y acumular solicitudes durante una caída. Relación: RNF-02 y llamadas críticas. & Establecer en la configuración timeout por llamada y presupuesto de la cadena, reintentos limitados para errores recuperables y política del disyuntor. No reintentar rechazos de negocio indiscriminadamente. Verificar VC-E2-08 a VC-E2-10 con la configuración efectiva. \\
 R-E2-05 & P: media\newline I: medio & Las diferencias entre contrato, respuestas y registros pueden producir interpretaciones distintas entre consumidores y proveedores y dificultar el diagnóstico. & Mantener la correspondencia entre esquema, ejemplos y respuestas reales mediante validaciones de contrato. Conservar identificador de correlación conforme a la política aprobada. VC-E2-02, VC-E2-03 y VC-E2-15. \\
-R-E2-06 & P: media\newline I: alto & Un volumen incorrecto o un arranque sin dependencias disponibles puede perder datos confirmados o producir fallos intermitentes. Relación: RNF-05 y contenerización. & Configurar volúmenes por base, healthchecks y tratamiento de la disponibilidad inicial. Inventariar diez inspecciones y autorizaciones y comparar identificadores y estados después de reinicios con volúmenes conservados. VC-E2-01 y VC-E2-11. \\
+R-E2-06 & P: baja\newline I: alto & Un volumen incorrecto o un arranque sin dependencias disponibles puede perder datos confirmados o producir fallos intermitentes. Relación: RNF-05 y contenerización. & Configurar volúmenes por base, healthchecks y tratamiento de la disponibilidad inicial. Inventariar diez inspecciones y autorizaciones y comparar identificadores y estados después de reinicios con volúmenes conservados. VC-E2-01 y VC-E2-11. \\
 R-E2-07 & P: media\newline I: alto & Publicar contraseñas o tokens en archivos, imágenes de contenedor, registros o capturas puede permitir accesos no autorizados. Relación: RNF-06 y seguridad. & Mantener secretos fuera del código y de los archivos públicos, usar configuración local excluida y ejemplos sin valores reales. Revisar contexto de construcción y evidencias; verificar rechazos sin credenciales y con credenciales inválidas. VC-E2-12 y VC-E2-17. \\
+\end{xltabular}
+\endgroup
+
+
+\subsection{Fundamento de la probabilidad por riesgo}
+\label{sec:fundamento-probabilidad-e2}
+
+La Tabla~\ref{tab:fundamento-probabilidad-e2} fundamenta cada valor de P en el estado revisado del prototipo. Las restricciones de unicidad, el aislamiento y los volúmenes se consideran junto con sus evidencias. La valoración se revisará si cambian las rutas, los permisos, los esquemas o el despliegue.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4cm}@{}}
+\caption{Fundamento de la probabilidad cualitativa de los riesgos}\label{tab:fundamento-probabilidad-e2}\\
+\toprule
+\textbf{Riesgo / P} & \textbf{Desencadenante, controles y razón de la valoración} & \textbf{Fuente del contraste} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Riesgo / P} & \textbf{Desencadenante, controles y razón de la valoración} & \textbf{Fuente del contraste} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R-E2-01\newline Baja &
+El acceso directo desde el anfitrión requiere publicar o habilitar una ruta interna. Compose publica únicamente el Gateway y separa las redes; Arquitectura registró el rechazo de conexiones a 8081 y 8082. Por ello, el escenario exige cambiar o eludir el aislamiento comprobado. El acceso desde un contenedor de la red interna requiere una valoración específica de esa frontera. &
+\path{docker-compose.yml}; inventario de puertos en \path{evidencias/kevin/pruebas-2026-12-04.json}; sección~\ref{sec:contraste-integracion-e2}. \\
+\addlinespace
+R-E2-02\newline Media &
+La firma y vigencia del JWT controlan la autenticación. El verificador revisado comprueba emisor, audiencia, sujeto y expiración; la decisión por rol y la actualización de permisos tras un cambio no forman parte de esa comprobación. El uso de un token aún vigente después de modificar un rol constituye un desencadenante plausible al incorporar esas operaciones. &
+\path{gateway/token.mjs}; revisión del Gateway en la sección~\ref{sec:revision-gateway-e2}; criterios RF-02.4 y RF-03. \\
+\addlinespace
+R-E2-03\newline Baja &
+Una respuesta perdida puede motivar un reenvío. Ambas bases imponen unicidad por turno y clave, y las repeticiones registradas conservaron los mismos identificadores. Duplicar registros exige además eludir esas restricciones o cambiar el esquema. La valoración se limita al esquema vigente y a los escenarios secuenciales y de recuperación conservados. &
+\path{src/inspecciones/src/main/resources/schema.sql}; \path{src/turnos-pagos/src/main/resources/schema.sql}; secciones~\ref{sec:contraste-integracion-e2} y~\ref{sec:resultados-manuales-e2}. \\
+\addlinespace
+R-E2-04\newline Media &
+La cadena contiene dos llamadas síncronas y la caída de Turnos y Pagos produjo HTTP 504. Los plazos de 5 y 3 segundos limitan cada espera y el Gateway envía una vez por solicitud. Varias solicitudes concurrentes durante la caída todavía pueden acumular trabajo; la prueba registrada no mide saturación ni actuación de un disyuntor. &
+\path{gateway/server.mjs}; ADR-004; sección~\ref{sec:resiliencia}; respuesta de caída en \path{evidencias/kevin/pruebas-2026-12-04.json}. \\
+\addlinespace
+R-E2-05\newline Media &
+La validación estructural, los 33 ejemplos y las ocho respuestas propias reducen la incertidumbre en los casos contrastados. La revisión también identifica ejemplos completos de éxito y correlación de errores por precisar. Esas diferencias pueden afectar a un consumidor que dependa de lo documentado al integrar una operación o interpretar una falla. &
+\path{api/openapi.yaml}; sección~\ref{sec:revision-contrato-e2}; \path{evidencias/calidad/2026-12-04/validacion-respuestas.json}. \\
+\addlinespace
+R-E2-06\newline Baja &
+Los volúmenes nominales conservan los datos y los controles de salud ordenan el arranque. Las diez inspecciones y autorizaciones registradas coincidieron tras reiniciar. Perder esos registros por configuración requiere usar otro volumen, eliminarlo o actuar fuera del reinicio comprobado. El ensayo cubre persistencia con volúmenes conservados; la falla física del almacenamiento constituye otro escenario. &
+\path{docker-compose.yml}; contraste de los registros antes y después del reinicio en la sección~\ref{sec:contraste-integracion-e2}. \\
+\addlinespace
+R-E2-07\newline Media &
+La configuración obtiene los secretos del entorno y excluye \path{.env} del seguimiento. Los tres Dockerfiles no copian ese archivo. El registro de comandos, las capturas y la edición de archivos siguen siendo vías plausibles de publicación accidental, porque excluir un archivo no impide copiar su contenido a otro artefacto. &
+\path{.gitignore}, \path{.dockerignore}, \path{.env.example}, los tres Dockerfiles y las capturas originales indexadas en la sección~\ref{sec:resultados-manuales-e2}. \\
 \end{xltabular}
 \endgroup
 
@@ -35,7 +91,7 @@ R-E2-07 & P: media\newline I: alto & Publicar contraseñas o tokens en archivos,
 
 Las dos llamadas críticas son Gateway a Inspecciones e Inspecciones a Turnos y Pagos. En el Gateway revisado, el plazo saliente es de 5 s y la rama de reenvío realiza un único intento, sin reintento automático. El plazo empieza después de leer el cuerpo entrante. ADR-004 relaciona este tramo con la recuperación mediante la misma clave de idempotencia. La comprobación del segundo tramo y de los mecanismos de recuperación utiliza su configuración efectiva y los casos VC-E2-08 a VC-E2-10.
 
-Para evaluar R-E2-03 y R-E2-04 comprobaré que un rechazo de negocio no se reintente como una falla transitoria, que una autorización incierta se recupere con la misma clave y que no se confirme el inicio sin autorización. Registraré respuesta visible para el usuario, duración, intentos y estado de los datos. Los ensayos de caída, demora y reinicio se ejecutarán cuando la prueba de concepto esté disponible.
+La evaluación de R-E2-03 y R-E2-04 considera la respuesta visible para el usuario, los intentos y el estado de los datos. El registro de Arquitectura documenta el error durante la caída de Turnos y Pagos, la recuperación con la misma clave y la conservación de los registros tras el reinicio. El contraste de estas evidencias se detalla en la sección~\ref{sec:contraste-integracion-e2}; la ejecución personal de los casos secuenciales se presenta en la sección~\ref{sec:resultados-manuales-e2}.
 
 \subsection{Contraste de mitigaciones con evidencias de integración}
 
