@@ -2,6 +2,45 @@
 \section{Evidencias de autoría}
 \label{sec:evidencias}
 
-% Escribir aqui el contenido de esta seccion.
+Esta sección reúne las evidencias que muestran que el trabajo de la Entrega 2 fue realizado por el equipo: las fotografías de la sesión de diseño y las cuatro capturas de ejecución exigidas por el enunciado. Los archivos originales se conservan en la carpeta \path{evidencias/} del repositorio; en el informe se incluyen copias en \path{docs/figuras/evidencias/} para que el PDF pueda compilarse sin depender de rutas externas a \path{docs/}.
+
+\subsection{Sesiones de diseño}
+\label{subsec:sesiones-diseno}
+
+% COMPLETAR con las dos fotografías de la sesión (integrantes y fecha visibles;
+% una con el bosquejo a mano de los servicios o de las rutas del Gateway).
+
+\subsection{Capturas de ejecución}
+\label{subsec:capturas-ejecucion}
+
+Las cuatro capturas fueron tomadas por Diego Giraldo el 4 de diciembre de 2026 en su equipo. En cada una se ven el usuario y la máquina (\texttt{diego@DIEGO}) y la fecha y hora del sistema en el prompt de PowerShell. La revisión de su contenido frente al contrato se presenta en la Sección~\ref{sec:indice-evidencias-e2}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/evidencias/01-compose-salud.jpeg}
+\caption{Arranque con \texttt{docker compose up}: el Gateway, los dos servicios y sus dos bases de datos en estado \emph{healthy}.}
+\label{fig:captura-compose}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/evidencias/02-openapi-valido.jpeg}
+\caption{Validación de \texttt{api/openapi.yaml} con Redocly CLI 1.34.5, sin errores.}
+\label{fig:captura-openapi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/evidencias/03-inicio-con-jwt.jpeg}
+\caption{Llamada a \texttt{POST /api/v1/inspecciones} a través del Gateway con token JWT: respuesta \texttt{201 Created} con la inspección en estado \texttt{INICIADA}.}
+\label{fig:captura-con-jwt}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/evidencias/04-rechazo-sin-jwt.jpeg}
+\caption{La misma llamada sin token es rechazada con \texttt{401 Unauthorized} y el código \texttt{CREDENCIAL\_INVALIDA}.}
+\label{fig:captura-sin-jwt}
+\end{figure}
 
 \input{calidad/indice-evidencias-e2}
