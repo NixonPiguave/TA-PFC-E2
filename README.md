@@ -43,6 +43,7 @@ Los archivos `.gitkeep` permiten conservar en Git las carpetas que todavía no c
 ## Compilar el informe
 
 Se necesita una distribución LaTeX, como MiKTeX o TeX Live, con pdfLaTeX, Biber y los paquetes del preámbulo: inputenc, fontenc, babel con español, lmodern, microtype, geometry, setspace, fancyhdr, array, booktabs, xltabular, tabularx, multirow, float, caption, enumitem, tocloft, xcolor, listings, graphicx, hyperref, url, csquotes y biblatex con estilo IEEE. MiKTeX instala automáticamente los paquetes que falten durante la primera compilación.
+
 Desde la raíz del repositorio:
 
 ```powershell

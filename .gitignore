@@ -15,3 +15,6 @@
 
 # Variables de entorno reales
 .env
+
+# Compilación de Java (Maven)
+target/
