@@ -1,0 +1,201 @@
+{
+  "tipo": "REVISION_DE_EVIDENCIAS_PUBLICADAS",
+  "fecha_revision": "2026-12-04T19:12:16-05:00",
+  "revision_github": "d49bdfd5c083c6d6f698dea36b6dca2f7abc0184",
+  "fuentes_sha256": {
+    "evidencias/kevin/pruebas-2026-12-04.json": "7bb3b3171e0d1378d051a60d5eb0075bf4bdc216c9281e225e6a4b045710844a",
+    "api/openapi.yaml": "6c073b8eebc5ed96d8b40fe2ad3c5436e758dc25e9f481453fcce9c35f289473",
+    "docker-compose.yml": "779df1915c453d0fde0e050040a18bfa1e53a86d2080eb685ab246130ebc129a",
+    "gateway/Dockerfile": "1e0a9eff2bc5b0351bfd6223bfa098459475c5e04c57255fac70004887733c71",
+    "src/inspecciones/Dockerfile": "810b1f8ae8fa5272ea0502409be02db51b336dc8f254ea7946959dbb19805ded",
+    "src/turnos-pagos/Dockerfile": "7ec60a6136e4cd17cd631f48d1fd5536298b0c650f42390320e39689260a2d3c",
+    "evidencias/ejecución/01-compose-salud.jpeg": "3ba103d8a63620c1fcfd0017794eac882a0abdce47d92c9b26d2b8a6fbe211c5",
+    "evidencias/ejecución/02-openapi-valido.jpeg": "980e2536b0ad205f935840f2f2bd268f509cc0f7ba965507e60a509f3a5939b6",
+    "evidencias/ejecución/03-inicio-con-jwt.jpeg": "bfe97ceb895af99800a21376768e17d047337a6b987460fe790e0a46dec015c6",
+    "evidencias/ejecución/04-rechazo-sin-jwt.jpeg": "07ea9a604847fa343ffec4005b04e00c94039fd093c1ae20e26e0ea66704cfb7"
+  },
+  "origen_de_las_pruebas": {
+    "ejecucion_http_y_arranque": "Desarrollo; capturas originales publicadas",
+    "recuperacion_persistencia_aislamiento": "Arquitectura; registro original publicado"
+  },
+  "alcance_de_calidad": "Contraste de archivos y resultados publicados con OpenAPI y Compose; esta revisión no ejecuta servicios ni llamadas HTTP.",
+  "openapi": {
+    "errores_estructurales": 0,
+    "operaciones": 4,
+    "respuestas_documentadas": 30,
+    "ejemplos_validados": 33,
+    "ejemplos_invalidos": 0,
+    "ejemplos_por_tipo": {
+      "mensaje": 27,
+      "parametro": 2,
+      "campo": 4
+    },
+    "respuestas_post_sin_ejemplo_completo": 6,
+    "respuestas_error_sin_header_correlacion": 23,
+    "observaciones_documentales": 4
+  },
+  "respuestas_contrastadas": [
+    {
+      "fuente": "evidencias/kevin/pruebas-2026-12-04.json",
+      "campo": "caida",
+      "http": 504,
+      "errores_de_esquema": 0
+    },
+    {
+      "fuente": "evidencias/kevin/pruebas-2026-12-04.json",
+      "campo": "recuperacion",
+      "http": 201,
+      "errores_de_esquema": 0
+    },
+    {
+      "fuente": "evidencias/kevin/pruebas-2026-12-04.json",
+      "campo": "repeticion",
+      "http": 200,
+      "errores_de_esquema": 0
+    }
+  ],
+  "recuperacion_y_repeticion_mismo_recurso": true,
+  "persistencia": {
+    "inspecciones_antes": 10,
+    "inspecciones_despues": 10,
+    "autorizaciones_antes": 10,
+    "autorizaciones_despues": 10,
+    "valores_antes_despues_identicos": true,
+    "vinculos_id_turno_clave_coinciden": true
+  },
+  "despliegue": {
+    "servicios_en_compose": 5,
+    "unico_servicio_publicado": "gateway",
+    "puerto_publicado": "127.0.0.1:8080",
+    "dockerfiles_multi_stage_revisados": 3
+  },
+  "capturas_revisadas": {
+    "cantidad": 4,
+    "contexto_visible": "diego@DIEGO, 2026-12-04, UTC-5",
+    "resultados_visibles": [
+      "cinco servicios healthy",
+      "OpenAPI válido",
+      "HTTP 201 con JWT",
+      "HTTP 401 sin JWT"
+    ],
+    "metodo": "Lectura visual de las imágenes originales, sin modificaciones"
+  },
+  "limites": [
+    "La validez de los cuerpos conservados no acredita por sí sola todos los escenarios del plan.",
+    "El contraste de persistencia se limita a los diez registros guardados en la evidencia de Arquitectura."
+  ],
+  "bibliografia": {
+    "referencias_totales": 12,
+    "referencias_previas": 8,
+    "referencias_nuevas_e2": 4,
+    "articulos_con_doi_verificado": 11,
+    "anios": "2022-2025",
+    "metadatos": [
+      {
+        "clave": "ayas2023migration",
+        "doi": "10.1007/s10664-023-10308-9",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.1007/s10664-023-10308-9"
+      },
+      {
+        "clave": "daraghmi2022saga",
+        "doi": "10.3390/app12126242",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.3390/app12126242"
+      },
+      {
+        "clave": "blinowski2022monolithic",
+        "doi": "10.1109/ACCESS.2022.3152803",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.1109/ACCESS.2022.3152803"
+      },
+      {
+        "clave": "maharjan2023benchmarking",
+        "doi": "10.3390/telecom4020018",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.3390/telecom4020018"
+      },
+      {
+        "clave": "iso25010_2023",
+        "fuente": "https://www.iso.org/standard/78176.html",
+        "edicion_y_fecha_coinciden": true
+      },
+      {
+        "clave": "giamattei2024robustness",
+        "doi": "10.1016/j.jss.2023.111857",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.1016/j.jss.2023.111857"
+      },
+      {
+        "clave": "camilleri_horizontally_2024",
+        "doi": "10.3390/electronics13173367",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.3390/electronics13173367"
+      },
+      {
+        "clave": "calatrava_holistic_2022",
+        "doi": "10.3390/bdcc6030086",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.3390/bdcc6030086"
+      },
+      {
+        "clave": "ponce2025testing",
+        "doi": "10.1016/j.infsof.2025.107870",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.1016/j.infsof.2025.107870"
+      },
+      {
+        "clave": "miao2025generation",
+        "doi": "10.3390/electronics14071397",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.3390/electronics14071397"
+      },
+      {
+        "clave": "lercher2024evolution",
+        "doi": "10.1016/j.jss.2024.112110",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.1016/j.jss.2024.112110"
+      },
+      {
+        "clave": "hui2025testing",
+        "doi": "10.1016/j.jss.2024.112232",
+        "metadatos_coinciden": true,
+        "fuente": "https://api.crossref.org/works/10.1016/j.jss.2024.112232"
+      }
+    ],
+    "seis_articulos_con_indexacion_comprobada_en_editorial": [
+      {
+        "claves": [
+          "daraghmi2022saga"
+        ],
+        "fuente": "https://www.mdpi.com/journal/applsci/indexing"
+      },
+      {
+        "claves": [
+          "camilleri_horizontally_2024",
+          "miao2025generation"
+        ],
+        "fuente": "https://www.mdpi.com/journal/electronics/indexing"
+      },
+      {
+        "claves": [
+          "calatrava_holistic_2022"
+        ],
+        "fuente": "https://www.mdpi.com/journal/bdcc/indexing"
+      },
+      {
+        "claves": [
+          "maharjan2023benchmarking"
+        ],
+        "fuente": "https://www.mdpi.com/journal/telecom/indexing"
+      },
+      {
+        "claves": [
+          "blinowski2022monolithic"
+        ],
+        "fuente": "https://ieeeaccess.ieee.org/about/bibliometrics/"
+      }
+    ],
+    "criterio_indexacion": "Se verificó que las revistas indican Scopus en sus páginas editoriales; el DOI y los metadatos se contrastaron por artículo."
+  }
+}

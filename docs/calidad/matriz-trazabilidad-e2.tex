@@ -117,3 +117,15 @@ Autorización & POST \path{/turnos/{id}/autorizaciones-inspeccion}. & Turnos y P
 \endgroup
 
 La cobertura de esta tabla corresponde al flujo mínimo de autorización e inicio. El inventario de 41 criterios conserva el alcance funcional general del RTV. En la ruta de autorización, \texttt{\{id\}} y \texttt{\{turnoId\}} identifican la misma posición del recurso en los documentos: variar el nombre de la variable no constituye por sí solo un cambio de endpoint.
+
+\subsection{Correspondencia técnica con el código desplegado}
+
+Contrasté las cuatro operaciones del contrato con los controladores publicados. La ruta pública del Gateway dirige el inicio a \texttt{Inspecciones.iniciar}; este componente solicita la autorización a \texttt{Autorizaciones.autorizar} de Turnos y Pagos. La reserva de claves y las restricciones de las bases mantienen la relación entre turno, autorización e inspección. Los archivos de referencia son:
+\begingroup\small
+\begin{itemize}
+\item \path{gateway/server.mjs}: entrada pública y validación de la credencial.
+\item \path{src/inspecciones/src/main/java/ec/rtv/e1/Inspecciones.java}: registro y recuperación de la inspección.
+\item \path{src/turnos-pagos/src/main/java/ec/rtv/e1/Autorizaciones.java}: pago, habilitación y autorización persistida.
+\end{itemize}
+\endgroup
+El vínculo con RF-03 corresponde a la validación de la credencial en la operación pública. Los controles RNF-03, RNF-04 y RNF-05 se relacionan con autorización, idempotencia y persistencia del flujo. La sección~\ref{sec:contraste-integracion-e2} recoge el contraste de los resultados publicados con esas operaciones y sus casos de prueba.

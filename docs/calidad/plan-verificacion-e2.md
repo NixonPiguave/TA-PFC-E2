@@ -115,3 +115,10 @@ La comprobación del sistema utiliza la configuración de rutas, autenticación 
 La inspección estática del 03-12-2026 revisó rutas, JWT, cuota global de 60 solicitudes por minuto, cuerpo máximo de 16384 bytes y plazo saliente de 5000 ms. Los doce puntos de lectura y sus fuentes se conservan en `evidencias/calidad/2026-12-03/revision-gateway.json`; no son resultados de llamadas HTTP. El emisor utiliza HS256, `rtv-demo`, `rtv-gateway`, sujeto `operador-demo` y vigencia de 300 s. VC-E2-05 comprueba además emisor, audiencia, sujeto y expiración, distinguiendo estos controles de los permisos por rol.
 
 Los casos del plan relacionan cada control identificado en el código con su criterio de comprobación. Esta revisión documenta las fuentes y los parámetros publicados; los resultados de ejecución se registran únicamente al realizar los escenarios en el entorno funcional.
+
+## 10. Contraste de evidencias publicadas del 4 de diciembre
+
+El registro `evidencias/calidad/2026-12-04/revision-publicada.json` conserva las fuentes y el contraste realizado por Calidad. Las cuatro capturas de Desarrollo respaldan arranque saludable, validación de OpenAPI, HTTP 201 con JWT y HTTP 401 sin JWT. El registro de Arquitectura permite contrastar tres cuerpos con OpenAPI, la igualdad de recuperación y repetición, y diez inspecciones y diez autorizaciones idénticas antes y después del reinicio.
+
+El estado de estos controles es **evidencia publicada contrastada**: identifica resultados ejecutados por sus autores y revisados por Calidad. Se diferencia de una nueva ejecución personal. Las comprobaciones se aplican a los escenarios y datos guardados; la aprobación global de cada caso exige revisar todos sus subcriterios.
+

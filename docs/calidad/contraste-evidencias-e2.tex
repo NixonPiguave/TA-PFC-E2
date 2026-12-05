@@ -1,0 +1,43 @@
+\subsection{Criterios y fuentes de la verificación}
+\label{sec:contraste-integracion-e2}
+
+Como responsable de Calidad, contrasté el 4 de diciembre el contrato, la configuración de Compose y las evidencias publicadas de la prueba de concepto. La revisión reúne las capturas de Desarrollo y el registro de recuperación, persistencia y aislamiento de Arquitectura. El resultado de este contraste se conserva en:
+\begin{quote}
+\path{evidencias/calidad/2026-12-04/revision-publicada.json}
+\end{quote}
+
+El contrato describe cuatro operaciones y treinta respuestas. La comprobación estructural y de sus treinta y tres ejemplos explícitos terminó sin errores. Para los resultados de ejecución, contrasté el estado HTTP y el cuerpo conservado con el esquema de la operación pública de inicio. Esta separación entre especificación, datos observados y criterio de evaluación aplica al proyecto el problema del oráculo de pruebas y la diversidad de niveles de comprobación analizados por Hui \emph{et al.}~\cite{hui2025testing}.
+
+\subsection{Recuperación, repetición y persistencia contrastadas}
+
+El registro de Arquitectura se encuentra en \path{evidencias/kevin/pruebas-2026-12-04.json}. Las tres respuestas allí conservadas satisfacen los esquemas del contrato para los estados documentados. La recuperación y la repetición identifican el mismo turno y el mismo recurso.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3cm}@{}}
+\caption{Resultados publicados contrastados por Calidad}\label{tab:contraste-publicado-e2}\\
+\toprule
+\textbf{Comprobación} & \textbf{Resultado conservado y contraste} & \textbf{Relación con el plan} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Comprobación} & \textbf{Resultado conservado y contraste} & \textbf{Relación con el plan} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Falla de la dependencia & HTTP 504 con código \texttt{TURNOS\_TIEMPO\_AGOTADO}. El cuerpo satisface el esquema de error. & VC-E2-08; RNF-02. \\
+Recuperación & HTTP 201 para el turno 9102 y estado \texttt{INICIADA}. Los identificadores satisfacen el formato UUID del esquema. & VC-E2-09; RNF-03 y RNF-04. \\
+Repetición & HTTP 200 con los mismos identificadores y valores de la recuperación. & VC-E2-07 y VC-E2-09. \\
+Persistencia & Diez inspecciones y diez autorizaciones coinciden antes y después del reinicio. Se verificaron identificadores únicos y correspondencia de autorización, turno y clave entre ambas tablas. & VC-E2-11; RNF-05. \\
+\end{xltabular}
+\endgroup
+
+El contraste de persistencia se limita al conjunto de diez registros conservado en la evidencia. El resultado respalda la conservación de esos datos en el escenario documentado y mantiene separados los demás escenarios del plan.
+
+\subsection{Despliegue y alcance de los controles}
+
+Compose define cinco servicios: Gateway, Inspecciones, Turnos y Pagos y dos bases PostgreSQL. Los tres Dockerfiles emplean etapas de construcción y ejecución. La única publicación de puerto del conjunto corresponde al Gateway en \texttt{127.0.0.1:8080}; Inspecciones, Turnos y Pagos y las bases utilizan redes internas. Esta configuración coincide con el inventario de puertos conservado por Arquitectura y con los cinco servicios saludables de la captura de Desarrollo.
+
+La verificación del prototipo relaciona acceso por el Gateway, autorización del turno, idempotencia y persistencia. El inventario funcional conserva los diez requisitos y sus cuarenta y un criterios, mientras que las operaciones verificadas corresponden al flujo de inicio. Cada conclusión se asocia con el caso y la evidencia que la respaldan; la aceptación global de un requisito comprende todos sus criterios aplicables.

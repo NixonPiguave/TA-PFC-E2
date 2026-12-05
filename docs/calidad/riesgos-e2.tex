@@ -36,3 +36,9 @@ R-E2-07 & P: media\newline I: alto & Publicar contraseñas o tokens en archivos,
 Las dos llamadas críticas son Gateway a Inspecciones e Inspecciones a Turnos y Pagos. En el Gateway revisado, el plazo saliente es de 5 s y la rama de reenvío realiza un único intento, sin reintento automático. El plazo empieza después de leer el cuerpo entrante. ADR-004 relaciona este tramo con la recuperación mediante la misma clave de idempotencia. La comprobación del segundo tramo y de los mecanismos de recuperación utiliza su configuración efectiva y los casos VC-E2-08 a VC-E2-10.
 
 Para evaluar R-E2-03 y R-E2-04 comprobaré que un rechazo de negocio no se reintente como una falla transitoria, que una autorización incierta se recupere con la misma clave y que no se confirme el inicio sin autorización. Registraré respuesta visible para el usuario, duración, intentos y estado de los datos. Los ensayos de caída, demora y reinicio se ejecutarán cuando la prueba de concepto esté disponible.
+
+\subsection{Contraste de mitigaciones con evidencias de integración}
+
+Para R-E2-01 contrasté la separación de redes y la publicación exclusiva del Gateway con Compose y el inventario de puertos conservado por Arquitectura. Para R-E2-03 comparé la recuperación HTTP 201 y la repetición HTTP 200 del mismo turno: mantienen los mismos identificadores. Para R-E2-06 contrasté los diez registros de cada tabla antes y después del reinicio, conservando valores, claves y relaciones. Los resultados y sus fuentes se detallan en la sección~\ref{sec:contraste-integracion-e2}.
+
+Estas evidencias respaldan las medidas en los escenarios registrados. Las valoraciones cualitativas de probabilidad e impacto se mantienen como criterios de priorización; no se convierten en tasas de falla ni en una declaración de ausencia total de riesgo.

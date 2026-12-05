@@ -1,0 +1,28 @@
+\subsection{Control de las evidencias de ejecución publicadas}
+\label{sec:indice-evidencias-e2}
+
+Revisé las cuatro capturas originales publicadas por Desarrollo. Muestran el contexto \texttt{diego@DIEGO}, fecha del 4 de diciembre y zona horaria UTC-5. La tabla identifica el resultado visible y su relación con el plan. Las imágenes se conservan en el repositorio con sus datos originales.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\caption{Índice de capturas de ejecución de Desarrollo}\label{tab:capturas-desarrollo-e2}\\
+\toprule
+\textbf{Evidencia} & \textbf{Contenido revisado} & \textbf{Caso} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Evidencia} & \textbf{Contenido revisado} & \textbf{Caso} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{https://github.com/NixonPiguave/TA-PFC-E2/blob/main/evidencias/ejecuci\%C3\%B3n/01-compose-salud.jpeg}{Arranque con Compose} & Construcción y arranque; Gateway, dos servicios y dos bases saludables. & VC-E2-01. \\
+\href{https://github.com/NixonPiguave/TA-PFC-E2/blob/main/evidencias/ejecuci\%C3\%B3n/02-openapi-valido.jpeg}{Validación de OpenAPI} & Redocly CLI 1.34.5 valida \path{api/openapi.yaml}. & VC-E2-02. \\
+\href{https://github.com/NixonPiguave/TA-PFC-E2/blob/main/evidencias/ejecuci\%C3\%B3n/03-inicio-con-jwt.jpeg}{Inicio autenticado} & Solicitud por el Gateway con token en variable local; HTTP 201 y estado \texttt{INICIADA}. & VC-E2-03. \\
+\href{https://github.com/NixonPiguave/TA-PFC-E2/blob/main/evidencias/ejecuci\%C3\%B3n/04-rechazo-sin-jwt.jpeg}{Rechazo sin token} & HTTP 401, \texttt{WWW-Authenticate: Bearer} y \texttt{CREDENCIAL\_INVALIDA}. & VC-E2-04. \\
+\end{xltabular}
+\endgroup
+
+Las huellas de los archivos revisados se conservan en el registro de contraste de Calidad. La autoría de la ejecución corresponde a Desarrollo; el contraste documental y de datos con el contrato corresponde a la revisión de Calidad de esta entrega.
