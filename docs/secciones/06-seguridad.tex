@@ -2,6 +2,14 @@
 \section{Seguridad entre servicios}
 \label{sec:seguridad}
 
-En la prueba, el operador emite el JWT desde el contenedor Gateway con \texttt{node token.mjs}. El token vence a los cinco minutos y se obtiene uno nuevo al repetir el comando. El Gateway verifica la firma HS256, el emisor \texttt{rtv-demo}, la audiencia \texttt{rtv-gateway}, el sujeto y el vencimiento. Si falla la comprobación, devuelve 401.
+\subsection{Controles de la prueba de concepto}
 
-El JWT de entrada termina en el Gateway. Inspecciones usa una credencial Bearer de servicio para solicitar la autorización a Turnos y Pagos. Compose inyecta las credenciales desde un archivo local excluido por Git. La clave del Gateway y las contraseñas de PostgreSQL son independientes. El equipo debe acordar el almacén de credenciales de usuario, la rotación y la protección del transporte para el diseño final.
+El operador emite el JWT de demostración en el contenedor Gateway con \texttt{node token.mjs}. El token vence a los cinco minutos. Para admitir \texttt{POST /api/v1/inspecciones}, el Gateway comprueba la firma HS256, el emisor \texttt{rtv-demo}, la audiencia \texttt{rtv-gateway}, el sujeto y el vencimiento. Si el token falta o la comprobación falla, el Gateway responde HTTP~\texttt{401} con el código \texttt{CREDENCIAL\_INVALIDA}.
+
+El JWT de entrada termina en el Gateway. Inspecciones usa una credencial Bearer de servicio para solicitar la autorización a Turnos y Pagos. Docker Compose inyecta las credenciales desde un archivo local excluido por Git. La clave de firma del Gateway y las contraseñas de PostgreSQL son independientes.
+
+\subsection{Política de permisos propuesta para E2}
+
+La propuesta para RF-03 queda pendiente de validación con Arquitectura. Para \texttt{POST /api/v1/inspecciones}, el rol autorizado sería \textbf{Inspector RTV}. El Gateway verificaría primero la autenticación y luego el permiso de inicio, antes de reenviar la solicitud. La ruta interna \texttt{POST /inspecciones} quedaría reservada al Gateway en la red interna y, en el diseño final, Inspecciones verificaría también la identidad de ese servicio. La operación interna \texttt{POST /turnos/\{id\}/autorizaciones-inspeccion} quedaría reservada al servicio \textbf{Inspecciones}, cuya credencial comprobaría Turnos y Pagos antes de evaluar el turno o registrar su autorización.
+
+La política propuesta mantiene HTTP~\texttt{401} para credenciales ausentes, inválidas o vencidas y reserva HTTP~\texttt{403} para una identidad autenticada que carece del permiso requerido. Un rechazo detendría la operación antes de escribir datos. Se conservaría el formato de error con el campo \texttt{codigo}. La prueba de concepto demuestra la autenticación de entrada y la credencial interna. La comprobación de roles y la respuesta \texttt{403} forman parte del diseño propuesto. También quedan por acordar el almacén de credenciales de usuario, la rotación y la protección del transporte.
