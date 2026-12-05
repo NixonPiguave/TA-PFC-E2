@@ -191,3 +191,20 @@ Nixon Antonio Piguave Montaño
   - [73729e3](https://github.com/NixonPiguave/TA-PFC-E2/commit/73729e303454e5281736019a470db71b403859b0) — Registro mis pruebas manuales del Gateway y verifico sus resultados
   - [4617531](https://github.com/NixonPiguave/TA-PFC-E2/commit/4617531ad412a8aa159ec9b5bc53bd42b8b9f83c) — Justifico la probabilidad de los riesgos de calidad
 - **Dependencias:** completar la trazabilidad con el diseño que publique el equipo.
+
+## 2026-12-04 — Sesión de trabajo individual — Responsable de Documentación
+Allison Michelle Mera Jumbo
+- **Participación:** Trabajo individual de la responsable de Documentación.
+- **Qué hice:** Revisé la calificación de la Entrega 1 y apliqué sus observaciones en el documento acumulativo. Corregí el nombre de la facultad en la portada, aclaré en el contexto de E1 que la entrevista se hizo el semestre anterior y que no se conserva un acta, y corregí mi fila de la declaración de IA de E1. Agregué como trabajo relacionado el artículo de Tapak et al. (2023), sobre el sistema de revisión técnica de Eslovaquia. En el registro de cambios agregué la tabla con cada observación del docente, su estado y la acción o la razón. También completé mi fila en la tabla de aportes y mi declaración de uso de IA de E2.
+- **Decisiones:** Con el acuerdo del equipo, dejé la entrevista como antecedente sin acta en lugar de quitarla, porque sí se realizó pero no hay documento que la respalde. Busqué un trabajo relacionado que fuera un sistema real de revisión técnica, como pidió el docente, y que además sirviera como referencia nueva.
+- **Resultados:** `referencias.bib` con 13 entradas; registro de cambios con las seis observaciones del docente sobre E1; informe compilado con 81 páginas.
+- **Verificación realizada:** Con apoyo de Claude busqué el artículo de Tapak y comprobé su DOI y sus datos en Crossref. Compilé con pdfLaTeX → Biber → pdfLaTeX (tres pasadas) y revisé que no hubiera errores ni referencias sin resolver.
+- **Problemas y resolución:** Antes de subir mis cambios, Nixon había agregado otra referencia al `.bib`. Para no borrarla, descarté mi copia local del `.bib`, hice `git pull` y agregué la referencia de Tapak al final del archivo actualizado. También subí el párrafo de Tapak antes de reescribirlo, así que lo corregí en un commit aparte.
+- **Commits publicados:**
+  - [`ea1bf7f`](https://github.com/NixonPiguave/TA-PFC-E2/commit/ea1bf7f) — Corregí el nombre de la facultad en la portada y aclaré el origen de la entrevista de E1
+  - [`cd67d78`](https://github.com/NixonPiguave/TA-PFC-E2/commit/cd67d78) — Agregué a Tapak et al. como trabajo relacionado
+  - [`e38cbe8`](https://github.com/NixonPiguave/TA-PFC-E2/commit/e38cbe8) — Registré las observaciones del docente sobre E1 en el registro de cambios
+  - [`d1a4e6f`](https://github.com/NixonPiguave/TA-PFC-E2/commit/d1a4e6f) — Redacción del párrafo del trabajo de Tapak
+  - [`8307648`](https://github.com/NixonPiguave/TA-PFC-E2/commit/8307648) — Completé mi fila en la tabla de aportes
+  - [`3d69fa6`](https://github.com/NixonPiguave/TA-PFC-E2/commit/3d69fa6) — Agregué mi declaración de uso de IA en la Entrega 2
+- **Dependencias:** Fotografías de la sesión de diseño, video de la entrega, enlace del video en el README, filas de Kevin y Diego en la tabla de aportes y PDF de una página para el SGA.
