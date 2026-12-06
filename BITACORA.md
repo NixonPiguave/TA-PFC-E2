@@ -208,3 +208,16 @@ Allison Michelle Mera Jumbo
   - [`8307648`](https://github.com/NixonPiguave/TA-PFC-E2/commit/8307648) — Completé mi fila en la tabla de aportes
   - [`3d69fa6`](https://github.com/NixonPiguave/TA-PFC-E2/commit/3d69fa6) — Agregué mi declaración de uso de IA en la Entrega 2
 - **Dependencias:** Fotografías de la sesión de diseño, video de la entrega, enlace del video en el README, filas de Kevin y Diego en la tabla de aportes y PDF de una página para el SGA.
+
+## 2026-12-05 — Sesión de trabajo individual — Responsable de Calidad
+Nixon Antonio Piguave Montaño
+
+- **Participación:** trabajo individual del responsable de Calidad.
+- **Qué hice:** actualicé la revisión del contrato OpenAPI y contrasté los permisos acordados por Arquitectura y Desarrollo. Ajusté el plan de verificación, los riesgos relacionados, el índice de evidencias y mi fila de aportes. Conservé los registros anteriores con sus fechas.
+- **Decisiones:** distinguí la autenticación implementada del control por rol y la identidad del consumidor descritos en el diseño. Incorporé Inspector RTV y el rechazo 403 previsto a sus criterios de verificación. Conservé la matriz de trazabilidad en su estado actual.
+- **Verificación realizada:** validé cuatro operaciones, treinta respuestas, 36 referencias locales y 39 ejemplos sin errores. Comprobé los seis ejemplos completos de éxito y la igualdad de cada par 200/201. Volví a contrastar las ocho respuestas originales del 4 de diciembre con el contrato actualizado: ocho casos conformes. Esta sesión corresponde a revisión estática y contraste de archivos conservados.
+- **Resultados:** registré la revisión en `evidencias/calidad/2026-12-05/`, actualicé el informe y publiqué el PDF compilado y revisado. Los cambios conservaron el código de los servicios, el contrato y los aportes de mis compañeros. Preparé el guion y la selección de secciones y capturas para explicar mi parte en el video.
+- **Problemas y resolución:** di por resuelta C-E2-02 al comprobar los seis ejemplos completos de éxito. Documenté por separado el acuerdo de permisos, su correspondencia con el contrato y la correlación de errores, manteniendo el alcance de cada comprobación.
+- **Commits publicados:**
+  - [333a91b](https://github.com/NixonPiguave/TA-PFC-E2/commit/333a91b316e99601f7b4a5b1a936fc79567860f0) — Actualizo la revisión de Calidad del contrato y los permisos acordados
+- **Issues y tablero:** [issue #11](https://github.com/NixonPiguave/TA-PFC-E2/issues/11), asignado a mi usuario y cerrado como completado por la revisión realizada; incorporado en **Done** al [tablero RTV](https://github.com/users/NixonPiguave/projects/1).
