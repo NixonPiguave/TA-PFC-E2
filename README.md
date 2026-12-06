@@ -119,8 +119,7 @@ El comando `down` conserva los volúmenes. Las capturas del 4 de diciembre está
 
 ## Presentación
 
-El enlace al video de la entrega se incorporará después de grabar la presentación del equipo y la demostración de la prueba de concepto.
-
+Video de la entrega (presentación de cada integrante y demostración de la prueba de concepto desde `docker compose up`): [https://youtu.be/8NhCJUOofnQ](https://youtu.be/8NhCJUOofnQ)
 
 ## Verificación de Calidad del contrato
 
