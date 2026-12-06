@@ -221,3 +221,19 @@ Nixon Antonio Piguave Montaño
 - **Commits publicados:**
   - [333a91b](https://github.com/NixonPiguave/TA-PFC-E2/commit/333a91b316e99601f7b4a5b1a936fc79567860f0) — Actualizo la revisión de Calidad del contrato y los permisos acordados
 - **Issues y tablero:** [issue #11](https://github.com/NixonPiguave/TA-PFC-E2/issues/11), asignado a mi usuario y cerrado como completado por la revisión realizada; incorporado en **Done** al [tablero RTV](https://github.com/users/NixonPiguave/projects/1).
+
+
+## 2026-12-05 — Sesión de trabajo individual y sesión de diseño del equipo — Responsable de Documentación
+Allison Michelle Mera Jumbo
+- **Participación:** Trabajo individual de la responsable de Documentación y sesión de diseño por Discord con el equipo (21:57).
+- **Qué hice:** Agregué a la sección de evidencias las cuatro capturas de ejecución como figuras del informe, porque estaban en el repositorio pero no aparecían en el PDF. Actualicé el README con la nueva estructura de `docs/`, la lista completa de paquetes y la pasada adicional de pdfLaTeX, y agregué `target/` al `.gitignore`. Uní los videos de los cuatro integrantes en el orden Arquitectura, Desarrollo, Calidad y Documentación, lo subí a YouTube y agregué su enlace en el README. Preparé y subí al SGA el PDF de una página con los datos del equipo y la URL del repositorio. Después de la sesión de diseño, agregué a la sección de evidencias las capturas de la sesión y el bosquejo a mano de Kevin.
+- **Decisiones:** Copié las capturas a `docs/figuras/evidencias/` para no depender de la carpeta `evidencias/ejecución/`, cuyo nombre tiene tilde y puede fallar al compilar en Windows. En el texto de la sesión indiqué que dos integrantes participaron con la cámara apagada.
+- **Resultados:** Informe de 87 páginas con las evidencias de ejecución y de la sesión de diseño; README con el enlace del video; PDF del SGA de una página, con la facultad corregida y la URL en una sola línea.
+- **Verificación realizada:** Compilé con pdfLaTeX → Biber → pdfLaTeX (tres pasadas) sin errores ni referencias sin resolver. Comprobé que el video se abre sin iniciar sesión.
+- **Problemas y resolución:** Al subir el enlace del video, `git pull --rebase` no me dejaba continuar por cambios sin guardar en el PDF compilado; los descarté y volví a sincronizar.
+- **Commits publicados:**
+  - [`3b3de45`](https://github.com/NixonPiguave/TA-PFC-E2/commit/3b3de45) — Capturas de ejecución como figuras en la sección de evidencias
+  - [`86be425`](https://github.com/NixonPiguave/TA-PFC-E2/commit/86be425) — Actualización del README
+  - [`0c8bcc0`](https://github.com/NixonPiguave/TA-PFC-E2/commit/0c8bcc0) — `target/` en el `.gitignore` y ajuste del README
+  - [`31c24d1`](https://github.com/NixonPiguave/TA-PFC-E2/commit/31c24d1) — Enlace del video en el README
+  - [`87fdb93`](https://github.com/NixonPiguave/TA-PFC-E2/commit/87fdb93) — Capturas de la sesión de diseño y bosquejo de Kevin en evidencias
